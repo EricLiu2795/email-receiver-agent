@@ -85,8 +85,7 @@ LOW_PRIORITY_KEYWORDS = [
     "marketing",
     "extra care",
 ]
-HIGH_PRIORITY_LIST = []
-MEDIUM_PRIORITY_LIST = []
+
 def load_emails():
     with open("backend/data/sample_emails.json", "r", encoding="utf-8") as file:
         emails = json.load(file)
@@ -103,7 +102,6 @@ def classify_email(email):
         if word in text:
             email["Priority"] = "High"
             matched_keyword = word
-            HIGH_PRIORITY_LIST.append(email)
             break
 
     if matched_keyword is None:
@@ -118,7 +116,6 @@ def classify_email(email):
             if word in text:
                 email["Priority"] = "Medium"
                 matched_keyword = word
-                MEDIUM_PRIORITY_LIST.append(email)
                 break
 
     email["matched_keyword"] = matched_keyword
@@ -156,24 +153,32 @@ def suggest_action(matched_keyword):
 
     return "Review this email and decide whether a response is needed."
 
-def print_digest(emails):
+def print_digest(emails, high_priority_list, medium_priority_list, low_priority_list):
     print("========== Email Digest ==========")
     print(f"Total emails scanned: {len(emails)}")
-    print(f"High Priority: {len(HIGH_PRIORITY_LIST)}")
-    print(f"Medium Priority: {len(MEDIUM_PRIORITY_LIST)}")
-    print(f"Low Priority: {len(emails)-len(HIGH_PRIORITY_LIST)-len(MEDIUM_PRIORITY_LIST)}\n")
+    print(f"High Priority: {len(high_priority_list)}")
+    print(f"Medium Priority: {len(medium_priority_list)}")
+    print(f"Low Priority: {len(low_priority_list)}\n")
     print("High Priority: ")
-    for index, email in enumerate(HIGH_PRIORITY_LIST, start=1):
-        print(f"{index}. {email['subject']}\n From: {email['from_email']}\n Reason: {email['matched_keyword']}\n")
+    for index, email in enumerate(high_priority_list, start=1):
+        print(f"{index}. {email['subject']}\n From: {email['from_email']}\n Reason: {email['matched_keyword']}\n Suggested action: {email['suggested_action']}\n")
 
     print("Medium Priority: ")
-    for index, email in enumerate(MEDIUM_PRIORITY_LIST, start=1):
+    for index, email in enumerate(medium_priority_list, start=1):
         
-        print(f"{index}. {email['subject']}\n From: {email['from_email']}\n Reason: {email['matched_keyword']}\n")
+        print(f"{index}. {email['subject']}\n From: {email['from_email']}\n Reason: {email['matched_keyword']}\n Suggested action: {email['suggested_action']}\n")
 
 emails = load_emails()
-
+high_priority_list = []
+medium_priority_list = []
+low_priority_list = []
 for email in emails:
     classify_email(email)
+    if email["Priority"] == "High":
+        high_priority_list.append(email)
+    elif email["Priority"] == "Medium":
+        medium_priority_list.append(email)
+    elif email["Priority"] == "Low":
+        low_priority_list.append(email)
 
-print_digest(emails)
+print_digest(emails, high_priority_list, medium_priority_list, low_priority_list)
