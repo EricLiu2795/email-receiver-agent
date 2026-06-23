@@ -1,14 +1,14 @@
 {
   "seen_email_ids": [
-    "email_001",
-    "email_002",
-    "email_003",
-    "email_004",
-    "email_005",
-    "email_006",
-    "email_007",
-    "email_008",
-    "email_009",
-    "email_010"
+    "gmail:jhu_gmail:email_001",
+    "gmail:personal_gmail:email_002",
+    "gmail:jhu_gmail:email_003",
+    "gmail:personal_gmail:email_004",
+    "outlook:outlook_school:email_005",
+    "gmail:personal_gmail:email_006",
+    "gmail:jhu_gmail:email_007",
+    "gmail:personal_gmail:email_008",
+    "outlook:outlook_school:email_009",
+    "gmail:personal_gmail:email_010"
   ]
 }
