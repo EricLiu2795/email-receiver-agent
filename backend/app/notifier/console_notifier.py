@@ -1,3 +1,2 @@
-def console_notifier(lines):
-    for line in lines:
-        print(line)
+def console_notifier(message):
+    print(message)

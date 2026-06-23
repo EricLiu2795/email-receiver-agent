@@ -14,4 +14,4 @@ def generate_digest(emails, high_priority_list, medium_priority_list, low_priori
         
         lines.append(f"{index}. {email['subject']}\n From: {email['from_email']}\n Reason: {email['matched_keyword']}\n Suggested action: {email['suggested_action']}\n")
 
-    return lines
+    return "\n".join(lines)
