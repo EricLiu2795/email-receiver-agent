@@ -1,14 +1,12 @@
 Mail Agent is a personal email triage assistant. It checks multiple inboxes, identifies important emails, and sends a concise digest twice per day.
 
-MVP:
-- Load emails from sample data
-- Classify important emails
-- Generate a digest
-- Print digest to terminal
+Current MVP:
+- Loads sample emails from local JSON
+- Classifies emails into High, Medium, and Low priority using rule-based keywords
+- Generates a terminal digest with matched keywords and suggested actions
 
-Future:
-- Gmail connector
-- Outlook connector
-- LLM classifier
-- Notification integration
-- Web dashboard
+Next steps:
+- Refactor code into modules
+- Add Gmail connector
+- Add LLM-based classifier
+- Add notification channel
