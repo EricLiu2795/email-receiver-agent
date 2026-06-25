@@ -18,10 +18,10 @@ def load_state():
         return state
 
     except FileNotFoundError:
-        return get_default_state
+        return get_default_state()
 
     except json.JSONDecodeError:
-        return get_default_state
+        return get_default_state()
 
 def is_seen(email, state):
     email_key = get_email_key(email)

@@ -2,3 +2,4 @@
 __pycache__/
 *.pyc
 backend/data/state.json
+credentials/
