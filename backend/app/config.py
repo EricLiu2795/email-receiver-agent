@@ -17,6 +17,7 @@ SAMPLE_EMAILS_PATH = DATA_DIR/"sample_emails.json"
 STATE_PATH = DATA_DIR/"state.json"
 GMAIL_ACCOUNT_NAME = os.getenv("GMAIL_ACCOUNT_NAME", "gmail")
 GMAIL_MAX_RESULTS = int(os.getenv("GMAIL_MAX_RESULTS", "5"))
+GMAIL_QUERY = os.getenv("GMAIL_QUERY", "in:inbox newer_than:2d")
 
 load_dotenv(ENV_PATH)
 raw_connectors = os.getenv("ENABLED_CONNECTORS", "sample")

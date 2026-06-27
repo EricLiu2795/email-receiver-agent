@@ -1,16 +1,17 @@
 from email.utils import parseaddr
 from googleapiclient.discovery import build
 from connectors.gmail_auth import get_gmail_credentials
-from config import GMAIL_ACCOUNT_NAME
+from config import GMAIL_ACCOUNT_NAME, GMAIL_MAX_RESULTS, GMAIL_QUERY
 import base64
 
-def load_gmail_emails(max_results=5):
+def load_gmail_emails(max_results=GMAIL_MAX_RESULTS):
     creds = get_gmail_credentials()
     service = build("gmail", "v1", credentials=creds)
 
     result = service.users().messages().list(
         userId="me",
-        maxResults=max_results
+        maxResults=max_results,
+        q=GMAIL_QUERY
     ).execute()
 
     messages = result.get("messages", [])
@@ -43,9 +44,9 @@ def convert_gmail_message_to_email(message):
     to_header = get_header(headers, "To")
     subject = get_header(headers, "Subject")
     date = get_header(headers, "Date")
+    payload = message.get("payload", {})
     if not from_name:
         from_name = from_email
-    
     body = extract_plain_text_body(message.get("payload", {}))
 
     if not body:
@@ -61,7 +62,7 @@ def convert_gmail_message_to_email(message):
             "received_at": date,
             "body": body,
             "labels": message.get("labelIds", []),
-            "has_attachments": False
+            "has_attachments": has_attachment(payload)
     }
 
 def decode_base64url(data):
@@ -86,3 +87,17 @@ def extract_plain_text_body(payload):
             return decode_base64url(part_body_data)
 
     return ""
+
+def has_attachment(payload):
+    if not payload:
+        return False
+
+    parts = payload.get("parts", [])
+
+    for part in parts:
+        filename = part.get("filename", "")
+
+        if filename:
+            return True
+
+    return False
