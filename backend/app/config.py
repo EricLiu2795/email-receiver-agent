@@ -2,6 +2,7 @@ from pathlib import Path
 import os
 from dotenv import load_dotenv
 
+
 APP_DIR = Path(__file__).resolve().parent
 BACKEND_DIR = APP_DIR.parent
 DATA_DIR = BACKEND_DIR/"data"
@@ -14,6 +15,8 @@ GMAIL_CREDENTIALS_PATH = CREDENTIALS_DIR / "gmail_credentials.json"
 GMAIL_TOKEN_PATH = CREDENTIALS_DIR / "gmail_token.json"
 SAMPLE_EMAILS_PATH = DATA_DIR/"sample_emails.json"
 STATE_PATH = DATA_DIR/"state.json"
+GMAIL_ACCOUNT_NAME = os.getenv("GMAIL_ACCOUNT_NAME", "gmail")
+GMAIL_MAX_RESULTS = int(os.getenv("GMAIL_MAX_RESULTS", "5"))
 
 load_dotenv(ENV_PATH)
 raw_connectors = os.getenv("ENABLED_CONNECTORS", "sample")
