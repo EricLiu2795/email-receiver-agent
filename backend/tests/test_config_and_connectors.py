@@ -81,6 +81,13 @@ class ConfigAndConnectorTests(unittest.TestCase):
         self.assertEqual(config.ENABLED_CONNECTORS, ["sample"])
         self.assertIsNone(config.GMAIL_MAX_RESULTS)
 
+    def test_disabled_llm_shadow_mode_does_not_validate_llm_values(self):
+        config = self.import_config(
+            {"LLM_SHADOW_MODE": "false", "LLM_MAX_BODY_CHARS": "not-a-number"}
+        )
+        self.assertFalse(config.LLM_SHADOW_MODE)
+        self.assertIsNone(config.LLM_MAX_BODY_CHARS)
+
     def test_outlook_selection_fails_explicitly(self):
         loader = self.import_loader({"ENABLED_CONNECTORS": "outlook"})
 
