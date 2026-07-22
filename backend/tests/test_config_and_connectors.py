@@ -1,0 +1,92 @@
+import importlib
+import os
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+
+APP_DIR = Path(__file__).resolve().parents[1] / "app"
+sys.path.insert(0, str(APP_DIR))
+
+
+def clear_app_modules():
+    for module_name in list(sys.modules):
+        if module_name == "config" or module_name.startswith("connectors"):
+            sys.modules.pop(module_name)
+
+
+class ConfigAndConnectorTests(unittest.TestCase):
+    def tearDown(self):
+        clear_app_modules()
+
+    def import_config(self, environment=None, dotenv_values=None):
+        clear_app_modules()
+        environment = environment or {}
+        dotenv_values = dotenv_values or {}
+
+        def fake_load_dotenv(_path):
+            os.environ.update(dotenv_values)
+            return True
+
+        with patch.dict(os.environ, environment, clear=True):
+            with patch("dotenv.load_dotenv", side_effect=fake_load_dotenv):
+                return importlib.import_module("config")
+
+    def import_loader(self, environment):
+        self.import_config(environment)
+        return importlib.import_module("connectors.email_loader")
+
+    def test_dotenv_values_are_loaded_before_gmail_configuration(self):
+        config = self.import_config(
+            dotenv_values={
+                "ENABLED_CONNECTORS": "gmail",
+                "GMAIL_ACCOUNT_NAME": "test-account",
+                "GMAIL_MAX_RESULTS": "7",
+                "GMAIL_QUERY": "label:inbox",
+            }
+        )
+
+        self.assertEqual(config.ENABLED_CONNECTORS, ["gmail"])
+        self.assertEqual(config.GMAIL_ACCOUNT_NAME, "test-account")
+        self.assertEqual(config.GMAIL_MAX_RESULTS, 7)
+        self.assertEqual(config.GMAIL_QUERY, "label:inbox")
+
+    def test_sample_only_loads_sample_without_importing_gmail(self):
+        loader = self.import_loader({"ENABLED_CONNECTORS": "sample"})
+
+        emails = loader.load_emails()
+
+        self.assertEqual(len(emails), 10)
+        self.assertNotIn("connectors.gmail_connector", sys.modules)
+        self.assertNotIn("connectors.gmail_auth", sys.modules)
+
+    def test_unknown_connector_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported connector.*imap"):
+            self.import_config({"ENABLED_CONNECTORS": "sample, IMAP"})
+
+    def test_invalid_gmail_max_results_is_rejected_when_gmail_enabled(self):
+        for value in ("0", "-1", "not-a-number"):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "GMAIL_MAX_RESULTS must be a positive integer"):
+                    self.import_config(
+                        {"ENABLED_CONNECTORS": "gmail", "GMAIL_MAX_RESULTS": value}
+                    )
+
+    def test_invalid_gmail_max_results_is_ignored_when_gmail_disabled(self):
+        config = self.import_config(
+            {"ENABLED_CONNECTORS": "sample", "GMAIL_MAX_RESULTS": "not-a-number"}
+        )
+
+        self.assertEqual(config.ENABLED_CONNECTORS, ["sample"])
+        self.assertIsNone(config.GMAIL_MAX_RESULTS)
+
+    def test_outlook_selection_fails_explicitly(self):
+        loader = self.import_loader({"ENABLED_CONNECTORS": "outlook"})
+
+        with self.assertRaisesRegex(NotImplementedError, "Outlook connector is not implemented"):
+            loader.load_emails()
+
+
+if __name__ == "__main__":
+    unittest.main()
