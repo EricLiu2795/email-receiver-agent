@@ -1,4 +1,5 @@
-
+from models.classification import ClassificationBuckets, ClassifiedEmail, ClassificationResult
+from models.normalized_email import NormalizedEmail
 
 HIGH_PRIORITY_KEYWORDS = [
     "urgent",
@@ -86,39 +87,61 @@ LOW_PRIORITY_KEYWORDS = [
     "extra care",
 ]
 
-def classify_email(email):
-    text = " ".join([email["from_name"], email["from_email"], email["subject"], email["body"]])
+NEGATIVE_ACTION_PHRASES = [
+    "no action required",
+    "no response needed",
+    "you do not need to reply",
+    "no reply is necessary",
+    "no further action is required",
+]
+
+def classify_email(email: NormalizedEmail) -> ClassificationResult:
+    """Classify a NormalizedEmail with case-insensitive substring keyword matching."""
+    if not isinstance(email, NormalizedEmail):
+        raise TypeError("classify_email requires a NormalizedEmail.")
+
+    text = " ".join([email.from_name, email.from_email, email.subject, email.body])
     text = text.lower()
-    email["Priority"] = "Medium"
-    matched_keyword = None
+    priority = "low"
+    matched_keyword = _first_matching_keyword(text, HIGH_PRIORITY_KEYWORDS)
+    if matched_keyword is not None:
+        priority = "high"
+    else:
+        matched_keyword = _first_matching_keyword(text, LOW_PRIORITY_KEYWORDS)
+        if matched_keyword is None:
+            matched_keyword = _first_matching_keyword(text, MEDIUM_PRIORITY_KEYWORDS)
+            if matched_keyword is not None:
+                priority = "medium"
 
-    for word in HIGH_PRIORITY_KEYWORDS:
-        if word in text:
-            email["Priority"] = "High"
-            matched_keyword = word
-            break
-
+    has_negative_phrase = _first_matching_keyword(text, NEGATIVE_ACTION_PHRASES)
+    requires_action = priority != "low" and has_negative_phrase is None
+    suggested_action = suggest_action(matched_keyword) if requires_action else None
     if matched_keyword is None:
-        for word in LOW_PRIORITY_KEYWORDS:
-            if word in text:
-                email["Priority"] = "Low"
-                matched_keyword = word
-                break
+        reason = "No keyword matched; assigned low priority."
+    else:
+        reason = f"Matched keyword: {matched_keyword}."
+    if has_negative_phrase is not None:
+        reason = f"{reason} Explicit no-action phrase: {has_negative_phrase}."
 
-    if matched_keyword is None:
-        for word in MEDIUM_PRIORITY_KEYWORDS:
-            if word in text:
-                email["Priority"] = "Medium"
-                matched_keyword = word
-                break
+    return ClassificationResult(
+        priority=priority,
+        requires_action=requires_action,
+        reason=reason,
+        matched_rule=matched_keyword,
+        suggested_action=suggested_action,
+    )
 
-    email["matched_keyword"] = matched_keyword
-    email["suggested_action"] = suggest_action(matched_keyword)
+
+def _first_matching_keyword(text, keywords):
+    for keyword in keywords:
+        if keyword in text:
+            return keyword
+    return None
 
 
 def suggest_action(matched_keyword):
     if matched_keyword is None:
-        return "Review this email when you have time."
+        return None
 
     keyword = matched_keyword.lower()
 
@@ -148,19 +171,14 @@ def suggest_action(matched_keyword):
 
     return "Review this email and decide whether a response is needed."
 
-def bucket_emails(emails):
-    high_priority_list = []
-    medium_priority_list = []
-    low_priority_list = []
+def bucket_emails(emails: list[NormalizedEmail]) -> ClassificationBuckets:
+    buckets = ClassificationBuckets()
     for email in emails:
-        classify_email(email)
-        if email["Priority"] == "High":
-            high_priority_list.append(email)
-        elif email["Priority"] == "Medium":
-            medium_priority_list.append(email)
-        elif email["Priority"] == "Low":
-            low_priority_list.append(email)
-    
-    return high_priority_list, medium_priority_list, low_priority_list
-
-    
+        classified_email = ClassifiedEmail(email=email, classification=classify_email(email))
+        if classified_email.classification.priority == "high":
+            buckets.high.append(classified_email)
+        elif classified_email.classification.priority == "medium":
+            buckets.medium.append(classified_email)
+        else:
+            buckets.low.append(classified_email)
+    return buckets

@@ -19,12 +19,12 @@ def get_connector_loader(connector_name):
     raise ValueError(f"Unsupported connector: {connector_name}")
 
 def load_emails():
-    valid_emails = []
+    normalized_emails = []
     for connector_name in ENABLED_CONNECTORS:
         loader = get_connector_loader(connector_name)
         emails = loader()
         for email in emails:
             if not isinstance(email, NormalizedEmail):
                 raise ValueError(f"Connector {connector_name} did not return a NormalizedEmail.")
-            valid_emails.append(email.to_pipeline_dict())
-    return valid_emails
+            normalized_emails.append(email)
+    return normalized_emails
