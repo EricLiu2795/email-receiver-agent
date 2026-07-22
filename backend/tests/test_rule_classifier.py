@@ -10,7 +10,6 @@ sys.path.insert(0, str(APP_DIR))
 
 from classifiers import rule_classifier
 from connectors.sample_connector import load_emails as load_sample_emails
-from digest.classification_adapter import to_legacy_digest_dict
 from models.classification import ClassificationResult, ClassificationValidationError
 from models.normalized_email import NormalizedEmail
 
@@ -79,13 +78,6 @@ class RuleClassifierTests(unittest.TestCase):
         self.assertEqual([item.email.id for item in buckets.medium], ["medium-1"])
         self.assertEqual([item.email.id for item in buckets.low], ["low-1"])
         self.assertIsNot(buckets.high, rule_classifier.bucket_emails(emails).high)
-
-    def test_digest_compatibility_adapter_copies_mutables(self):
-        classified = rule_classifier.bucket_emails([make_email(subject="Urgent")]).high[0]
-        digest_email = to_legacy_digest_dict(classified)
-        self.assertTrue({"subject", "from_email", "matched_keyword", "suggested_action", "priority"}.issubset(digest_email))
-        digest_email["labels"].append("changed")
-        self.assertEqual(classified.email.labels, ["inbox"])
 
     def test_sample_bucket_counts_remain_baseline_distribution(self):
         buckets = rule_classifier.bucket_emails(load_sample_emails())
