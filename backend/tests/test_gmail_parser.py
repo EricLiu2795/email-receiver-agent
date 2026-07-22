@@ -56,8 +56,11 @@ class GmailParserTests(unittest.TestCase):
         self.assertEqual(decode_gmail_body("%%%not-base64%%%"), "")
 
     def test_empty_body_uses_snippet_fallback_during_conversion(self):
-        email = convert_gmail_message_to_email({"id": "1", "payload": {}, "snippet": "snippet"}, "account")
-        self.assertEqual(email["body"], "snippet")
+        email = convert_gmail_message_to_email(
+            {"id": "1", "internalDate": "0", "payload": {"headers": [{"name": "From", "value": "sender@example.com"}]}, "snippet": "snippet"},
+            "account",
+        )
+        self.assertEqual(email.body, "snippet")
 
     def test_text_attachment_is_not_selected_as_the_message_body(self):
         payload = {
@@ -80,11 +83,14 @@ class GmailParserTests(unittest.TestCase):
         self.assertFalse(has_attachment(text_part("text/html", "<img src='cid:logo'>")))
 
     def test_missing_optional_fields_are_safe(self):
-        email = convert_gmail_message_to_email({"id": "1", "payload": None, "labelIds": "bad"}, "account")
-        self.assertEqual(email["from_email"], "")
-        self.assertEqual(email["body"], "")
-        self.assertEqual(email["labels"], [])
-        self.assertFalse(email["has_attachments"])
+        email = convert_gmail_message_to_email(
+            {"id": "1", "internalDate": "0", "payload": {"headers": [{"name": "From", "value": "sender@example.com"}]}, "labelIds": "bad"},
+            "account",
+        )
+        self.assertEqual(email.from_email, "sender@example.com")
+        self.assertEqual(email.body, "")
+        self.assertEqual(email.labels, [])
+        self.assertFalse(email.has_attachments)
 
     def test_malformed_child_does_not_block_valid_sibling(self):
         payload = {"parts": ["not a part", {"mimeType": "text/plain", "body": {"data": "%%%"}}, text_part("text/plain", "valid sibling")]}

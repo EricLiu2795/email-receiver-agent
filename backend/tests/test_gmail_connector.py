@@ -8,6 +8,7 @@ APP_DIR = Path(__file__).resolve().parents[1] / "app"
 sys.path.insert(0, str(APP_DIR))
 
 from connectors import gmail_connector
+from connectors.gmail_parser import convert_gmail_message_to_email as parser_convert
 
 
 class FakeRequest:
@@ -50,7 +51,8 @@ class FakeService:
 def full_message(message_id):
     return {
         "id": message_id,
-        "payload": {"headers": []},
+        "internalDate": "0",
+        "payload": {"headers": [{"name": "From", "value": "Sender <sender@example.com>"}]},
         "snippet": f"snippet-{message_id}",
     }
 
@@ -58,7 +60,9 @@ def full_message(message_id):
 class GmailConnectorTests(unittest.TestCase):
     def load(self, list_responses, message_responses, max_results):
         service = FakeService(list_responses, message_responses)
-        with patch.object(gmail_connector, "GMAIL_QUERY", "in:inbox"):
+        with patch.object(gmail_connector, "GMAIL_QUERY", "in:inbox"), patch.object(
+            gmail_connector, "GMAIL_ACCOUNT_NAME", "test-account"
+        ):
             emails = gmail_connector.load_gmail_emails(max_results, service=service)
         return emails, service.messages_resource
 
@@ -66,7 +70,7 @@ class GmailConnectorTests(unittest.TestCase):
         emails, resource = self.load(
             {None: {"messages": [{"id": "a"}]}}, {"a": full_message("a")}, 3
         )
-        self.assertEqual([email["id"] for email in emails], ["a"])
+        self.assertEqual([email.id for email in emails], ["a"])
         self.assertEqual(len(resource.list_calls), 1)
 
     def test_multiple_pages_preserve_list_order(self):
@@ -78,7 +82,7 @@ class GmailConnectorTests(unittest.TestCase):
             {message_id: full_message(message_id) for message_id in ("a", "b", "c")},
             3,
         )
-        self.assertEqual([email["id"] for email in emails], ["a", "b", "c"])
+        self.assertEqual([email.id for email in emails], ["a", "b", "c"])
         self.assertEqual([call.get("pageToken") for call in resource.list_calls], [None, "page-2"])
 
     def test_total_limit_stops_mid_page_without_extra_detail_requests(self):
@@ -87,7 +91,7 @@ class GmailConnectorTests(unittest.TestCase):
             {message_id: full_message(message_id) for message_id in ("a", "b", "c")},
             2,
         )
-        self.assertEqual([email["id"] for email in emails], ["a", "b"])
+        self.assertEqual([email.id for email in emails], ["a", "b"])
         self.assertEqual([call["id"] for call in resource.get_calls], ["a", "b"])
         self.assertEqual(len(resource.list_calls), 1)
 
@@ -119,7 +123,7 @@ class GmailConnectorTests(unittest.TestCase):
                 {"a": full_message("a"), "b": full_message("b")},
                 3,
             )
-        self.assertEqual([email["id"] for email in emails], ["a", "b"])
+        self.assertEqual([email.id for email in emails], ["a", "b"])
         self.assertEqual(len(resource.list_calls), 2)
         self.assertIn("provider=gmail category=repeated_page_token", "\n".join(logs.output))
 
@@ -130,7 +134,7 @@ class GmailConnectorTests(unittest.TestCase):
                 {"good": full_message("good")},
                 2,
             )
-        self.assertEqual([email["id"] for email in emails], ["good"])
+        self.assertEqual([email.id for email in emails], ["good"])
         self.assertEqual([call["id"] for call in resource.get_calls], ["good"])
         self.assertIn("provider=gmail category=missing_message_id", "\n".join(logs.output))
 
@@ -141,14 +145,14 @@ class GmailConnectorTests(unittest.TestCase):
                 {"bad": RuntimeError("denied"), "good": full_message("good")},
                 2,
             )
-        self.assertEqual([email["id"] for email in emails], ["good"])
+        self.assertEqual([email.id for email in emails], ["good"])
         self.assertIn("message_id=bad category=message_fetch_failed", "\n".join(logs.output))
 
     def test_normalization_failure_isolated_from_valid_sibling(self):
         def normalize(message):
             if message["id"] == "bad":
                 raise ValueError("invalid message")
-            return {"id": message["id"]}
+            return parser_convert(message, "test-account")
 
         with patch.object(gmail_connector, "convert_gmail_message_to_email", side_effect=normalize):
             with self.assertLogs("connectors.gmail_connector", level="WARNING") as logs:
@@ -157,7 +161,19 @@ class GmailConnectorTests(unittest.TestCase):
                     {"bad": full_message("bad"), "good": full_message("good")},
                     2,
                 )
-        self.assertEqual(emails, [{"id": "good"}])
+        self.assertEqual([email.id for email in emails], ["good"])
+        self.assertIn("message_id=bad category=message_normalization_failed", "\n".join(logs.output))
+
+    def test_invalid_timestamp_isolated_from_valid_sibling(self):
+        bad_message = full_message("bad")
+        bad_message["internalDate"] = "invalid"
+        with self.assertLogs("connectors.gmail_connector", level="WARNING") as logs:
+            emails, _resource = self.load(
+                {None: {"messages": [{"id": "bad"}, {"id": "good"}]}},
+                {"bad": bad_message, "good": full_message("good")},
+                2,
+            )
+        self.assertEqual([email.id for email in emails], ["good"])
         self.assertIn("message_id=bad category=message_normalization_failed", "\n".join(logs.output))
 
     def test_list_failure_is_fatal(self):

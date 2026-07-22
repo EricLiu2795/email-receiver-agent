@@ -4,6 +4,12 @@ import base64
 import binascii
 from email.utils import parseaddr
 
+from models.email_timestamps import EmailTimestampError, parse_gmail_received_at
+from models.normalized_email import (
+    NormalizedEmail,
+    NormalizedEmailValidationError,
+    normalize_recipients,
+)
 
 class GmailMessageNormalizationError(ValueError):
     """Raised when a Gmail message lacks data required by the shared schema."""
@@ -140,8 +146,8 @@ def convert_gmail_message_to_email(message, account_name):
 
     from_header = get_header(headers, "From")
     from_name, from_email = parseaddr(from_header)
-    if not from_name:
-        from_name = from_email
+    if not from_email:
+        raise GmailMessageNormalizationError("Gmail message is missing a valid sender address.")
 
     body = extract_preferred_body(payload)
     if not body:
@@ -149,19 +155,24 @@ def convert_gmail_message_to_email(message, account_name):
         body = snippet if isinstance(snippet, str) else ""
 
     labels = message.get("labelIds", [])
-    if not isinstance(labels, list):
+    if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
         labels = []
 
-    return {
-        "id": message_id,
-        "account": account_name,
-        "provider": "gmail",
-        "from_name": from_name,
-        "from_email": from_email,
-        "to": get_header(headers, "To"),
-        "subject": get_header(headers, "Subject"),
-        "received_at": get_header(headers, "Date"),
-        "body": body,
-        "labels": labels,
-        "has_attachments": has_attachment(payload),
-    }
+    thread_id = message.get("threadId")
+    if not isinstance(thread_id, str) or not thread_id.strip():
+        thread_id = None
+
+    try:
+        return NormalizedEmail(
+            id=message_id, account=account_name, provider="gmail",
+            from_name=from_name, from_email=from_email,
+            to=normalize_recipients(get_header(headers, "To")),
+            subject=get_header(headers, "Subject"),
+            received_at=parse_gmail_received_at(
+                message.get("internalDate"), get_header(headers, "Date")
+            ),
+            body=body, labels=labels, has_attachments=has_attachment(payload),
+            thread_id=thread_id,
+        )
+    except (EmailTimestampError, NormalizedEmailValidationError) as exc:
+        raise GmailMessageNormalizationError("Gmail message could not be normalized.") from exc

@@ -1,5 +1,5 @@
-from models.email_schema import validate_email
 from config import ENABLED_CONNECTORS
+from models.normalized_email import NormalizedEmail
 
 
 def get_connector_loader(connector_name):
@@ -24,10 +24,7 @@ def load_emails():
         loader = get_connector_loader(connector_name)
         emails = loader()
         for email in emails:
-            missing_fields = validate_email(email)
-            if missing_fields:
-                raise ValueError(
-                    f"Invalid email from {connector_name}. Missing fields: {missing_fields}"
-                )
-            valid_emails.append(email)
+            if not isinstance(email, NormalizedEmail):
+                raise ValueError(f"Connector {connector_name} did not return a NormalizedEmail.")
+            valid_emails.append(email.to_pipeline_dict())
     return valid_emails
