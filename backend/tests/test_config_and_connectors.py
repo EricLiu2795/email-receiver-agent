@@ -26,7 +26,8 @@ class ConfigAndConnectorTests(unittest.TestCase):
         dotenv_values = dotenv_values or {}
 
         def fake_load_dotenv(_path):
-            os.environ.update(dotenv_values)
+            for name, value in dotenv_values.items():
+                os.environ.setdefault(name, value)
             return True
 
         with patch.dict(os.environ, environment, clear=True):
@@ -81,12 +82,45 @@ class ConfigAndConnectorTests(unittest.TestCase):
         self.assertEqual(config.ENABLED_CONNECTORS, ["sample"])
         self.assertIsNone(config.GMAIL_MAX_RESULTS)
 
-    def test_disabled_llm_shadow_mode_does_not_validate_llm_values(self):
+    def test_llm_provider_and_credentials_load_while_shadow_mode_is_disabled(self):
         config = self.import_config(
-            {"LLM_SHADOW_MODE": "false", "LLM_MAX_BODY_CHARS": "not-a-number"}
+            {"LLM_SHADOW_MODE": "false", "LLM_MAX_BODY_CHARS": "not-a-number"},
+            dotenv_values={
+                "LLM_PROVIDER": " OpenAI ",
+                "OPENAI_API_KEY": "test-openai-key",
+                "OPENAI_MODEL_ID": "gpt-5-nano",
+                "GEMINI_API_KEY": "test-gemini-key",
+                "GEMINI_MODEL_ID": "gemini-test",
+                "MOONSHOT_API_KEY": "test-moonshot-key",
+                "KIMI_BASE_URL": "https://api.moonshot.cn/v1",
+                "KIMI_MODEL_ID": "kimi-k2.6",
+                "KIMI_REASONING_EFFORT": "low",
+            },
         )
         self.assertFalse(config.LLM_SHADOW_MODE)
         self.assertIsNone(config.LLM_MAX_BODY_CHARS)
+        self.assertEqual(config.LLM_PROVIDER, "openai")
+        self.assertEqual(config.OPENAI_API_KEY, "test-openai-key")
+        self.assertEqual(config.OPENAI_MODEL_ID, "gpt-5-nano")
+        self.assertEqual(config.GEMINI_API_KEY, "test-gemini-key")
+        self.assertEqual(config.GEMINI_MODEL_ID, "gemini-test")
+        self.assertEqual(config.MOONSHOT_API_KEY, "test-moonshot-key")
+        self.assertEqual(config.KIMI_BASE_URL, "https://api.moonshot.cn/v1")
+        self.assertEqual(config.KIMI_MODEL_ID, "kimi-k2.6")
+        self.assertEqual(config.KIMI_REASONING_EFFORT, "low")
+
+    def test_environment_values_take_precedence_over_dotenv_values(self):
+        config = self.import_config(
+            {"OPENAI_MODEL_ID": "environment-model"},
+            dotenv_values={"OPENAI_MODEL_ID": "dotenv-model"},
+        )
+        self.assertEqual(config.OPENAI_MODEL_ID, "environment-model")
+
+    def test_shadow_mode_does_not_validate_provider_or_provider_credentials(self):
+        config = self.import_config({"LLM_SHADOW_MODE": "true", "LLM_PROVIDER": "unknown"})
+        self.assertEqual(config.LLM_PROVIDER, "unknown")
+        self.assertEqual(config.LLM_MODEL_ID, "structured-model")
+        self.assertIsNotNone(config.LLM_MAX_BODY_CHARS)
 
     def test_outlook_selection_fails_explicitly(self):
         loader = self.import_loader({"ENABLED_CONNECTORS": "outlook"})

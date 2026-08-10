@@ -16,6 +16,7 @@ STATE_PATH = DATA_DIR / "state.json"
 load_dotenv(ENV_PATH)
 
 SUPPORTED_CONNECTORS = {"sample", "gmail", "outlook"}
+SUPPORTED_LLM_PROVIDERS = {"gemini", "kimi", "openai"}
 
 
 class ConfigurationError(ValueError):
@@ -77,16 +78,33 @@ if "gmail" in ENABLED_CONNECTORS:
     )
     GMAIL_QUERY = os.getenv("GMAIL_QUERY", "in:inbox newer_than:2d").strip()
 
-# Shadow mode is disabled by default; its other values are not required otherwise.
+# Provider settings are exposed after dotenv loading. Provider adapters validate
+# their own credentials only when explicitly instantiated.
 LLM_SHADOW_MODE = _parse_boolean(os.getenv("LLM_SHADOW_MODE", "false"), "LLM_SHADOW_MODE")
-LLM_MODEL_ID = None
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()
+LLM_MODEL_ID = os.getenv("LLM_MODEL_ID", "structured-model").strip()
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL_ID = os.getenv("OPENAI_MODEL_ID")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+GEMINI_MODEL_ID = os.getenv("GEMINI_MODEL_ID")
+MOONSHOT_API_KEY = os.getenv("MOONSHOT_API_KEY")
+KIMI_BASE_URL = os.getenv("KIMI_BASE_URL", "https://api.moonshot.cn/v1")
+KIMI_MODEL_ID = os.getenv("KIMI_MODEL_ID", "kimi-k2.6")
+KIMI_REASONING_EFFORT = os.getenv("KIMI_REASONING_EFFORT", "low")
+
+# Shadow mode controls automatic execution only. Its tuning values are only
+# needed when normal application flow enables shadow classification.
 LLM_MAX_BODY_CHARS = None
-LLM_REQUEST_TIMEOUT_SECONDS = None
+LLM_REQUEST_TIMEOUT_SECONDS = _parse_positive_int(
+    os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "15"), "LLM_REQUEST_TIMEOUT_SECONDS"
+)
 if LLM_SHADOW_MODE:
-    LLM_MODEL_ID = os.getenv("LLM_MODEL_ID", "structured-model").strip()
     LLM_MAX_BODY_CHARS = _parse_positive_int(
         os.getenv("LLM_MAX_BODY_CHARS", "4000"), "LLM_MAX_BODY_CHARS"
     )
-    LLM_REQUEST_TIMEOUT_SECONDS = _parse_positive_int(
-        os.getenv("LLM_REQUEST_TIMEOUT_SECONDS", "15"), "LLM_REQUEST_TIMEOUT_SECONDS"
-    )
+
+# Personal WeChat side experiment is opt-in and isolated from the Inbox Agent.
+PERSONAL_AGENT_ENABLED = _parse_boolean(
+    os.getenv("PERSONAL_AGENT_ENABLED", "false"), "PERSONAL_AGENT_ENABLED"
+)
+PERSONAL_WECHAT_ALLOWED_CONTACT = os.getenv("PERSONAL_WECHAT_ALLOWED_CONTACT", "").strip()

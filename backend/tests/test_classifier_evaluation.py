@@ -43,6 +43,19 @@ class ClassifierEvaluationTests(unittest.TestCase):
             with self.assertRaises(EvaluationDatasetError):
                 load_evaluation_cases(path)
 
+    def test_blind_holdout_is_separate_balanced_and_typed(self):
+        holdout_path = APP_DIR.parent / "data" / "classification_holdout_cases_v1.json"
+        cases = load_evaluation_cases(holdout_path)
+        self.assertEqual(len(cases), 60)
+        self.assertEqual({case.expected_priority for case in cases}, {"high", "medium", "low"})
+        self.assertEqual(sum(case.expected_priority == "high" for case in cases), 20)
+        self.assertEqual(sum(case.expected_priority == "medium" for case in cases), 20)
+        self.assertEqual(sum(case.expected_priority == "low" for case in cases), 20)
+        self.assertEqual(sum(case.expected_requires_action for case in cases), 20)
+        self.assertTrue(all(isinstance(case.email, NormalizedEmail) for case in cases))
+        development_ids = {case.case_id for case in load_evaluation_cases()}
+        self.assertTrue(development_ids.isdisjoint(case.case_id for case in cases))
+
     def test_priority_action_metrics_confusion_and_failures(self):
         cases = [
             make_case("high", "high", True),

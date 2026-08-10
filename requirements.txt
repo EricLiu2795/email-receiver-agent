@@ -5,3 +5,4 @@ google-auth-oauthlib
 msal
 requests
 google-genai
+openai

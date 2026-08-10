@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 import json
-import os
+import importlib
 
 from llm.structured_classifier import LLMClassificationRequest
 
@@ -43,8 +43,9 @@ class GeminiStructuredModelClient:
     """One-request adapter using Google GenAI JSON-schema structured output."""
 
     def __init__(self, api_key=None, model_id=None, sdk_client=None, sdk_factory=None):
-        api_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY")
-        model_id = model_id if model_id is not None else os.getenv("GEMINI_MODEL_ID")
+        config = importlib.import_module("config")
+        api_key = api_key if api_key is not None else config.GEMINI_API_KEY
+        model_id = model_id if model_id is not None else config.GEMINI_MODEL_ID
         if not isinstance(api_key, str) or not api_key.strip():
             raise GeminiClientConfigurationError("Gemini API key is not configured.")
         if not isinstance(model_id, str) or not model_id.strip():

@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
+import importlib
 import json
-import os
 from pathlib import Path
 import sys
 import unittest
@@ -88,7 +88,8 @@ class GeminiClientTests(unittest.TestCase):
         self.assertEqual(adapter.usage_summary.output_tokens, 2)
 
     def test_missing_key_and_provider_failures_are_sanitized(self):
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "", "GEMINI_MODEL_ID": ""}, clear=False):
+        active_config = importlib.import_module("config")
+        with patch.object(active_config, "GEMINI_API_KEY", ""), patch.object(active_config, "GEMINI_MODEL_ID", ""):
             with self.assertRaisesRegex(GeminiClientConfigurationError, "API key"):
                 GeminiStructuredModelClient()
         adapter, _sdk = self.make_adapter(error=RuntimeError("network failure with secret body"))
