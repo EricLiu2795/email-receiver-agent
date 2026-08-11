@@ -13,7 +13,7 @@ import sqlite3
 from storage.schema import create_initial_schema
 
 
-CURRENT_SCHEMA_VERSION = 4
+CURRENT_SCHEMA_VERSION = 5
 
 
 class DatabaseSchemaError(RuntimeError):
@@ -144,6 +144,164 @@ def _migrate_v3_to_v4(connection: sqlite3.Connection) -> None:
     )
 
 
+def _migrate_v4_to_v5(connection: sqlite3.Connection) -> None:
+    """Add the durable H4 Action and hydration-completeness substrate.
+
+    This migration intentionally creates storage only.  Repository methods,
+    transition policy, and runtime dual-writing are deferred to later H4
+    tasks.  Evidence/provenance references remain JSON documents because the
+    frozen domain contract treats them as stable references, not copied email
+    payloads.
+    """
+
+    connection.execute(
+        """
+        CREATE TABLE actions (
+            action_id TEXT PRIMARY KEY,
+            conversation_id TEXT NOT NULL
+                REFERENCES conversations(conversation_id) ON DELETE CASCADE,
+            lifecycle_state TEXT NOT NULL CHECK (
+                lifecycle_state IN (
+                    'needs_user_action',
+                    'waiting_for_other_party',
+                    'completed',
+                    'cancelled'
+                )
+            ),
+            goal TEXT NOT NULL,
+            resolution_description TEXT,
+            due_at TEXT,
+            due_at_precision TEXT CHECK (
+                due_at_precision IS NULL OR due_at_precision IN ('date', 'datetime')
+            ),
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            supporting_evidence_json TEXT NOT NULL DEFAULT '[]',
+            UNIQUE (action_id, conversation_id),
+            CHECK (
+                (due_at IS NULL AND due_at_precision IS NULL)
+                OR (due_at IS NOT NULL AND due_at_precision IS NOT NULL)
+            )
+        )
+        """
+    )
+    connection.execute(
+        """
+        CREATE TABLE action_events (
+            event_id TEXT PRIMARY KEY,
+            action_id TEXT NOT NULL
+                REFERENCES actions(action_id) ON DELETE CASCADE,
+            conversation_id TEXT NOT NULL
+                REFERENCES conversations(conversation_id) ON DELETE CASCADE,
+            event_type TEXT NOT NULL CHECK (
+                event_type IN (
+                    'created',
+                    'state_transitioned',
+                    'due_date_updated',
+                    'user_override',
+                    'recommendation_recorded'
+                )
+            ),
+            occurred_at TEXT NOT NULL,
+            origin TEXT NOT NULL CHECK (
+                origin IN ('user', 'model_plus_application_policy', 'system_or_migration')
+            ),
+            provenance_reason TEXT NOT NULL,
+            provenance_reason_code TEXT,
+            provenance_metadata_json TEXT NOT NULL DEFAULT '{}',
+            previous_state TEXT CHECK (
+                previous_state IS NULL OR previous_state IN (
+                    'needs_user_action',
+                    'waiting_for_other_party',
+                    'completed',
+                    'cancelled'
+                )
+            ),
+            resulting_state TEXT CHECK (
+                resulting_state IS NULL OR resulting_state IN (
+                    'needs_user_action',
+                    'waiting_for_other_party',
+                    'completed',
+                    'cancelled'
+                )
+            ),
+            supporting_evidence_json TEXT NOT NULL DEFAULT '[]',
+            due_date_operation TEXT CHECK (
+                due_date_operation IS NULL OR due_date_operation IN ('set', 'clear')
+            ),
+            due_at TEXT,
+            due_at_precision TEXT CHECK (
+                due_at_precision IS NULL OR due_at_precision IN ('date', 'datetime')
+            ),
+            FOREIGN KEY (action_id, conversation_id)
+                REFERENCES actions(action_id, conversation_id) ON DELETE CASCADE,
+            CHECK (
+                event_type <> 'state_transitioned'
+                OR (previous_state IS NOT NULL AND resulting_state IS NOT NULL)
+            ),
+            CHECK (
+                (due_date_operation IS NULL AND due_at IS NULL AND due_at_precision IS NULL)
+                OR (due_date_operation = 'clear' AND due_at IS NULL AND due_at_precision IS NULL)
+                OR (due_date_operation = 'set' AND due_at IS NOT NULL AND due_at_precision IS NOT NULL)
+            ),
+            CHECK (
+                (due_at IS NULL AND due_at_precision IS NULL)
+                OR (due_at IS NOT NULL AND due_at_precision IS NOT NULL)
+            )
+        )
+        """
+    )
+    connection.execute(
+        """
+        CREATE TABLE conversation_hydration_status (
+            conversation_id TEXT PRIMARY KEY
+                REFERENCES conversations(conversation_id) ON DELETE CASCADE,
+            observed_at TEXT NOT NULL,
+            status TEXT NOT NULL CHECK (
+                status IN (
+                    'complete',
+                    'incomplete',
+                    'unknown',
+                    'failed',
+                    'unsupported',
+                    'missing_reference'
+                )
+            ),
+            complete INTEGER CHECK (complete IS NULL OR complete IN (0, 1)),
+            chronology_complete INTEGER CHECK (
+                chronology_complete IS NULL OR chronology_complete IN (0, 1)
+            ),
+            skipped_evidence_count INTEGER CHECK (
+                skipped_evidence_count IS NULL OR skipped_evidence_count >= 0
+            ),
+            CHECK (
+                (status = 'complete' AND complete = 1)
+                OR (status = 'incomplete' AND complete = 0)
+                OR status IN ('unknown', 'failed', 'unsupported', 'missing_reference')
+            )
+        )
+        """
+    )
+    connection.execute(
+        "CREATE INDEX idx_actions_conversation ON actions(conversation_id)"
+    )
+    connection.execute(
+        "CREATE INDEX idx_actions_lifecycle_state ON actions(lifecycle_state)"
+    )
+    connection.execute(
+        "CREATE INDEX idx_action_events_action_occurred "
+        "ON action_events(action_id, occurred_at, event_id)"
+    )
+    connection.execute(
+        "CREATE INDEX idx_action_events_conversation_occurred "
+        "ON action_events(conversation_id, occurred_at, event_id)"
+    )
+    connection.execute(
+        "CREATE INDEX idx_conversation_hydration_status_status "
+        "ON conversation_hydration_status(status)"
+    )
+
+
 # The key is the version being upgraded from.  Keeping this registry explicit
 # makes the next migration a small addition rather than a runtime ALTER TABLE
 # scattered through store methods.
@@ -151,6 +309,7 @@ MIGRATIONS: dict[int, Migration] = {
     1: _migrate_v1_to_v2,
     2: _migrate_v2_to_v3,
     3: _migrate_v3_to_v4,
+    4: _migrate_v4_to_v5,
 }
 
 
