@@ -12,8 +12,8 @@ import sys
 from uuid import uuid4
 
 from classifiers.rule_classifier import classify_email as classify_with_rules
-from config import DATA_DIR
-from connectors.email_loader import get_connector_loader
+from config import DATA_DIR, DEFAULT_DATABASE_PATH, resolve_database_path
+from connectors.email_loader import get_connector_loader, get_hydration_provider_factories
 from delivery.providers import (
     ConsoleDeliveryProvider,
     DeliveryError,
@@ -23,11 +23,13 @@ from delivery.providers import (
 from digest.digest_generator import build_digest, render_digest_text
 from llm.kimi_client import KimiStructuredModelClient
 from llm.structured_classifier import StructuredLLMClassifier
-from models.normalized_email import NormalizedEmail
+from models.normalized_email import MessageDirection, NormalizedEmail
 from storage.sqlite_store import SQLiteStore
+from storage.tracking_policy import apply_tracking_recommendation
+from services.conversation_hydration import ConversationHydrationService
 
 
-DEFAULT_DB_PATH = DATA_DIR / "inbox_mvp.sqlite3"
+DEFAULT_DB_PATH = DEFAULT_DATABASE_PATH
 DEFAULT_FILE_PATH = DATA_DIR / "action_pack.md"
 
 
@@ -61,6 +63,9 @@ class OfflineKimiReplayClient:
             "reason": result.reason,
             "suggested_action": result.suggested_action,
             "matched_rule": result.matched_rule,
+            "should_track_conversation": result.should_track_conversation,
+            "tracking_reason": result.tracking_reason,
+            "tracking_goal": result.tracking_goal,
         }
 
 
@@ -84,12 +89,14 @@ def _make_delivery(channel: str, output_file: str | None, webhook_url: str | Non
 
 def run_mvp(
     connector_name: str = "sample",
-    db_path: str | Path = DEFAULT_DB_PATH,
+    db_path: str | Path | None = None,
     delivery_channel: str = "console",
     output_file: str | Path | None = None,
     webhook_url: str | None = None,
     live_kimi: bool = False,
+    hydration_providers: dict[str, object] | None = None,
 ):
+    db_path = resolve_database_path(db_path)
     loader = get_connector_loader(connector_name)
     ingested_emails = loader()
     classifier, provider_name, model_id = _make_classifier(live_kimi)
@@ -98,10 +105,19 @@ def run_mvp(
     run_id = f"mvp_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid4().hex[:8]}"
 
     with SQLiteStore(db_path) as store:
+        if hydration_providers is None:
+            hydration_providers = get_hydration_provider_factories(connector_name)
+        hydration_service = ConversationHydrationService(store, hydration_providers)
+        hydration_outcomes = []
         for email in ingested_emails:
             if store.classification_exists(email):
                 continue
             store.upsert_email(email)
+            if email.direction is MessageDirection.OUTBOUND:
+                # Outbound messages are conversation evidence.  They are not
+                # inbound work requests and therefore do not enter the
+                # existing action/digest classification path.
+                continue
             try:
                 classification = classifier.classify_email(email)
                 classification_provider = provider_name
@@ -111,6 +127,13 @@ def run_mvp(
                 fallback_count += 1
             store.upsert_classification(email, classification, classification_provider, model_id)
             classified_count += 1
+            conversation_id = store.conversation_id_for_email(email)
+            if apply_tracking_recommendation(store, conversation_id, classification):
+                hydration_outcomes.append(
+                    hydration_service.hydrate_conversation(conversation_id)
+                )
+
+        hydration_outcomes.extend(hydration_service.refresh_tracked_conversations())
 
         buckets = store.load_classified_buckets()
         digest = build_digest(buckets)
@@ -135,15 +158,22 @@ def run_mvp(
         "delivery_channel": delivery.channel,
         "delivery_status": delivery_result.status,
         "database_counts": counts,
+        "database_path": str(db_path),
         "provider": provider_name,
         "model_id": model_id,
+        "hydration_attempts": sum(
+            outcome.status != "already_attempted" for outcome in hydration_outcomes
+        ),
+        "hydration_successes": sum(
+            outcome.status == "hydrated" for outcome in hydration_outcomes
+        ),
     }
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Run the local Inbox Operations Agent MVP.")
     parser.add_argument("--connector", default="sample", choices=("sample", "gmail"))
-    parser.add_argument("--db-path", default=str(DEFAULT_DB_PATH))
+    parser.add_argument("--db-path", help="Optional SQLite path override; defaults to the canonical Inbox database.")
     parser.add_argument("--delivery", default="console", choices=("console", "file", "wecom"))
     parser.add_argument("--output-file")
     parser.add_argument("--wecom-webhook")
@@ -177,4 +207,3 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

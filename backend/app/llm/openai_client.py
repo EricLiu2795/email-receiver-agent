@@ -17,6 +17,9 @@ OPENAI_CLASSIFICATION_SCHEMA = {
         "reason",
         "suggested_action",
         "matched_rule",
+        "should_track_conversation",
+        "tracking_reason",
+        "tracking_goal",
     ],
     "properties": {
         "priority": {"type": "string", "enum": ["high", "medium", "low"]},
@@ -24,6 +27,9 @@ OPENAI_CLASSIFICATION_SCHEMA = {
         "reason": {"type": "string"},
         "suggested_action": {"type": ["string", "null"]},
         "matched_rule": {"type": ["string", "null"]},
+        "should_track_conversation": {"type": "boolean"},
+        "tracking_reason": {"type": ["string", "null"]},
+        "tracking_goal": {"type": ["string", "null"]},
     },
 }
 

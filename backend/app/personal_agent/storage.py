@@ -4,6 +4,7 @@ from pathlib import Path
 import sqlite3
 
 from personal_agent.models import IncomingMessage, OutgoingMessage
+from storage.migrations.runner import ensure_current_schema
 
 
 class PersonalChatStore:
@@ -15,21 +16,12 @@ class PersonalChatStore:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(self.path)
         self.connection.row_factory = sqlite3.Row
-        self.connection.execute(
-            """
-            CREATE TABLE IF NOT EXISTS chat_messages (
-                message_id TEXT PRIMARY KEY,
-                conversation_id TEXT NOT NULL,
-                direction TEXT NOT NULL,
-                sender_id TEXT NOT NULL,
-                role TEXT NOT NULL,
-                text TEXT NOT NULL,
-                timestamp TEXT NOT NULL,
-                provider TEXT NOT NULL
-            )
-            """
-        )
-        self.connection.commit()
+        self.connection.execute("PRAGMA foreign_keys = ON")
+        try:
+            ensure_current_schema(self.connection)
+        except Exception:
+            self.close()
+            raise
         return self
 
     def close(self):

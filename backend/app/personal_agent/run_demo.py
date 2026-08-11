@@ -4,19 +4,16 @@ import argparse
 from pathlib import Path
 import sys
 
+from personal_agent.bootstrap import build_personal_agent_runtime
 from personal_agent.chat_agent import MockChatAgent
 from personal_agent.providers.mock import MockPersonalMessagingProvider
-from personal_agent.router import MessageRouter
-from personal_agent.service import EmailAgentService
-from personal_agent.service_runner import PersonalAgentRuntime
-from personal_agent.storage import PersonalChatStore
 
 
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="Run the offline personal-agent mock transport demo.")
-    parser.add_argument("--db-path", required=True, help="SQLite database containing persisted Inbox Agent results.")
+    parser.add_argument("--db-path", help="Optional SQLite path override; defaults to the canonical Inbox database.")
     parser.add_argument("--allowed-contact", required=True, help="Non-secret local identity of the main WeChat account.")
     parser.add_argument("--message", default="/update", help="One incoming mock message.")
     parser.add_argument("--sender-id", help="Incoming sender identity; defaults to --allowed-contact.")
@@ -24,14 +21,15 @@ def main(argv=None) -> int:
     arguments = parser.parse_args(argv)
 
     provider = MockPersonalMessagingProvider()
-    with PersonalChatStore(arguments.db_path) as chat_store:
-        router = MessageRouter(
-            arguments.allowed_contact,
-            EmailAgentService(arguments.db_path),
-            MockChatAgent(),
-            chat_store,
-        )
-        runtime = PersonalAgentRuntime(provider, router)
+    bundle = build_personal_agent_runtime(
+        provider=provider,
+        db_path=arguments.db_path,
+        allowed_contact=arguments.allowed_contact,
+        chat_agent=MockChatAgent(),
+    )
+    try:
+        runtime = bundle.runtime
+        chat_store = bundle.chat_store
         if arguments.proactive:
             outgoing = runtime.send_proactive_update()
             print(f"proactive_sent recipient={outgoing.recipient_id} chars={len(outgoing.text)}")
@@ -47,6 +45,8 @@ def main(argv=None) -> int:
             print("--- mock outbound response ---")
             print(response.text)
         print(f"responses={len(responses)} chat_messages={chat_store.count()}")
+    finally:
+        bundle.chat_store.close()
     return 0
 
 

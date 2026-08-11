@@ -23,20 +23,22 @@ From the repository root:
 
 ```powershell
 Set-Location backend/app
-$demo = Join-Path $env:TEMP "inbox-mvp-demo.sqlite3"
-python -m run_mvp --connector sample --db-path $demo --delivery console
+python -m run_mvp --connector sample --delivery console
 ```
 
 The same command can deliver to a local Markdown file:
 
 ```powershell
-python -m run_mvp --connector sample --db-path ..\data\inbox_mvp.sqlite3 --delivery file --output-file ..\data\action_pack.md
+python -m run_mvp --connector sample --delivery file --output-file ..\data\action_pack.md
 ```
 
 The command ingests the ten sample messages, classifies them through the Kimi
 K2.6-shaped structured boundary, persists records, reloads classifications from
 SQLite, builds the digest, and delivers it. No Gmail credentials or Kimi key is
 needed for this offline path.
+
+The default database is `backend/data/inbox_agent.sqlite3`. Use `--db-path`
+only for an isolated test or temporary run.
 
 For an explicitly live Kimi run, configure the existing Kimi environment and add
 `--live-kimi`. This may incur provider usage and is not part of the offline test

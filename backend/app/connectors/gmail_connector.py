@@ -1,4 +1,9 @@
 from config import GMAIL_ACCOUNT_NAME, GMAIL_MAX_RESULTS, GMAIL_QUERY
+from connectors.hydration import (
+    ConversationHydrationConfigurationError,
+    ConversationHydrationError,
+    ConversationHydrationResult,
+)
 from connectors.gmail_parser import (
     convert_gmail_message_to_email as _convert_gmail_message_to_email,
     decode_gmail_body,
@@ -13,6 +18,10 @@ logger = logging.getLogger(__name__)
 
 class GmailConnectorError(RuntimeError):
     """Raised when Gmail cannot list messages for the current connector run."""
+
+
+class GmailConversationHydrationError(ConversationHydrationError):
+    """Raised when Gmail cannot fetch or normalize a requested conversation."""
 
 
 def _get_gmail_service():
@@ -128,6 +137,100 @@ def load_gmail_emails(max_results=GMAIL_MAX_RESULTS, service=None):
         page_token = next_page_token
 
     return emails
+
+
+class GmailConversationHydrationProvider:
+    """Optional Gmail implementation of the provider-neutral hydration contract.
+
+    This class performs one ``threads.get`` request and returns normalized
+    evidence only. It has no SQLite, classification, or digest side effects.
+    """
+
+    provider_name = "gmail"
+
+    def __init__(self, account_name=None, service=None):
+        self.account_name = account_name or GMAIL_ACCOUNT_NAME
+        if not isinstance(self.account_name, str) or not self.account_name.strip():
+            raise ConversationHydrationConfigurationError(
+                "Gmail hydration requires an account identity."
+            )
+        self.account_name = self.account_name.strip()
+        if service is None and self.account_name != GMAIL_ACCOUNT_NAME:
+            raise ConversationHydrationConfigurationError(
+                "Gmail hydration account is not the configured authenticated account."
+            )
+        try:
+            self.service = service if service is not None else _get_gmail_service()
+        except Exception as exc:
+            raise GmailConversationHydrationError(
+                "Unable to create the Gmail service for conversation hydration."
+            ) from exc
+
+    def fetch_conversation(self, account, provider_conversation_id):
+        if not isinstance(account, str) or not account.strip():
+            raise ConversationHydrationConfigurationError(
+                "Gmail hydration requires an account identity."
+            )
+        if account.strip() != self.account_name:
+            raise ConversationHydrationConfigurationError(
+                "Gmail hydration account does not match the configured provider context."
+            )
+        if not isinstance(provider_conversation_id, str) or not provider_conversation_id.strip():
+            raise ConversationHydrationConfigurationError(
+                "A provider conversation identifier is required for Gmail hydration."
+            )
+
+        try:
+            response = self.service.users().threads().get(
+                userId="me",
+                id=provider_conversation_id.strip(),
+                format="full",
+            ).execute()
+        except Exception as exc:
+            raise GmailConversationHydrationError(
+                "Gmail conversation request failed."
+            ) from exc
+
+        if not isinstance(response, dict) or not isinstance(response.get("messages"), list):
+            raise GmailConversationHydrationError(
+                "Gmail conversation response did not contain a message list."
+            )
+
+        normalized = []
+        skipped_message_count = 0
+        for raw_message in response["messages"]:
+            message_id = raw_message.get("id") if isinstance(raw_message, dict) else None
+            try:
+                email = _convert_gmail_message_to_email(raw_message, self.account_name)
+            except Exception:
+                skipped_message_count += 1
+                logger.warning(
+                    "provider=gmail category=conversation_message_normalization_failed message_id=%s",
+                    message_id if isinstance(message_id, str) else "unavailable",
+                )
+                continue
+            # Gmail normally includes threadId on each message. If a mocked or
+            # older response omits it, the requested provider hint is still
+            # trustworthy and may be filled without inventing a new identity.
+            if email.provider_conversation_id is None:
+                email.provider_conversation_id = provider_conversation_id.strip()
+                email.thread_id = provider_conversation_id.strip()
+            normalized.append(email)
+
+        if not normalized:
+            raise GmailConversationHydrationError(
+                "Gmail conversation contained no usable normalized messages."
+            )
+        normalized.sort(key=lambda email: (email.received_at, email.id))
+        return ConversationHydrationResult(
+            normalized,
+            complete=skipped_message_count == 0,
+            skipped_message_count=skipped_message_count,
+        )
+
+
+# Descriptive alias for callers that prefer the shorter provider name.
+GmailConversationProvider = GmailConversationHydrationProvider
 
 def convert_gmail_message_to_email(message):
     return _convert_gmail_message_to_email(message, GMAIL_ACCOUNT_NAME)

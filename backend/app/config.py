@@ -12,6 +12,8 @@ GMAIL_CREDENTIALS_PATH = CREDENTIALS_DIR / "gmail_credentials.json"
 GMAIL_TOKEN_PATH = CREDENTIALS_DIR / "gmail_token.json"
 SAMPLE_EMAILS_PATH = DATA_DIR / "sample_emails.json"
 STATE_PATH = DATA_DIR / "state.json"
+DEFAULT_DATABASE_PATH = DATA_DIR / "inbox_agent.sqlite3"
+PERSONAL_WECHAT_CREDENTIALS_PATH = CREDENTIALS_DIR / "personal_wechat_ilink.json"
 
 load_dotenv(ENV_PATH)
 
@@ -91,6 +93,7 @@ MOONSHOT_API_KEY = os.getenv("MOONSHOT_API_KEY")
 KIMI_BASE_URL = os.getenv("KIMI_BASE_URL", "https://api.moonshot.cn/v1")
 KIMI_MODEL_ID = os.getenv("KIMI_MODEL_ID", "kimi-k2.6")
 KIMI_REASONING_EFFORT = os.getenv("KIMI_REASONING_EFFORT", "low")
+INBOX_DB_PATH = os.getenv("INBOX_DB_PATH", "").strip()
 
 # Shadow mode controls automatic execution only. Its tuning values are only
 # needed when normal application flow enables shadow classification.
@@ -107,4 +110,18 @@ if LLM_SHADOW_MODE:
 PERSONAL_AGENT_ENABLED = _parse_boolean(
     os.getenv("PERSONAL_AGENT_ENABLED", "false"), "PERSONAL_AGENT_ENABLED"
 )
-PERSONAL_WECHAT_ALLOWED_CONTACT = os.getenv("PERSONAL_WECHAT_ALLOWED_CONTACT", "").strip()
+
+
+def resolve_database_path(explicit_cli_path=None) -> Path:
+    """Resolve the one local SQLite path shared by Inbox and personal agents.
+
+    Explicit CLI paths are intentionally useful for tests and isolated runs.
+    A configured relative path is interpreted relative to the repository root;
+    the built-in default is stable and repository-local.
+    """
+    if explicit_cli_path is not None and str(explicit_cli_path).strip():
+        return Path(explicit_cli_path).expanduser()
+    if INBOX_DB_PATH:
+        configured = Path(INBOX_DB_PATH).expanduser()
+        return configured if configured.is_absolute() else PROJECT_ROOT / configured
+    return DEFAULT_DATABASE_PATH

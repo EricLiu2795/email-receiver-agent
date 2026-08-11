@@ -15,7 +15,7 @@ HELP_TEXT = "Commands: /help, /today, /update, /action. /waiting is not implemen
 class MessageRouter:
     def __init__(self, allowed_contact: str, email_service: EmailAgentService, chat_agent: ChatAgent, chat_store: PersonalChatStore):
         if not isinstance(allowed_contact, str) or not allowed_contact.strip():
-            raise ValueError("PERSONAL_WECHAT_ALLOWED_CONTACT must be configured for routing.")
+            raise ValueError("A personal-agent owner/contact must be configured for routing.")
         self.allowed_contact = allowed_contact.strip()
         self.email_service = email_service
         self.chat_agent = chat_agent
@@ -55,4 +55,3 @@ class MessageRouter:
             f"{incoming.message_id}|outbound|{outgoing.text}".encode("utf-8")
         ).hexdigest()[:24]
         self.chat_store.save_outgoing(outgoing, message_id)
-

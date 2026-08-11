@@ -15,6 +15,11 @@ def load_emails():
             received_at=parse_sample_received_at(email.get("received_at")), body=email.get("body", ""),
             labels=email.get("labels", []), has_attachments=email.get("has_attachments", False),
             thread_id=email.get("thread_id"),
+            direction=email.get("direction", "unknown"),
+            rfc_message_id=email.get("rfc_message_id"),
+            in_reply_to=email.get("in_reply_to"),
+            references=email.get("references", []),
+            provider_conversation_id=email.get("provider_conversation_id"),
         )
         for email in sample_emails
     ]

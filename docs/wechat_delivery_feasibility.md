@@ -50,9 +50,8 @@ From the repository root:
 
 ```powershell
 Set-Location backend/app
-python -m run_mvp --connector sample --delivery wecom --wecom-webhook $env:WECOM_WEBHOOK_URL --db-path ..\data\inbox_mvp.sqlite3
+python -m run_mvp --connector sample --delivery wecom --wecom-webhook $env:WECOM_WEBHOOK_URL
 ```
 
 The webhook URL must not be committed to `.env`, `.env.example`, source files,
 SQLite rows, or logs.
-

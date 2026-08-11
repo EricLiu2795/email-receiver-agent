@@ -16,6 +16,9 @@ class ClassificationResult:
     reason: str
     matched_rule: str | None
     suggested_action: str | None
+    should_track_conversation: bool = False
+    tracking_reason: str | None = None
+    tracking_goal: str | None = None
 
     def __post_init__(self):
         if self.priority not in {"high", "medium", "low"}:
@@ -28,6 +31,16 @@ class ClassificationResult:
             raise ClassificationValidationError("Classification matched_rule must be text or None.")
         if self.suggested_action is not None and not isinstance(self.suggested_action, str):
             raise ClassificationValidationError("Classification suggested_action must be text or None.")
+        if not isinstance(self.should_track_conversation, bool):
+            raise ClassificationValidationError(
+                "Classification should_track_conversation must be Boolean."
+            )
+        for field_name in ("tracking_reason", "tracking_goal"):
+            value = getattr(self, field_name)
+            if value is not None and not isinstance(value, str):
+                raise ClassificationValidationError(
+                    f"Classification {field_name} must be text or None."
+                )
 
 
 @dataclass(frozen=True)

@@ -18,6 +18,21 @@ def get_connector_loader(connector_name):
 
     raise ValueError(f"Unsupported connector: {connector_name}")
 
+
+def get_hydration_provider_factories(connector_name):
+    """Return provider-capability factories for a connector composition.
+
+    Provider selection stays in the connector boundary; the hydration service
+    itself only consumes the provider-neutral capability.
+    """
+    if connector_name == "gmail":
+        from connectors.gmail_connector import GmailConversationHydrationProvider
+
+        return {
+            "gmail": lambda account: GmailConversationHydrationProvider(account_name=account)
+        }
+    return {}
+
 def load_emails():
     normalized_emails = []
     for connector_name in ENABLED_CONNECTORS:

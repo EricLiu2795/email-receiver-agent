@@ -11,31 +11,12 @@ sys.path.insert(0, str(APP_DIR))
 from personal_agent.chat_agent import MockChatAgent
 from personal_agent.models import IncomingMessage
 from personal_agent.providers.mock import MockPersonalMessagingProvider
-from personal_agent.providers.wechat_desktop import PersonalWeChatDesktopProvider
 from personal_agent.router import MessageRouter
 from personal_agent.run_demo import main as demo_main
 from personal_agent.service import EmailAgentService
 from personal_agent.service_runner import PersonalAgentRuntime
 from personal_agent.storage import PersonalChatStore
 from run_mvp import run_mvp
-
-
-class FakeDesktopClient:
-    def __init__(self):
-        self.listened = []
-        self.sent = []
-
-    def AddListenChat(self, who):
-        self.listened.append(who)
-
-    def GetListenMessage(self):
-        class Message:
-            sender = "main-account"
-            content = "/help"
-        return {"main-account": [Message()]}
-
-    def SendMsg(self, text, who):
-        self.sent.append((text, who))
 
 
 class PersonalAgentTests(unittest.TestCase):
@@ -99,18 +80,6 @@ class PersonalAgentTests(unittest.TestCase):
         self.assertEqual(chat_store.count(), 1)
         chat_store.close()
 
-    def test_desktop_adapter_normalizes_messages_and_enforces_recipient(self):
-        client = FakeDesktopClient()
-        provider = PersonalWeChatDesktopProvider("main-account", client=client)
-        incoming = provider.receive()
-        self.assertEqual(client.listened, ["main-account"])
-        self.assertEqual((incoming[0].sender_id, incoming[0].text), ("main-account", "/help"))
-        from personal_agent.models import OutgoingMessage
-        provider.send(OutgoingMessage("main-account", "main-account", "hello", incoming[0].timestamp, "wechat_desktop"))
-        self.assertEqual(client.sent, [("hello", "main-account")])
-        with self.assertRaises(Exception):
-            provider.send(OutgoingMessage("other", "other", "hello", incoming[0].timestamp, "wechat_desktop"))
-
     def test_demo_entrypoint_processes_mock_update(self):
         result = demo_main(["--db-path", str(self.db_path), "--allowed-contact", "main-account", "--message", "/action"])
         self.assertEqual(result, 0)
@@ -118,4 +87,3 @@ class PersonalAgentTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

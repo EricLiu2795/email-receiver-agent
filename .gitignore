@@ -3,5 +3,7 @@ __pycache__/
 *.py[cod]
 *.pyc
 backend/data/state.json
+backend/data/*.sqlite3
+backend/data/action_pack.md
 credentials/
 evaluation_runs/

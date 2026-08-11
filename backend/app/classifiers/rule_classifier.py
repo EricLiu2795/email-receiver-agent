@@ -1,5 +1,5 @@
 from models.classification import ClassificationBuckets, ClassifiedEmail, ClassificationResult
-from models.normalized_email import NormalizedEmail
+from models.normalized_email import MessageDirection, NormalizedEmail
 
 HIGH_PRIORITY_KEYWORDS = [
     "urgent",
@@ -87,6 +87,12 @@ LOW_PRIORITY_KEYWORDS = [
     "extra care",
 ]
 
+TRACKING_KEYWORDS = {
+    "meeting", "interview", "recruiter", "application", "research",
+    "professor", "project", "approval", "schedule", "follow up",
+    "next steps", "support case", "financial aid",
+}
+
 NEGATIVE_ACTION_PHRASES = [
     "no action required",
     "no response needed",
@@ -123,12 +129,22 @@ def classify_email(email: NormalizedEmail) -> ClassificationResult:
     if has_negative_phrase is not None:
         reason = f"{reason} Explicit no-action phrase: {has_negative_phrase}."
 
+    should_track = matched_keyword in TRACKING_KEYWORDS
+    tracking_reason = None
+    tracking_goal = None
+    if should_track:
+        tracking_reason = f"The conversation contains an ongoing-process signal: {matched_keyword}."
+        tracking_goal = "Monitor future updates, decisions, or requests in this conversation."
+
     return ClassificationResult(
         priority=priority,
         requires_action=requires_action,
         reason=reason,
         matched_rule=matched_keyword,
         suggested_action=suggested_action,
+        should_track_conversation=should_track,
+        tracking_reason=tracking_reason,
+        tracking_goal=tracking_goal,
     )
 
 
@@ -174,6 +190,10 @@ def suggest_action(matched_keyword):
 def bucket_emails(emails: list[NormalizedEmail]) -> ClassificationBuckets:
     buckets = ClassificationBuckets()
     for email in emails:
+        if email.direction is MessageDirection.OUTBOUND:
+            # Outbound messages are retained as conversation evidence.  The
+            # legacy action classifier only handles inbound work requests.
+            continue
         classified_email = ClassifiedEmail(email=email, classification=classify_email(email))
         if classified_email.classification.priority == "high":
             buckets.high.append(classified_email)

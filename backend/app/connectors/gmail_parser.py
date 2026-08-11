@@ -6,9 +6,11 @@ from email.utils import parseaddr
 
 from models.email_timestamps import EmailTimestampError, parse_gmail_received_at
 from models.normalized_email import (
+    MessageDirection,
     NormalizedEmail,
     NormalizedEmailValidationError,
     normalize_recipients,
+    normalize_references,
 )
 
 class GmailMessageNormalizationError(ValueError):
@@ -130,6 +132,25 @@ def get_header(headers, name):
     return ""
 
 
+def derive_gmail_direction(label_ids, from_email, account_name):
+    """Map Gmail evidence to the provider-neutral direction enum.
+
+    ``SENT`` and ``INBOX`` are interpreted only at this provider boundary.
+    If labels do not establish direction, an account configured as an email
+    address can provide a conservative sender comparison; otherwise direction
+    remains unknown rather than being guessed.
+    """
+    labels = {label.upper() for label in label_ids if isinstance(label, str)}
+    if "SENT" in labels:
+        return MessageDirection.OUTBOUND
+    if "INBOX" in labels:
+        return MessageDirection.INBOUND
+    if isinstance(account_name, str) and "@" in account_name and isinstance(from_email, str):
+        if from_email.strip().lower() == account_name.strip().lower():
+            return MessageDirection.OUTBOUND
+    return MessageDirection.UNKNOWN
+
+
 def convert_gmail_message_to_email(message, account_name):
     """Normalize one Gmail API message without allowing optional MIME data to abort it."""
     if not isinstance(message, dict):
@@ -162,6 +183,11 @@ def convert_gmail_message_to_email(message, account_name):
     if not isinstance(thread_id, str) or not thread_id.strip():
         thread_id = None
 
+    direction = derive_gmail_direction(labels, from_email, account_name)
+    rfc_message_id = get_header(headers, "Message-ID") or None
+    in_reply_to = get_header(headers, "In-Reply-To") or None
+    references = normalize_references(get_header(headers, "References"))
+
     try:
         return NormalizedEmail(
             id=message_id, account=account_name, provider="gmail",
@@ -173,6 +199,11 @@ def convert_gmail_message_to_email(message, account_name):
             ),
             body=body, labels=labels, has_attachments=has_attachment(payload),
             thread_id=thread_id,
+            direction=direction,
+            rfc_message_id=rfc_message_id,
+            in_reply_to=in_reply_to,
+            references=references,
+            provider_conversation_id=thread_id,
         )
     except (EmailTimestampError, NormalizedEmailValidationError) as exc:
         raise GmailMessageNormalizationError("Gmail message could not be normalized.") from exc
