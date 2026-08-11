@@ -6,27 +6,22 @@ Kimi K2.6 adapter and may incur provider usage.
 """
 
 import argparse
-from datetime import datetime, timezone
 from pathlib import Path
 import sys
-from uuid import uuid4
 
 from classifiers.rule_classifier import classify_email as classify_with_rules
-from config import DATA_DIR, DEFAULT_DATABASE_PATH, resolve_database_path
-from connectors.email_loader import get_connector_loader, get_hydration_provider_factories
+from config import DATA_DIR, DEFAULT_DATABASE_PATH
 from delivery.providers import (
     ConsoleDeliveryProvider,
     DeliveryError,
     FileDeliveryProvider,
     WeComWebhookDeliveryProvider,
 )
-from digest.digest_generator import build_digest, render_digest_text
 from llm.kimi_client import KimiStructuredModelClient
 from llm.structured_classifier import StructuredLLMClassifier
-from models.normalized_email import MessageDirection, NormalizedEmail
+from models.normalized_email import NormalizedEmail
 from storage.sqlite_store import SQLiteStore
-from storage.tracking_policy import apply_tracking_recommendation
-from services.conversation_hydration import ConversationHydrationService
+from services.email_agent_run import EmailAgentRunService
 
 
 DEFAULT_DB_PATH = DEFAULT_DATABASE_PATH
@@ -96,78 +91,42 @@ def run_mvp(
     live_kimi: bool = False,
     hydration_providers: dict[str, object] | None = None,
 ):
-    db_path = resolve_database_path(db_path)
-    loader = get_connector_loader(connector_name)
-    ingested_emails = loader()
     classifier, provider_name, model_id = _make_classifier(live_kimi)
-    classified_count = 0
-    fallback_count = 0
-    run_id = f"mvp_{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}_{uuid4().hex[:8]}"
+    run_result = EmailAgentRunService(
+        connector_name=connector_name,
+        db_path=db_path,
+        classifier=classifier,
+        provider_name=provider_name,
+        model_id=model_id,
+        hydration_providers=hydration_providers,
+    ).run()
 
-    with SQLiteStore(db_path) as store:
-        if hydration_providers is None:
-            hydration_providers = get_hydration_provider_factories(connector_name)
-        hydration_service = ConversationHydrationService(store, hydration_providers)
-        hydration_outcomes = []
-        for email in ingested_emails:
-            if store.classification_exists(email):
-                continue
-            store.upsert_email(email)
-            if email.direction is MessageDirection.OUTBOUND:
-                # Outbound messages are conversation evidence.  They are not
-                # inbound work requests and therefore do not enter the
-                # existing action/digest classification path.
-                continue
-            try:
-                classification = classifier.classify_email(email)
-                classification_provider = provider_name
-            except Exception:
-                classification = classify_with_rules(email)
-                classification_provider = "rule_fallback"
-                fallback_count += 1
-            store.upsert_classification(email, classification, classification_provider, model_id)
-            classified_count += 1
-            conversation_id = store.conversation_id_for_email(email)
-            if apply_tracking_recommendation(store, conversation_id, classification):
-                hydration_outcomes.append(
-                    hydration_service.hydrate_conversation(conversation_id)
-                )
+    # Delivery remains an entrypoint concern: the reusable run service returns
+    # the digest and never depends on a particular output channel.
+    delivery = _make_delivery(
+        delivery_channel,
+        str(output_file) if output_file else None,
+        webhook_url,
+    )
+    try:
+        delivery_result = delivery.deliver(
+            run_result.digest,
+            run_result.rendered_text,
+            run_result.run_id,
+        )
+        with SQLiteStore(run_result.database_path) as store:
+            store.record_delivery(run_result.run_id, delivery_result.channel, delivery_result.status)
+            counts = store.table_counts()
+    except DeliveryError as exc:
+        with SQLiteStore(run_result.database_path) as store:
+            store.record_delivery(run_result.run_id, delivery.channel, "failed", exc.category)
+        raise
 
-        hydration_outcomes.extend(hydration_service.refresh_tracked_conversations())
-
-        buckets = store.load_classified_buckets()
-        digest = build_digest(buckets)
-        rendered_text = render_digest_text(digest)
-        store.record_digest(run_id, digest, rendered_text)
-        delivery = _make_delivery(delivery_channel, str(output_file) if output_file else None, webhook_url)
-        try:
-            delivery_result = delivery.deliver(digest, rendered_text, run_id)
-            store.record_delivery(run_id, delivery_result.channel, delivery_result.status)
-        except DeliveryError as exc:
-            store.record_delivery(run_id, delivery.channel, "failed", exc.category)
-            raise
-        counts = store.table_counts()
-
-    return {
-        "run_id": run_id,
-        "ingested_count": len(ingested_emails),
-        "classified_count": classified_count,
-        "fallback_count": fallback_count,
-        "digest_total": digest.total_count,
-        "action_required_count": digest.action_required_count,
-        "delivery_channel": delivery.channel,
-        "delivery_status": delivery_result.status,
-        "database_counts": counts,
-        "database_path": str(db_path),
-        "provider": provider_name,
-        "model_id": model_id,
-        "hydration_attempts": sum(
-            outcome.status != "already_attempted" for outcome in hydration_outcomes
-        ),
-        "hydration_successes": sum(
-            outcome.status == "hydrated" for outcome in hydration_outcomes
-        ),
-    }
+    return run_result.to_summary(
+        delivery_result.channel,
+        delivery_result.status,
+        database_counts=counts,
+    )
 
 
 def main(argv=None) -> int:
