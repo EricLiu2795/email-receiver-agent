@@ -101,7 +101,7 @@ class ActionLifecycleService:
     def __init__(
         self,
         store: SQLiteStore,
-        interpreter: ActionInterpretationService,
+        interpreter: ActionInterpretationService | None = None,
         *,
         repository: ActionRepository | None = None,
         policy_evaluator: Callable[[ActionPolicyInput], PolicyDecision] = evaluate_action_transition,
@@ -166,6 +166,12 @@ class ActionLifecycleService:
             return self._failure(conversation_id, ActionLifecycleOutcomeStatus.PERSISTENCE_FAILED, exc)
 
         try:
+            if self.interpreter is None:
+                return self._failure(
+                    conversation_id,
+                    ActionLifecycleOutcomeStatus.INTERPRETATION_FAILED,
+                    RuntimeError("Action interpretation is unavailable."),
+                )
             interpretation = self.interpreter.interpret(pack)
         except Exception as exc:
             return self._failure(

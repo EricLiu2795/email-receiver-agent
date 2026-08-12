@@ -17,15 +17,10 @@ class EmailAgentService:
         return self.get_digest()
 
     def get_action_items(self) -> str:
-        with SQLiteStore(self.db_path) as store:
-            buckets = store.load_classified_buckets()
-            action_items = [item for item in buckets.high + buckets.medium if item.classification.requires_action]
-            if not action_items:
-                return "No unresolved action items are currently persisted."
-            lines = [f"Action items: {len(action_items)}"]
-            for index, item in enumerate(action_items, start=1):
-                lines.append(f"{index}. [{item.classification.priority}] {item.email.subject}")
-                if item.classification.suggested_action:
-                    lines.append(f"   Suggested action: {item.classification.suggested_action}")
-            return "\n".join(lines)
+        # Keep this compatibility method aligned with the Personal Agent's
+        # H4 projection boundary.  The durable Action service, not a
+        # per-message classification signal, is the authority for /action.
+        from personal_agent.action_service import PersonalActionService
+
+        return PersonalActionService(self.db_path).render_active_actions()
 

@@ -252,6 +252,17 @@ class ActionRepository:
         ).fetchall()
         return [self._row_to_action(row) for row in rows]
 
+    def list_active_actions(self) -> list[Action]:
+        """Return all active Actions for provider-neutral projections."""
+        rows = self.connection.execute(
+            """
+            SELECT * FROM actions
+            WHERE lifecycle_state IN ('needs_user_action', 'waiting_for_other_party')
+            ORDER BY created_at, action_id
+            """
+        ).fetchall()
+        return [self._row_to_action(row) for row in rows]
+
     def update_action(self, action: Action) -> None:
         try:
             due_at, due_precision = _serialize_due(action.due_at, "Action due_at")

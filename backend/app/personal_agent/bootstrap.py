@@ -5,6 +5,7 @@ from pathlib import Path
 
 from config import resolve_database_path
 from personal_agent.chat_agent import ChatAgent, MockChatAgent
+from personal_agent.action_service import PersonalActionService
 from personal_agent.router import MessageRouter
 from personal_agent.service import EmailAgentService
 from personal_agent.service_runner import PersonalAgentRuntime
@@ -41,6 +42,7 @@ def build_personal_agent_runtime(
         EmailAgentService(database_path),
         chat_agent or MockChatAgent(),
         chat_store,
+        PersonalActionService(database_path),
     )
     return PersonalAgentRuntimeBundle(
         runtime=PersonalAgentRuntime(provider, router),
