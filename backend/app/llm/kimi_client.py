@@ -5,6 +5,10 @@ import importlib
 import json
 
 from llm.openai_client import OPENAI_CLASSIFICATION_SCHEMA
+from llm.action_interpretation import (
+    KIMI_ACTION_INTERPRETATION_RESPONSE_FORMAT,
+    action_interpretation_contents,
+)
 
 
 KIMI_CLASSIFICATION_SCHEMA = OPENAI_CLASSIFICATION_SCHEMA
@@ -246,6 +250,43 @@ class KimiStructuredModelClient:
         except Exception as exc:
             raise KimiRequestError(
                 "Kimi streaming response failed.",
+                category=self._transport_error_category(exc),
+            ) from exc
+        self._successful_requests += 1
+        return result
+
+    def generate_interpretation(self, request, timeout_seconds=None):
+        """Return a strict Action interpretation mapping for H4B5A."""
+        self._attempted_requests += 1
+        self._last_transport = "streaming"
+        parameters = {
+            "model": self.model_id,
+            "messages": [
+                {"role": "system", "content": request.instructions},
+                {"role": "user", "content": action_interpretation_contents(request)},
+            ],
+            "response_format": KIMI_ACTION_INTERPRETATION_RESPONSE_FORMAT,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        if self.model_id == "kimi-k2.6":
+            parameters["extra_body"] = {"thinking": {"type": "disabled"}}
+        elif self.model_id == "kimi-k3":
+            parameters["reasoning_effort"] = self.reasoning_effort
+        try:
+            stream = self._client_for_timeout(timeout_seconds).chat.completions.create(**parameters)
+        except Exception as exc:
+            raise KimiRequestError(
+                "Kimi Action interpretation request failed.",
+                category=self._transport_error_category(exc),
+            ) from exc
+        try:
+            result = self._consume_stream(stream)
+        except KimiResponseError:
+            raise
+        except Exception as exc:
+            raise KimiRequestError(
+                "Kimi Action interpretation streaming response failed.",
                 category=self._transport_error_category(exc),
             ) from exc
         self._successful_requests += 1

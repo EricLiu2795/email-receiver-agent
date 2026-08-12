@@ -6,6 +6,10 @@ import json
 import importlib
 
 from llm.structured_classifier import LLMClassificationRequest
+from llm.action_interpretation import (
+    ACTION_INTERPRETATION_RESPONSE_FORMAT,
+    action_interpretation_contents,
+)
 
 
 OPENAI_CLASSIFICATION_SCHEMA = {
@@ -153,6 +157,26 @@ class OpenAIStructuredModelClient:
             raise
         except Exception as exc:
             raise OpenAIRequestError("OpenAI classification request failed.") from exc
+        result = self._extract_mapping(response)
+        self._record_usage(response)
+        self._successful_requests += 1
+        return result
+
+    def generate_interpretation(self, request, timeout_seconds=None):
+        """Return a strict Action interpretation mapping for H4B5A."""
+        self._attempted_requests += 1
+        try:
+            response = self._client_for_timeout(timeout_seconds).responses.create(
+                model=self.model_id,
+                instructions=request.instructions,
+                input=action_interpretation_contents(request),
+                text={"format": ACTION_INTERPRETATION_RESPONSE_FORMAT},
+                store=False,
+            )
+        except OpenAIResponseError:
+            raise
+        except Exception as exc:
+            raise OpenAIRequestError("OpenAI Action interpretation request failed.") from exc
         result = self._extract_mapping(response)
         self._record_usage(response)
         self._successful_requests += 1

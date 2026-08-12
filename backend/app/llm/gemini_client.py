@@ -6,6 +6,10 @@ import json
 import importlib
 
 from llm.structured_classifier import LLMClassificationRequest
+from llm.action_interpretation import (
+    GEMINI_ACTION_INTERPRETATION_CONFIG,
+    action_interpretation_contents,
+)
 
 
 GEMINI_CLASSIFICATION_SCHEMA = {
@@ -118,6 +122,26 @@ class GeminiStructuredModelClient:
             response = self._client.models.generate_content(model=self.model_id, contents=self._contents(request), config=config)
         except Exception as exc:
             raise GeminiRequestError("Gemini classification request failed.") from exc
+        result = self._extract_mapping(response)
+        self._record_usage(response)
+        self._successful_requests += 1
+        return result
+
+    def generate_interpretation(self, request, timeout_seconds=None):
+        """Return a strict Action interpretation mapping for H4B5A."""
+        self._attempted_requests += 1
+        config = {
+            "system_instruction": request.instructions,
+            **GEMINI_ACTION_INTERPRETATION_CONFIG,
+        }
+        try:
+            response = self._client.models.generate_content(
+                model=self.model_id,
+                contents=action_interpretation_contents(request),
+                config=config,
+            )
+        except Exception as exc:
+            raise GeminiRequestError("Gemini Action interpretation request failed.") from exc
         result = self._extract_mapping(response)
         self._record_usage(response)
         self._successful_requests += 1
