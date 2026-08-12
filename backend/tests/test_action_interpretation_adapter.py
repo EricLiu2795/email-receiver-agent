@@ -12,6 +12,7 @@ sys.path.insert(0, str(APP_DIR))
 from llm.action_interpretation import (  # noqa: E402
     ACTION_INTERPRETATION_RESPONSE_FORMAT,
     ActionInterpretationModelAdapter,
+    bounded_action_interpretation_request,
     create_action_interpretation_model,
 )
 from models.action import Action, ActionLifecycleState  # noqa: E402
@@ -135,6 +136,13 @@ class ActionInterpretationAdapterTests(unittest.TestCase):
         self.assertEqual(request.active_actions[0]["action_id"], "action-1")
         self.assertEqual(request.requires_action_by_message, {"m1": True})
 
+    def test_public_pure_bounding_helper_has_adapter_parity(self):
+        source = make_request()
+        expected = bounded_action_interpretation_request(source, 12)
+        client = FakeInterpretationClient()
+        ActionInterpretationModelAdapter(client, max_body_chars=12).generate_interpretation(source)
+        self.assertEqual(client.requests[0][0], expected)
+
     def test_adapter_feeds_service_validation_and_model_failure_is_safe(self):
         pack = ConversationEvidencePack(
             conversation_id="conversation-1",
@@ -171,6 +179,14 @@ class ActionInterpretationAdapterTests(unittest.TestCase):
         factory.assert_called_once_with("kimi")
         self.assertIs(adapter.client, client)
         self.assertEqual(adapter.model_id, "fake-action-model")
+
+    def test_provider_factory_resolves_identity_without_constructing_client(self):
+        from llm.provider_factory import configured_structured_model_identity
+
+        with patch("config.LLM_PROVIDER", "kimi"), patch("config.KIMI_MODEL_ID", "configured-kimi"):
+            self.assertEqual(
+                configured_structured_model_identity(), ("kimi", "configured-kimi")
+            )
 
     def test_openai_response_format_is_strict_and_request_is_bounded(self):
         class FakeResponse:

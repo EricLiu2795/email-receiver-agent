@@ -115,7 +115,14 @@ def action_interpretation_contents(request: ActionInterpretationRequest) -> str:
     )
 
 
-def _bounded_request(request: ActionInterpretationRequest, max_body_chars: int):
+def bounded_action_interpretation_request(
+    request: ActionInterpretationRequest, max_body_chars: int
+) -> ActionInterpretationRequest:
+    """Return the exact body-bounded request sent by the production adapter.
+
+    Keeping this transformation pure and public lets read-only evaluation code
+    fingerprint the final request before a provider is constructed or called.
+    """
     messages = []
     for message in request.messages:
         bounded = dict(message)
@@ -157,7 +164,7 @@ class ActionInterpretationModelAdapter(StructuredActionModel):
     def generate_interpretation(self, request: ActionInterpretationRequest) -> Mapping[str, Any]:
         if not isinstance(request, ActionInterpretationRequest):
             raise TypeError("ActionInterpretationModelAdapter requires ActionInterpretationRequest.")
-        bounded = _bounded_request(request, self.max_body_chars)
+        bounded = bounded_action_interpretation_request(request, self.max_body_chars)
         if self.timeout_seconds is None:
             # Preserve compatibility with the provider-neutral H4B5A protocol,
             # whose minimal fake/client shape accepts only the request object.
@@ -191,5 +198,6 @@ __all__ = [
     "KIMI_ACTION_INTERPRETATION_RESPONSE_FORMAT",
     "StructuredActionInterpretationClient",
     "action_interpretation_contents",
+    "bounded_action_interpretation_request",
     "create_action_interpretation_model",
 ]
