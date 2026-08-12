@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, datetime
-from models.action import Action, ActionLifecycleState, TransitionRecommendationKind
+from models.action import (
+    Action,
+    ActionLifecycleState,
+    HydrationCompletenessInput,
+    TransitionRecommendationKind,
+)
 from models.normalized_email import NormalizedEmail
 
 
@@ -23,6 +28,13 @@ class ExpectedAction:
     notes: str | None = None
 
 
+class AnnotationStatus:
+    """The minimal human-label state for a dogfood snapshot."""
+
+    UNLABELED = "unlabeled"
+    LABELED = "labeled"
+
+
 @dataclass(frozen=True)
 class DogfoodCase:
     """One internal Conversation snapshot plus human-written expectations."""
@@ -38,6 +50,9 @@ class DogfoodCase:
     expected_match_reason: str | None = None
     safety_critical: bool = False
     notes: str | None = None
+    annotation_status: str = AnnotationStatus.LABELED
+    classification_context: dict[str, bool] | None = None
+    hydration: HydrationCompletenessInput | None = None
 
     @property
     def evidence_ids(self) -> frozenset[str]:

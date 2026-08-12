@@ -16,8 +16,12 @@ examples live under `backend/data/action_dogfood_examples/`.
 ## Case shape
 
 Each JSON file is one internal Conversation. It has a schema version, local
-`case_id`, provider-neutral `messages`, optional `initial_actions`, and human
-`expected_actions`. Expected IDs (`A1`, `A2`) are annotation identities only;
+`case_id`, `annotation_status`, provider-neutral `messages`, optional
+`initial_actions`, and human `expected_actions`. Newly exported snapshots are
+`annotation_status: "unlabeled"`; their empty expected-actions list is only a
+placeholder and does not mean no Action. After human review, set
+`annotation_status: "labeled"`; then `expected_actions: []` explicitly means
+the Conversation has no Action. Expected IDs (`A1`, `A2`) are annotation identities only;
 they never need to match runtime opaque Action IDs.
 
 `match_kind` uses the frozen interpretation vocabulary:
@@ -78,8 +82,25 @@ Pop-Location
 
 The command loads every `*.json`, validates IDs, Conversation ownership,
 evidence references, initial Action references, lifecycle values, and deadline
-precision, then prints a case count. It never contacts Gmail or a model and
-never mutates SQLite.
+precision, then prints a case count. Add `--require-labeled` before H4-D2 to
+reject unlabeled snapshots. It never contacts Gmail or a model and never
+mutates SQLite.
+
+## Round-1 collection workflow
+
+1. Choose a local SQLite database or backup; browsing and export are read-only.
+2. List candidates with `python -m evaluation.list_action_dogfood_candidates --database <path>`.
+3. Browse roughly 30–50 compact previews and deliberately select 15–25 cases:
+   clear obligations, substantive user replies, resolved processes, no-Action
+   mail, ambiguous/incomplete evidence, multiple Actions, and deadlines.
+4. Export each selected Conversation with
+   `python -m evaluation.export_action_dogfood --database <path> --conversation-id <id> --case-id <local-id>`.
+5. Open every JSON snapshot and write ground truth before any model execution;
+   set `annotation_status` to `labeled` only after review.
+6. Run validation with `--require-labeled`, then freeze the local Round-1 set.
+   Existing persisted Actions can be included only with
+   `--include-existing-actions`; they are operational snapshots, never labels.
+7. Only then run H4-D2.
 
 ## H4-D2 boundary
 

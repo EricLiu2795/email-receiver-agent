@@ -3,6 +3,7 @@
   "case_id": "synthetic-waiting-after-reply",
   "description": "A recruiter asks for availability and the user replies substantively.",
   "conversation_id": "conv-synthetic-waiting",
+  "annotation_status": "labeled",
   "messages": [
     {
       "conversation_id": "conv-synthetic-waiting",

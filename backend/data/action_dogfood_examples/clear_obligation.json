@@ -3,6 +3,7 @@
   "case_id": "synthetic-clear-obligation",
   "description": "A recruiter asks the user to send interview availability.",
   "conversation_id": "conv-synthetic-recruiter",
+  "annotation_status": "labeled",
   "messages": [
     {
       "conversation_id": "conv-synthetic-recruiter",

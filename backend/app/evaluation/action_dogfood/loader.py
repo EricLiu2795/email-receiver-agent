@@ -7,7 +7,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-from evaluation.action_dogfood.models import DogfoodCase, ExpectedAction
+from evaluation.action_dogfood.models import AnnotationStatus, DogfoodCase, ExpectedAction
 from evaluation.action_dogfood.validator import DogfoodValidationError, validate_case, validate_dataset
 from models.action import (
     Action,
@@ -15,6 +15,7 @@ from models.action import (
     ActionProvenance,
     EvidenceReference,
     EvidenceReferenceKind,
+    HydrationCompletenessInput,
     TransitionRecommendationKind,
 )
 from models.normalized_email import MessageDirection, NormalizedEmail
@@ -142,6 +143,25 @@ def _expected(record: dict[str, Any]) -> ExpectedAction:
         raise DogfoodValidationError(f"Invalid expected Action {record.get('expected_action_id')!r}.") from exc
 
 
+def _hydration(record: Any) -> HydrationCompletenessInput | None:
+    if record is None:
+        return None
+    if not isinstance(record, dict):
+        raise DogfoodValidationError("hydration must be an object or null.")
+    observed = record.get("observed_at")
+    if observed is not None:
+        observed = _deadline({"value": observed, "precision": "datetime"}, "hydration.observed_at")
+    try:
+        return HydrationCompletenessInput(
+            complete=record.get("complete"),
+            chronology_complete=record.get("chronology_complete"),
+            skipped_evidence_count=record.get("skipped_evidence_count"),
+            observed_at=observed,
+        )
+    except (TypeError, ValueError) as exc:
+        raise DogfoodValidationError("Invalid hydration completeness context.") from exc
+
+
 def _case_from_record(record: dict[str, Any]) -> DogfoodCase:
     if not isinstance(record, dict):
         raise DogfoodValidationError("Dogfood case must be an object.")
@@ -164,30 +184,131 @@ def _case_from_record(record: dict[str, Any]) -> DogfoodCase:
             expected_match_reason=record.get("expected_match_reason"),
             safety_critical=record.get("safety_critical", False),
             notes=record.get("notes"),
+            annotation_status=record.get("annotation_status", AnnotationStatus.LABELED),
+            classification_context=record.get("classification_context"),
+            hydration=_hydration(record.get("hydration")),
         )
     except (TypeError, ValueError) as exc:
         raise DogfoodValidationError(f"Invalid dogfood case {_text(record, 'case_id', optional=True)!r}.") from exc
     return validate_case(case)
 
 
-def load_case(path: str | Path) -> DogfoodCase:
+def load_case(path: str | Path, *, require_labeled: bool = False) -> DogfoodCase:
     path = Path(path)
     try:
         with path.open("r", encoding="utf-8") as handle:
             record = json.load(handle)
     except (OSError, json.JSONDecodeError) as exc:
         raise DogfoodValidationError(f"Unable to read dogfood case: {path}.") from exc
-    return _case_from_record(record)
+    case = _case_from_record(record)
+    return validate_case(case, require_labeled=require_labeled)
 
 
-def load_dataset(path: str | Path) -> tuple[DogfoodCase, ...]:
+def load_dataset(path: str | Path, *, require_labeled: bool = False) -> tuple[DogfoodCase, ...]:
     """Load one JSON case or every JSON file in a directory."""
     path = Path(path)
     if path.is_file():
-        return (load_case(path),)
+        return (load_case(path, require_labeled=require_labeled),)
     if not path.is_dir():
         raise DogfoodValidationError(f"Dogfood dataset path does not exist: {path}.")
     files = sorted(path.glob("*.json"))
     if not files:
         raise DogfoodValidationError(f"Dogfood dataset directory contains no JSON cases: {path}.")
-    return validate_dataset(load_case(item) for item in files)
+    return validate_dataset(
+        (load_case(item, require_labeled=require_labeled) for item in files),
+        require_labeled=require_labeled,
+    )
+
+
+def _deadline_record(value):
+    if value is None:
+        return None
+    if type(value) is date:
+        return {"value": value.isoformat(), "precision": "date"}
+    if type(value) is datetime:
+        return {"value": value.isoformat().replace("+00:00", "Z"), "precision": "datetime"}
+    raise DogfoodValidationError("Cannot serialize an invalid deadline value.")
+
+
+def _message_record(message: NormalizedEmail, conversation_id: str) -> dict[str, Any]:
+    return {
+        "conversation_id": conversation_id,
+        "id": message.id,
+        "account": message.account,
+        "provider": message.provider,
+        "from_name": message.from_name,
+        "from_email": message.from_email,
+        "to": list(message.to),
+        "subject": message.subject,
+        "received_at": message.received_at.isoformat().replace("+00:00", "Z"),
+        "body": message.body,
+        "has_attachments": message.has_attachments,
+        "thread_id": message.thread_id,
+        "labels": list(message.labels),
+        "direction": message.direction.value,
+        "rfc_message_id": message.rfc_message_id,
+        "in_reply_to": message.in_reply_to,
+        "references": list(message.references),
+        "provider_conversation_id": message.provider_conversation_id,
+    }
+
+
+def _action_record(action: Action) -> dict[str, Any]:
+    return {
+        "action_id": action.action_id,
+        "conversation_id": action.conversation_id,
+        "lifecycle_state": action.lifecycle_state.value,
+        "goal": action.goal,
+        "resolution_description": action.resolution_description,
+        "due_at": _deadline_record(action.due_at),
+        "created_at": action.created_at.isoformat().replace("+00:00", "Z"),
+        "updated_at": action.updated_at.isoformat().replace("+00:00", "Z"),
+        "supporting_evidence": [item.reference_id for item in action.supporting_evidence],
+    }
+
+
+def case_to_record(case: DogfoodCase) -> dict[str, Any]:
+    """Serialize a validated case using the stable D1 JSON contract."""
+    validate_case(case)
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "case_id": case.case_id,
+        "description": case.description,
+        "conversation_id": case.conversation_id,
+        "annotation_status": case.annotation_status,
+        "messages": [_message_record(item, case.conversation_id) for item in case.messages],
+        "initial_actions": [_action_record(item) for item in case.initial_actions],
+        "expected_actions": [
+            {
+                "expected_action_id": item.expected_action_id,
+                "goal": item.goal,
+                "resolution_description": item.resolution_description,
+                "expected_lifecycle_state": (
+                    item.expected_lifecycle_state.value if item.expected_lifecycle_state else None
+                ),
+                "expected_deadline": _deadline_record(item.expected_deadline),
+                "supporting_evidence_ids": list(item.supporting_evidence_ids),
+                "match_kind": item.match_kind.value,
+                "initial_action_ref": item.initial_action_ref,
+                "notes": item.notes,
+            }
+            for item in case.expected_actions
+        ],
+        "expected_match_kind": case.expected_match_kind.value if case.expected_match_kind else None,
+        "expected_match_initial_action_ref": case.expected_match_initial_action_ref,
+        "expected_match_reason": case.expected_match_reason,
+        "safety_critical": case.safety_critical,
+        "notes": case.notes,
+        "classification_context": case.classification_context,
+        "hydration": (
+            None if case.hydration is None else {
+                "complete": case.hydration.complete,
+                "chronology_complete": case.hydration.chronology_complete,
+                "skipped_evidence_count": case.hydration.skipped_evidence_count,
+                "observed_at": (
+                    case.hydration.observed_at.isoformat().replace("+00:00", "Z")
+                    if case.hydration.observed_at else None
+                ),
+            }
+        ),
+    }

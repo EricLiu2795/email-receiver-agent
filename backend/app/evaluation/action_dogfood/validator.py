@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from collections.abc import Iterable
 
-from evaluation.action_dogfood.models import DogfoodCase, ExpectedAction
+from evaluation.action_dogfood.models import AnnotationStatus, DogfoodCase, ExpectedAction
 from models.action import ActionLifecycleState, TransitionRecommendationKind
 from models.action import Action
 from models.normalized_email import NormalizedEmail
@@ -86,15 +86,29 @@ def _validate_expected_action(expected: ExpectedAction, case: DogfoodCase) -> No
     _text(expected.notes, "expected action notes", optional=True)
 
 
-def validate_case(case: DogfoodCase) -> DogfoodCase:
+def validate_case(case: DogfoodCase, *, require_labeled: bool = False) -> DogfoodCase:
     """Validate one already-deserialized case and return it unchanged."""
     if not isinstance(case, DogfoodCase):
         raise DogfoodValidationError("Case must be a DogfoodCase.")
     _text(case.case_id, "case_id")
     _text(case.description, "description")
     _text(case.conversation_id, "conversation_id")
+    if case.annotation_status not in (AnnotationStatus.UNLABELED, AnnotationStatus.LABELED):
+        raise DogfoodValidationError("annotation_status must be 'unlabeled' or 'labeled'.")
     if not isinstance(case.safety_critical, bool):
         raise DogfoodValidationError("safety_critical must be Boolean.")
+    if case.classification_context is not None:
+        if not isinstance(case.classification_context, dict) or not all(
+            isinstance(key, str) and isinstance(value, bool)
+            for key, value in case.classification_context.items()
+        ):
+            raise DogfoodValidationError("classification_context must map evidence IDs to Boolean values.")
+        if not set(case.classification_context).issubset(case.evidence_ids):
+            raise DogfoodValidationError("classification_context references unknown evidence.")
+    if case.hydration is not None:
+        from models.action import HydrationCompletenessInput
+        if not isinstance(case.hydration, HydrationCompletenessInput):
+            raise DogfoodValidationError("hydration must be HydrationCompletenessInput or None.")
     if not all(isinstance(message, NormalizedEmail) for message in case.messages):
         raise DogfoodValidationError("messages must contain NormalizedEmail values.")
     if not all(isinstance(action, Action) for action in case.initial_actions):
@@ -135,11 +149,22 @@ def validate_case(case: DogfoodCase) -> DogfoodCase:
         raise DogfoodValidationError("Expected match Action reference requires expected_match_kind.")
     _text(case.expected_match_reason, "expected_match_reason", optional=True)
     _text(case.notes, "case notes", optional=True)
+    if require_labeled and case.annotation_status == AnnotationStatus.UNLABELED:
+        raise DogfoodValidationError("Unlabeled dogfood cases cannot be evaluated.")
     return case
 
 
-def validate_dataset(cases: Iterable[DogfoodCase]) -> tuple[DogfoodCase, ...]:
+def validate_dataset(
+    cases: Iterable[DogfoodCase], *, require_labeled: bool = False
+) -> tuple[DogfoodCase, ...]:
     """Validate a collection, including uniqueness at dataset scope."""
     cases = tuple(cases)
     _unique((case.case_id for case in cases), "case IDs")
-    return tuple(validate_case(case) for case in cases)
+    validated = tuple(validate_case(case) for case in cases)
+    if require_labeled:
+        unlabeled = [case.case_id for case in validated if case.annotation_status == AnnotationStatus.UNLABELED]
+        if unlabeled:
+            raise DogfoodValidationError(
+                f"Unlabeled dogfood cases cannot be evaluated: {', '.join(unlabeled)}."
+            )
+    return validated
