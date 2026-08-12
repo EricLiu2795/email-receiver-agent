@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 
 from classifiers.rule_classifier import classify_email as classify_with_rules
-from config import DATA_DIR, DEFAULT_DATABASE_PATH
+from config import ACTION_LIFECYCLE_ENABLED, DATA_DIR, DEFAULT_DATABASE_PATH
 from delivery.providers import (
     ConsoleDeliveryProvider,
     DeliveryError,
@@ -22,6 +22,7 @@ from llm.structured_classifier import StructuredLLMClassifier
 from models.normalized_email import NormalizedEmail
 from storage.sqlite_store import SQLiteStore
 from services.email_agent_run import EmailAgentRunService
+from services.action_lifecycle import create_configured_action_lifecycle_service
 
 
 DEFAULT_DB_PATH = DEFAULT_DATABASE_PATH
@@ -82,6 +83,13 @@ def _make_delivery(channel: str, output_file: str | None, webhook_url: str | Non
     raise ValueError(f"Unsupported delivery channel: {channel}")
 
 
+def _configured_action_lifecycle_factory():
+    """Build H4 dependencies lazily only when explicit configuration enables them."""
+    if not ACTION_LIFECYCLE_ENABLED:
+        return None
+    return lambda store: create_configured_action_lifecycle_service(store)
+
+
 def run_mvp(
     connector_name: str = "sample",
     db_path: str | Path | None = None,
@@ -93,6 +101,8 @@ def run_mvp(
     action_lifecycle_factory=None,
 ):
     classifier, provider_name, model_id = _make_classifier(live_kimi)
+    if action_lifecycle_factory is None:
+        action_lifecycle_factory = _configured_action_lifecycle_factory()
     run_result = EmailAgentRunService(
         connector_name=connector_name,
         db_path=db_path,
@@ -161,6 +171,11 @@ def main(argv=None) -> int:
         f"classified={summary['classified_count']} fallback={summary['fallback_count']} "
         f"digest_total={summary['digest_total']} action_required={summary['action_required_count']} "
         f"delivery={summary['delivery_channel']}:{summary['delivery_status']}"
+    )
+    print(
+        "Action lifecycle: "
+        f"enabled={summary['action_lifecycle_enabled']} "
+        f"outcomes={summary['action_lifecycle_statuses']}"
     )
     print(f"SQLite records: {summary['database_counts']}")
     return 0

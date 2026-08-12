@@ -44,6 +44,7 @@ class EmailAgentRunResult:
     model_id: str
     hydration_attempts: int
     hydration_successes: int
+    action_lifecycle_enabled: bool = False
     action_lifecycle_outcomes: tuple[ActionLifecycleOutcome, ...] = ()
 
     def to_summary(
@@ -68,6 +69,10 @@ class EmailAgentRunResult:
             "model_id": self.model_id,
             "hydration_attempts": self.hydration_attempts,
             "hydration_successes": self.hydration_successes,
+            "action_lifecycle_enabled": self.action_lifecycle_enabled,
+            "action_lifecycle_statuses": [
+                outcome.status.value for outcome in self.action_lifecycle_outcomes
+            ],
         }
 
 
@@ -225,5 +230,6 @@ class EmailAgentRunService:
             hydration_successes=sum(
                 outcome.status == "hydrated" for outcome in hydration_outcomes
             ),
+            action_lifecycle_enabled=self.action_lifecycle_factory is not None,
             action_lifecycle_outcomes=tuple(lifecycle_outcomes),
         )

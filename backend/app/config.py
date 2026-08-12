@@ -83,6 +83,9 @@ if "gmail" in ENABLED_CONNECTORS:
 # Provider settings are exposed after dotenv loading. Provider adapters validate
 # their own credentials only when explicitly instantiated.
 LLM_SHADOW_MODE = _parse_boolean(os.getenv("LLM_SHADOW_MODE", "false"), "LLM_SHADOW_MODE")
+ACTION_LIFECYCLE_ENABLED = _parse_boolean(
+    os.getenv("ACTION_LIFECYCLE_ENABLED", "false"), "ACTION_LIFECYCLE_ENABLED"
+)
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()
 LLM_MODEL_ID = os.getenv("LLM_MODEL_ID", "structured-model").strip()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
