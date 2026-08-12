@@ -90,6 +90,7 @@ def run_mvp(
     webhook_url: str | None = None,
     live_kimi: bool = False,
     hydration_providers: dict[str, object] | None = None,
+    action_lifecycle_factory=None,
 ):
     classifier, provider_name, model_id = _make_classifier(live_kimi)
     run_result = EmailAgentRunService(
@@ -99,6 +100,7 @@ def run_mvp(
         provider_name=provider_name,
         model_id=model_id,
         hydration_providers=hydration_providers,
+        action_lifecycle_factory=action_lifecycle_factory,
     ).run()
 
     # Delivery remains an entrypoint concern: the reusable run service returns

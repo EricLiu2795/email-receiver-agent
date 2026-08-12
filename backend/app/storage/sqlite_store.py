@@ -116,7 +116,15 @@ class SQLiteStore:
             "SELECT 1 FROM classifications WHERE email_key = ?", (email_key(email),)
         ).fetchone() is not None
 
-    def upsert_classification(self, email: NormalizedEmail, classification: ClassificationResult, provider: str, model_id: str):
+    def upsert_classification(
+        self,
+        email: NormalizedEmail,
+        classification: ClassificationResult,
+        provider: str,
+        model_id: str,
+        *,
+        write_legacy_action_state: bool = True,
+    ):
         connection = self._require_connection()
         key = email_key(email)
         if email.direction is MessageDirection.OUTBOUND:
@@ -155,13 +163,14 @@ class SQLiteStore:
                 provider, model_id, _utc_now(),
             ),
         )
-        connection.execute(
-            """
-            INSERT INTO action_state(email_key, status, updated_at) VALUES (?, ?, ?)
-            ON CONFLICT(email_key) DO UPDATE SET status=excluded.status, updated_at=excluded.updated_at
-            """,
-            (key, "open" if classification.requires_action else "closed", _utc_now()),
-        )
+        if write_legacy_action_state:
+            connection.execute(
+                """
+                INSERT INTO action_state(email_key, status, updated_at) VALUES (?, ?, ?)
+                ON CONFLICT(email_key) DO UPDATE SET status=excluded.status, updated_at=excluded.updated_at
+                """,
+                (key, "open" if classification.requires_action else "closed", _utc_now()),
+            )
         connection.commit()
 
     def load_classified_buckets(self) -> ClassificationBuckets:

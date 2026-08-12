@@ -19,6 +19,11 @@ from llm.structured_classifier import StructuredLLMClassifier
 from models.digest import Digest
 from models.normalized_email import MessageDirection
 from services.conversation_hydration import ConversationHydrationService
+from services.action_lifecycle import (
+    ActionLifecycleOutcome,
+    ActionLifecycleOutcomeStatus,
+    ActionLifecycleService,
+)
 from storage.sqlite_store import SQLiteStore
 from storage.tracking_policy import apply_tracking_recommendation
 
@@ -39,6 +44,7 @@ class EmailAgentRunResult:
     model_id: str
     hydration_attempts: int
     hydration_successes: int
+    action_lifecycle_outcomes: tuple[ActionLifecycleOutcome, ...] = ()
 
     def to_summary(
         self,
@@ -78,6 +84,7 @@ class EmailAgentRunService:
         model_id: str,
         loader: Callable[[], list] | None = None,
         hydration_providers: dict[str, object] | None = None,
+        action_lifecycle_factory: Callable[[SQLiteStore], ActionLifecycleService] | None = None,
     ):
         self.connector_name = connector_name
         self.db_path = resolve_database_path(db_path)
@@ -86,6 +93,7 @@ class EmailAgentRunService:
         self.model_id = model_id
         self.loader = loader or get_connector_loader(connector_name)
         self.hydration_providers = hydration_providers
+        self.action_lifecycle_factory = action_lifecycle_factory
 
     @staticmethod
     def _new_run_id() -> str:
@@ -104,11 +112,16 @@ class EmailAgentRunService:
                 hydration_providers = get_hydration_provider_factories(self.connector_name)
             hydration_service = ConversationHydrationService(store, hydration_providers)
             hydration_outcomes = []
+            candidate_conversation_ids = set()
+            classification_context: dict[str, dict[str, bool]] = {}
 
             for email in ingested_emails:
                 if store.classification_exists(email):
                     continue
                 store.upsert_email(email)
+                conversation_id = store.conversation_id_for_email(email)
+                if conversation_id is not None:
+                    candidate_conversation_ids.add(conversation_id)
                 if email.direction is MessageDirection.OUTBOUND:
                     # Outbound messages remain conversation evidence and do
                     # not enter the legacy inbound classification/action path.
@@ -121,10 +134,17 @@ class EmailAgentRunService:
                     classification_provider = "rule_fallback"
                     fallback_count += 1
                 store.upsert_classification(
-                    email, classification, classification_provider, self.model_id
+                    email,
+                    classification,
+                    classification_provider,
+                    self.model_id,
+                    write_legacy_action_state=self.action_lifecycle_factory is None,
                 )
                 classified_count += 1
-                conversation_id = store.conversation_id_for_email(email)
+                if conversation_id is not None:
+                    classification_context.setdefault(conversation_id, {})[email.id] = (
+                        classification.requires_action
+                    )
                 if apply_tracking_recommendation(store, conversation_id, classification):
                     hydration_outcomes.append(
                         hydration_service.hydrate_conversation(conversation_id)
@@ -135,6 +155,52 @@ class EmailAgentRunService:
             hydration_outcomes.extend(
                 hydration_service.refresh_tracked_conversations()
             )
+
+            lifecycle_outcomes = []
+            if self.action_lifecycle_factory is not None:
+                candidate_conversation_ids.update(
+                    outcome.conversation_id for outcome in hydration_outcomes
+                )
+                try:
+                    lifecycle_service = self.action_lifecycle_factory(store)
+                except Exception as exc:
+                    lifecycle_service = None
+                    for conversation_id in sorted(candidate_conversation_ids):
+                        lifecycle_outcomes.append(
+                            ActionLifecycleOutcome(
+                                conversation_id,
+                                ActionLifecycleOutcomeStatus.INTERPRETATION_FAILED,
+                                error_category=exc.__class__.__name__.lower(),
+                            )
+                        )
+                if lifecycle_service is not None:
+                    for hydration_outcome in hydration_outcomes:
+                        try:
+                            lifecycle_service.persist_hydration_outcome(hydration_outcome)
+                        except Exception as exc:
+                            lifecycle_outcomes.append(
+                                ActionLifecycleOutcome(
+                                    hydration_outcome.conversation_id,
+                                    ActionLifecycleOutcomeStatus.PERSISTENCE_FAILED,
+                                    error_category=exc.__class__.__name__.lower(),
+                                )
+                            )
+                    for conversation_id in sorted(candidate_conversation_ids):
+                        try:
+                            lifecycle_outcomes.append(
+                                lifecycle_service.process_conversation(
+                                    conversation_id,
+                                    classification_context.get(conversation_id),
+                                )
+                            )
+                        except Exception as exc:
+                            lifecycle_outcomes.append(
+                                ActionLifecycleOutcome(
+                                    conversation_id,
+                                    ActionLifecycleOutcomeStatus.INTERPRETATION_FAILED,
+                                    error_category=exc.__class__.__name__.lower(),
+                                )
+                            )
 
             digest = build_digest(store.load_classified_buckets())
             rendered_text = render_digest_text(digest)
@@ -159,4 +225,5 @@ class EmailAgentRunService:
             hydration_successes=sum(
                 outcome.status == "hydrated" for outcome in hydration_outcomes
             ),
+            action_lifecycle_outcomes=tuple(lifecycle_outcomes),
         )
