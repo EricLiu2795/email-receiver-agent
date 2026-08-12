@@ -1,0 +1,145 @@
+"""Strict validation for local H4 Action dogfood annotations."""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+from collections.abc import Iterable
+
+from evaluation.action_dogfood.models import DogfoodCase, ExpectedAction
+from models.action import ActionLifecycleState, TransitionRecommendationKind
+from models.action import Action
+from models.normalized_email import NormalizedEmail
+
+
+class DogfoodValidationError(ValueError):
+    """Raised when a dogfood case or dataset violates its contract."""
+
+
+_MATCH_KINDS = frozenset(TransitionRecommendationKind)
+
+
+def _text(value, field: str, *, optional: bool = False) -> str | None:
+    if optional and value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise DogfoodValidationError(f"{field} must be non-empty text.")
+    return value.strip()
+
+
+def _deadline(value, field: str) -> None:
+    if value is None:
+        return
+    if type(value) is date:
+        return
+    if type(value) is datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise DogfoodValidationError(f"{field} datetime must be timezone-aware.")
+        return
+    raise DogfoodValidationError(f"{field} must be a date, aware datetime, or None.")
+
+
+def _unique(values: Iterable[str], field: str) -> None:
+    values = list(values)
+    if len(values) != len(set(values)):
+        raise DogfoodValidationError(f"{field} must contain unique IDs.")
+
+
+def _validate_expected_action(expected: ExpectedAction, case: DogfoodCase) -> None:
+    _text(expected.expected_action_id, "expected_action_id")
+    _text(expected.goal, f"expected action {expected.expected_action_id} goal")
+    _text(expected.resolution_description, "resolution_description", optional=True)
+    _deadline(expected.expected_deadline, f"expected action {expected.expected_action_id} deadline")
+    if expected.expected_lifecycle_state is not None and not isinstance(
+        expected.expected_lifecycle_state, ActionLifecycleState
+    ):
+        raise DogfoodValidationError("Expected lifecycle state is invalid.")
+    if not isinstance(expected.match_kind, TransitionRecommendationKind):
+        raise DogfoodValidationError("Expected match kind is invalid.")
+    if expected.initial_action_ref is not None:
+        _text(expected.initial_action_ref, "initial_action_ref")
+        if expected.initial_action_ref not in case.initial_action_ids:
+            raise DogfoodValidationError(
+                f"Expected action {expected.expected_action_id} references unknown initial Action "
+                f"{expected.initial_action_ref!r}."
+            )
+    if expected.match_kind is TransitionRecommendationKind.EXISTING_ACTION:
+        if expected.initial_action_ref is None:
+            raise DogfoodValidationError("existing_action expectations require initial_action_ref.")
+    elif expected.match_kind is TransitionRecommendationKind.NEW_ACTION:
+        if expected.initial_action_ref is not None:
+            raise DogfoodValidationError("new_action expectations cannot reference an initial Action.")
+    elif expected.match_kind is TransitionRecommendationKind.NO_CONFIDENT_MATCH:
+        if expected.initial_action_ref is not None:
+            raise DogfoodValidationError("no_confident_match expectations cannot target an Action.")
+    if expected.match_kind is TransitionRecommendationKind.NO_CONFIDENT_MATCH:
+        if expected.expected_lifecycle_state is not None:
+            raise DogfoodValidationError("no_confident_match cannot assert a lifecycle state.")
+    elif expected.expected_lifecycle_state is None:
+        raise DogfoodValidationError("Action expectations must assert a lifecycle state or use no_confident_match.")
+    for evidence_id in expected.supporting_evidence_ids:
+        _text(evidence_id, "supporting_evidence_id")
+    if not set(expected.supporting_evidence_ids).issubset(case.evidence_ids):
+        missing = sorted(set(expected.supporting_evidence_ids) - case.evidence_ids)
+        raise DogfoodValidationError(
+            f"Expected action {expected.expected_action_id} references unknown evidence: {missing}."
+        )
+    _text(expected.notes, "expected action notes", optional=True)
+
+
+def validate_case(case: DogfoodCase) -> DogfoodCase:
+    """Validate one already-deserialized case and return it unchanged."""
+    if not isinstance(case, DogfoodCase):
+        raise DogfoodValidationError("Case must be a DogfoodCase.")
+    _text(case.case_id, "case_id")
+    _text(case.description, "description")
+    _text(case.conversation_id, "conversation_id")
+    if not isinstance(case.safety_critical, bool):
+        raise DogfoodValidationError("safety_critical must be Boolean.")
+    if not all(isinstance(message, NormalizedEmail) for message in case.messages):
+        raise DogfoodValidationError("messages must contain NormalizedEmail values.")
+    if not all(isinstance(action, Action) for action in case.initial_actions):
+        raise DogfoodValidationError("initial_actions must contain Action values.")
+    if not all(isinstance(item, ExpectedAction) for item in case.expected_actions):
+        raise DogfoodValidationError("expected_actions must contain ExpectedAction values.")
+    _unique((message.id for message in case.messages), "message IDs")
+    _unique((action.action_id for action in case.initial_actions), "initial Action IDs")
+    _unique((item.expected_action_id for item in case.expected_actions), "expected Action IDs")
+    for action in case.initial_actions:
+        if action.conversation_id != case.conversation_id:
+            raise DogfoodValidationError(
+                f"Initial Action {action.action_id!r} belongs to {action.conversation_id!r}, "
+                f"not case Conversation {case.conversation_id!r}."
+            )
+        _deadline(action.due_at, f"initial Action {action.action_id} deadline")
+        evidence_ids = {item.reference_id for item in action.supporting_evidence}
+        if not evidence_ids.issubset(case.evidence_ids):
+            raise DogfoodValidationError(
+                f"Initial Action {action.action_id!r} references unknown evidence: "
+                f"{sorted(evidence_ids - case.evidence_ids)}."
+            )
+    for expected in case.expected_actions:
+        _validate_expected_action(expected, case)
+    if case.expected_match_kind is not None:
+        if not isinstance(case.expected_match_kind, TransitionRecommendationKind):
+            raise DogfoodValidationError("Case expected_match_kind is invalid.")
+        if case.expected_match_initial_action_ref is not None:
+            _text(case.expected_match_initial_action_ref, "expected_match_initial_action_ref")
+            if case.expected_match_initial_action_ref not in case.initial_action_ids:
+                raise DogfoodValidationError("Case expected_match_initial_action_ref is unknown.")
+        if case.expected_match_kind is TransitionRecommendationKind.EXISTING_ACTION:
+            if case.expected_match_initial_action_ref is None:
+                raise DogfoodValidationError("existing_action case matching requires an initial Action reference.")
+        elif case.expected_match_initial_action_ref is not None:
+            raise DogfoodValidationError("Only existing_action may target an initial Action.")
+    elif case.expected_match_initial_action_ref is not None:
+        raise DogfoodValidationError("Expected match Action reference requires expected_match_kind.")
+    _text(case.expected_match_reason, "expected_match_reason", optional=True)
+    _text(case.notes, "case notes", optional=True)
+    return case
+
+
+def validate_dataset(cases: Iterable[DogfoodCase]) -> tuple[DogfoodCase, ...]:
+    """Validate a collection, including uniqueness at dataset scope."""
+    cases = tuple(cases)
+    _unique((case.case_id for case in cases), "case IDs")
+    return tuple(validate_case(case) for case in cases)

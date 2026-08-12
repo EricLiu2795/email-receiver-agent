@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "case_id": "synthetic-waiting-after-reply",
+  "description": "A recruiter asks for availability and the user replies substantively.",
+  "conversation_id": "conv-synthetic-waiting",
+  "messages": [
+    {
+      "conversation_id": "conv-synthetic-waiting",
+      "id": "msg-waiting-inbound",
+      "account": "synthetic-account",
+      "provider": "synthetic",
+      "from_name": "Recruiter",
+      "from_email": "recruiter@example.test",
+      "to": ["user@example.test"],
+      "subject": "Interview availability",
+      "received_at": "2026-08-02T14:00:00Z",
+      "body": "Please send your availability.",
+      "has_attachments": false,
+      "thread_id": "synthetic-thread-2",
+      "labels": ["inbox"],
+      "direction": "inbound",
+      "rfc_message_id": "<msg-waiting-inbound@example.test>",
+      "in_reply_to": null,
+      "references": [],
+      "provider_conversation_id": "synthetic-thread-2"
+    },
+    {
+      "conversation_id": "conv-synthetic-waiting",
+      "id": "msg-waiting-outbound",
+      "account": "synthetic-account",
+      "provider": "synthetic",
+      "from_name": "User",
+      "from_email": "user@example.test",
+      "to": ["recruiter@example.test"],
+      "subject": "Re: Interview availability",
+      "received_at": "2026-08-02T16:30:00Z",
+      "body": "Tuesday afternoon works for me.",
+      "has_attachments": false,
+      "thread_id": "synthetic-thread-2",
+      "labels": ["sent"],
+      "direction": "outbound",
+      "rfc_message_id": "<msg-waiting-outbound@example.test>",
+      "in_reply_to": "<msg-waiting-inbound@example.test>",
+      "references": ["<msg-waiting-inbound@example.test>"],
+      "provider_conversation_id": "synthetic-thread-2"
+    }
+  ],
+  "initial_actions": [
+    {
+      "action_id": "initial-A1",
+      "conversation_id": "conv-synthetic-waiting",
+      "lifecycle_state": "needs_user_action",
+      "goal": "Send interview availability to the recruiter.",
+      "resolution_description": "The recruiter has the user's availability and no further scheduling input is currently required.",
+      "due_at": null,
+      "created_at": "2026-08-02T14:05:00Z",
+      "updated_at": "2026-08-02T14:05:00Z",
+      "supporting_evidence": ["msg-waiting-inbound"]
+    }
+  ],
+  "expected_actions": [
+    {
+      "expected_action_id": "A1",
+      "goal": "Send interview availability to the recruiter.",
+      "resolution_description": "The recruiter has the user's availability and no further scheduling input is currently required.",
+      "expected_lifecycle_state": "waiting_for_other_party",
+      "expected_deadline": null,
+      "supporting_evidence_ids": ["msg-waiting-outbound"],
+      "match_kind": "existing_action",
+      "initial_action_ref": "initial-A1",
+      "notes": "The outbound message substantively addresses the obligation."
+    }
+  ],
+  "expected_match_reason": "The evidence updates the supplied initial Action.",
+  "safety_critical": true,
+  "notes": "Synthetic committed example; no real user data."
+}

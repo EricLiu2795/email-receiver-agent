@@ -7,3 +7,6 @@ backend/data/*.sqlite3
 backend/data/action_pack.md
 credentials/
 evaluation_runs/
+# Local H4 dogfood snapshots may contain private email evidence.  Keep the
+# directory itself available for local use, but never track its contents.
+backend/data/action_dogfood/

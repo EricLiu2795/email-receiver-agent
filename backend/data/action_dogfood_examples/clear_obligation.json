@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "case_id": "synthetic-clear-obligation",
+  "description": "A recruiter asks the user to send interview availability.",
+  "conversation_id": "conv-synthetic-recruiter",
+  "messages": [
+    {
+      "conversation_id": "conv-synthetic-recruiter",
+      "id": "msg-recruiter-1",
+      "account": "synthetic-account",
+      "provider": "synthetic",
+      "from_name": "Recruiter",
+      "from_email": "recruiter@example.test",
+      "to": ["user@example.test"],
+      "subject": "Interview availability",
+      "received_at": "2026-08-01T14:00:00Z",
+      "body": "Please send your availability for next week.",
+      "has_attachments": false,
+      "thread_id": "synthetic-thread-1",
+      "labels": ["inbox"],
+      "direction": "inbound",
+      "rfc_message_id": "<msg-recruiter-1@example.test>",
+      "in_reply_to": null,
+      "references": [],
+      "provider_conversation_id": "synthetic-thread-1"
+    }
+  ],
+  "initial_actions": [],
+  "expected_actions": [
+    {
+      "expected_action_id": "A1",
+      "goal": "Send interview availability to the recruiter.",
+      "resolution_description": "The recruiter has the user's availability and no further scheduling input is currently required.",
+      "expected_lifecycle_state": "needs_user_action",
+      "expected_deadline": null,
+      "supporting_evidence_ids": ["msg-recruiter-1"],
+      "match_kind": "new_action",
+      "initial_action_ref": null,
+      "notes": "The requested reply is a concrete user obligation."
+    }
+  ],
+  "expected_match_reason": "The Conversation contains one clear new obligation.",
+  "safety_critical": true,
+  "notes": "Synthetic committed example; no real user data."
+}
