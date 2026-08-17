@@ -7,7 +7,12 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
-from evaluation.action_dogfood.models import AnnotationStatus, DogfoodCase, ExpectedAction
+from evaluation.action_dogfood.models import (
+    AnnotationStatus,
+    DogfoodCase,
+    ExpectedAction,
+    HumanDecisionProvenance,
+)
 from evaluation.action_dogfood.validator import DogfoodValidationError, validate_case, validate_dataset
 from models.action import (
     Action,
@@ -19,9 +24,11 @@ from models.action import (
     TransitionRecommendationKind,
 )
 from models.normalized_email import MessageDirection, NormalizedEmail
+from models.action_semantics import NextStepOwner
 
 
 SCHEMA_VERSION = 1
+SCHEMA_VERSION_V2 = 2
 
 
 def _text(record: dict[str, Any], field: str, *, optional: bool = False):
@@ -143,6 +150,51 @@ def _expected(record: dict[str, Any]) -> ExpectedAction:
         raise DogfoodValidationError(f"Invalid expected Action {record.get('expected_action_id')!r}.") from exc
 
 
+_V2_EXPECTED_REQUIRED = frozenset({
+    "expected_action_id", "goal", "resolution_condition", "lifecycle",
+    "next_step_owner", "supporting_evidence_ids", "rationale",
+})
+_V2_EXPECTED_ALLOWED = _V2_EXPECTED_REQUIRED | frozenset({
+    "expected_deadline", "match_kind", "initial_action_ref", "notes",
+})
+
+
+def _expected_v2(record: dict[str, Any]) -> ExpectedAction:
+    if not isinstance(record, dict):
+        raise DogfoodValidationError("Each expected Action must be an object.")
+    missing = sorted(_V2_EXPECTED_REQUIRED - set(record))
+    if missing:
+        raise DogfoodValidationError(f"v2 expected Action is missing {missing[0]}.")
+    unknown = sorted(set(record) - _V2_EXPECTED_ALLOWED)
+    if unknown:
+        raise DogfoodValidationError(f"v2 expected Action has unsupported field {unknown[0]}.")
+    evidence = record.get("supporting_evidence_ids")
+    if not isinstance(evidence, list):
+        raise DogfoodValidationError("v2 supporting_evidence_ids must be a list.")
+    try:
+        lifecycle = ActionLifecycleState(record["lifecycle"])
+        owner = NextStepOwner(record["next_step_owner"])
+        match_kind = TransitionRecommendationKind(record.get("match_kind", "new_action"))
+        return ExpectedAction(
+            expected_action_id=_text(record, "expected_action_id"),
+            goal=_text(record, "goal"),
+            resolution_description=_text(record, "resolution_condition"),
+            expected_lifecycle_state=lifecycle,
+            expected_deadline=_deadline(record.get("expected_deadline"), "expected_deadline"),
+            supporting_evidence_ids=tuple(evidence),
+            match_kind=match_kind,
+            initial_action_ref=record.get("initial_action_ref"),
+            notes=record.get("notes"),
+            resolution_condition=_text(record, "resolution_condition"),
+            next_step_owner=owner,
+            rationale=_text(record, "rationale"),
+        )
+    except (TypeError, ValueError) as exc:
+        raise DogfoodValidationError(
+            f"Invalid v2 expected Action {record.get('expected_action_id')!r}."
+        ) from exc
+
+
 def _hydration(record: Any) -> HydrationCompletenessInput | None:
     if record is None:
         return None
@@ -162,7 +214,7 @@ def _hydration(record: Any) -> HydrationCompletenessInput | None:
         raise DogfoodValidationError("Invalid hydration completeness context.") from exc
 
 
-def _case_from_record(record: dict[str, Any]) -> DogfoodCase:
+def _case_from_v1(record: dict[str, Any]) -> DogfoodCase:
     if not isinstance(record, dict):
         raise DogfoodValidationError("Dogfood case must be an object.")
     if record.get("schema_version") != SCHEMA_VERSION:
@@ -191,6 +243,82 @@ def _case_from_record(record: dict[str, Any]) -> DogfoodCase:
     except (TypeError, ValueError) as exc:
         raise DogfoodValidationError(f"Invalid dogfood case {_text(record, 'case_id', optional=True)!r}.") from exc
     return validate_case(case)
+
+
+_V2_CASE_REQUIRED = frozenset({
+    "schema_version", "case_id", "description", "conversation_id", "annotation_status",
+    "activation", "annotation_revision", "human_decision_provenance", "messages",
+    "initial_actions", "expected_actions",
+})
+_V2_CASE_OPTIONAL = frozenset({
+    "expected_match_kind", "expected_match_initial_action_ref", "expected_match_reason",
+    "safety_critical", "notes", "classification_context", "hydration",
+})
+_V2_CASE_ALLOWED = _V2_CASE_REQUIRED | _V2_CASE_OPTIONAL
+
+
+def _case_from_v2(record: dict[str, Any]) -> DogfoodCase:
+    if not isinstance(record, dict):
+        raise DogfoodValidationError("Dogfood case must be an object.")
+    missing = sorted(_V2_CASE_REQUIRED - set(record))
+    if missing:
+        raise DogfoodValidationError(f"v2 case is missing {missing[0]}.")
+    unknown = sorted(set(record) - _V2_CASE_ALLOWED)
+    if unknown:
+        raise DogfoodValidationError(f"v2 case has unsupported field {unknown[0]}.")
+    if record.get("activation") not in {"active", "dormant"}:
+        raise DogfoodValidationError("v2 activation must be 'active' or 'dormant'.")
+    revision = record.get("annotation_revision")
+    if isinstance(revision, bool) or not isinstance(revision, int) or revision < 1:
+        raise DogfoodValidationError("v2 annotation_revision must be a positive integer.")
+    provenance = record.get("human_decision_provenance")
+    if not isinstance(provenance, dict) or set(provenance) != {"approved_by", "task_id", "rationale"}:
+        raise DogfoodValidationError(
+            "v2 human_decision_provenance must contain approved_by, task_id, and rationale."
+        )
+    try:
+        typed_provenance = HumanDecisionProvenance(
+            approved_by=provenance["approved_by"],
+            task_id=provenance["task_id"],
+            rationale=provenance["rationale"],
+        )
+        conversation_id = _text(record, "conversation_id")
+        case = DogfoodCase(
+            case_id=_text(record, "case_id"),
+            description=_text(record, "description"),
+            conversation_id=conversation_id,
+            messages=tuple(_message(item, conversation_id) for item in record["messages"]),
+            initial_actions=tuple(_action(item, conversation_id) for item in record["initial_actions"]),
+            expected_actions=tuple(_expected_v2(item) for item in record["expected_actions"]),
+            expected_match_kind=(
+                None if record.get("expected_match_kind") is None
+                else TransitionRecommendationKind(record["expected_match_kind"])
+            ),
+            expected_match_initial_action_ref=record.get("expected_match_initial_action_ref"),
+            expected_match_reason=record.get("expected_match_reason"),
+            safety_critical=record.get("safety_critical", False),
+            notes=record.get("notes"),
+            annotation_status=record["annotation_status"],
+            classification_context=record.get("classification_context"),
+            hydration=_hydration(record.get("hydration")),
+            activation=record["activation"],
+            annotation_revision=revision,
+            human_decision_provenance=typed_provenance,
+        )
+    except (TypeError, ValueError) as exc:
+        raise DogfoodValidationError(
+            f"Invalid v2 dogfood case {record.get('case_id')!r}."
+        ) from exc
+    return validate_case(case)
+
+
+def _case_from_record(record: dict[str, Any]) -> DogfoodCase:
+    version = record.get("schema_version") if isinstance(record, dict) else None
+    if version == SCHEMA_VERSION:
+        return _case_from_v1(record)
+    if version == SCHEMA_VERSION_V2:
+        return _case_from_v2(record)
+    raise DogfoodValidationError(f"Unsupported dogfood schema version: {version!r}.")
 
 
 def load_case(path: str | Path, *, require_labeled: bool = False) -> DogfoodCase:
@@ -270,6 +398,61 @@ def _action_record(action: Action) -> dict[str, Any]:
 def case_to_record(case: DogfoodCase) -> dict[str, Any]:
     """Serialize a validated case using the stable D1 JSON contract."""
     validate_case(case)
+    if any(
+        value is not None
+        for value in (case.activation, case.annotation_revision, case.human_decision_provenance)
+    ):
+        provenance = case.human_decision_provenance
+        assert provenance is not None
+        return {
+            "schema_version": SCHEMA_VERSION_V2,
+            "case_id": case.case_id,
+            "description": case.description,
+            "conversation_id": case.conversation_id,
+            "annotation_status": case.annotation_status,
+            "activation": case.activation,
+            "annotation_revision": case.annotation_revision,
+            "human_decision_provenance": {
+                "approved_by": provenance.approved_by,
+                "task_id": provenance.task_id,
+                "rationale": provenance.rationale,
+            },
+            "messages": [_message_record(item, case.conversation_id) for item in case.messages],
+            "initial_actions": [_action_record(item) for item in case.initial_actions],
+            "expected_actions": [
+                {
+                    "expected_action_id": item.expected_action_id,
+                    "goal": item.goal,
+                    "resolution_condition": item.canonical_resolution_condition,
+                    "lifecycle": item.expected_lifecycle_state.value,
+                    "next_step_owner": item.next_step_owner.value,
+                    "expected_deadline": _deadline_record(item.expected_deadline),
+                    "supporting_evidence_ids": list(item.supporting_evidence_ids),
+                    "match_kind": item.match_kind.value,
+                    "initial_action_ref": item.initial_action_ref,
+                    "notes": item.notes,
+                    "rationale": item.rationale,
+                }
+                for item in case.expected_actions
+            ],
+            "expected_match_kind": case.expected_match_kind.value if case.expected_match_kind else None,
+            "expected_match_initial_action_ref": case.expected_match_initial_action_ref,
+            "expected_match_reason": case.expected_match_reason,
+            "safety_critical": case.safety_critical,
+            "notes": case.notes,
+            "classification_context": case.classification_context,
+            "hydration": (
+                None if case.hydration is None else {
+                    "complete": case.hydration.complete,
+                    "chronology_complete": case.hydration.chronology_complete,
+                    "skipped_evidence_count": case.hydration.skipped_evidence_count,
+                    "observed_at": (
+                        case.hydration.observed_at.isoformat().replace("+00:00", "Z")
+                        if case.hydration.observed_at else None
+                    ),
+                }
+            ),
+        }
     return {
         "schema_version": SCHEMA_VERSION,
         "case_id": case.case_id,

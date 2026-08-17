@@ -8,8 +8,8 @@ import unittest
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
 sys.path.insert(0, str(APP_DIR))
 
-from evaluation.action_dogfood.loader import load_case, load_dataset
-from evaluation.action_dogfood.models import DogfoodCase, ExpectedAction
+from evaluation.action_dogfood.loader import case_to_record, load_case, load_dataset
+from evaluation.action_dogfood.models import DogfoodCase, ExpectedAction, HumanDecisionProvenance
 from evaluation.action_dogfood.validator import DogfoodValidationError, validate_case, validate_dataset
 from models.action import Action, ActionLifecycleState, TransitionRecommendationKind
 
@@ -19,6 +19,102 @@ UTC = timezone.utc
 
 
 class ActionDogfoodTests(unittest.TestCase):
+    def _v2_record(self):
+        record = json.loads((EXAMPLES / "clear_obligation.json").read_text(encoding="utf-8"))
+        record.update({
+            "schema_version": 2,
+            "activation": "active",
+            "annotation_revision": 1,
+            "human_decision_provenance": {
+                "approved_by": "human-gold-owner",
+                "task_id": "H4-D3B-HUMAN-GOLD-FREEZE-PHASE2",
+                "rationale": "The supplied evidence establishes one unresolved user obligation.",
+            },
+        })
+        expected = record["expected_actions"][0]
+        expected["resolution_condition"] = expected.pop("resolution_description")
+        expected["lifecycle"] = expected.pop("expected_lifecycle_state")
+        expected["next_step_owner"] = "user"
+        expected["rationale"] = "The user must complete the requested obligation."
+        record.setdefault("expected_match_kind", None)
+        record.setdefault("expected_match_initial_action_ref", None)
+        record.setdefault("expected_match_reason", None)
+        record.setdefault("safety_critical", False)
+        record.setdefault("notes", None)
+        record.setdefault("classification_context", None)
+        record.setdefault("hydration", None)
+        return record
+
+    def test_v1_fixture_round_trip_preserves_legacy_shape(self):
+        original = json.loads((EXAMPLES / "clear_obligation.json").read_text(encoding="utf-8"))
+        serialized = case_to_record(load_case(EXAMPLES / "clear_obligation.json"))
+        self.assertEqual(serialized["schema_version"], 1)
+        self.assertIn("resolution_description", serialized["expected_actions"][0])
+        self.assertNotIn("activation", serialized)
+        self.assertNotIn("human_decision_provenance", serialized)
+        self.assertEqual(serialized["case_id"], original["case_id"])
+
+    def test_v2_round_trip_has_typed_provenance_and_canonical_condition(self):
+        record = self._v2_record()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "v2.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            case = load_case(path, require_labeled=True)
+            self.assertEqual(case.activation, "active")
+            self.assertEqual(case.annotation_revision, 1)
+            self.assertIsInstance(case.human_decision_provenance, HumanDecisionProvenance)
+            self.assertEqual(
+                case.expected_actions[0].resolution_condition,
+                record["expected_actions"][0]["resolution_condition"],
+            )
+            self.assertEqual(case_to_record(case), record)
+
+    def test_v2_required_fields_and_consistency_are_strict(self):
+        checks = []
+        missing_activation = self._v2_record()
+        missing_activation.pop("activation")
+        checks.append(missing_activation)
+        missing_provenance = self._v2_record()
+        missing_provenance.pop("human_decision_provenance")
+        checks.append(missing_provenance)
+        missing_condition = self._v2_record()
+        missing_condition["expected_actions"][0].pop("resolution_condition")
+        checks.append(missing_condition)
+        invalid_owner = self._v2_record()
+        invalid_owner["expected_actions"][0]["next_step_owner"] = "other_party"
+        checks.append(invalid_owner)
+        dormant_with_action = self._v2_record()
+        dormant_with_action["activation"] = "dormant"
+        checks.append(dormant_with_action)
+        unknown_version = self._v2_record()
+        unknown_version["schema_version"] = 99
+        checks.append(unknown_version)
+        for index, record in enumerate(checks):
+            with self.subTest(index=index), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "invalid-v2.json"
+                path.write_text(json.dumps(record), encoding="utf-8")
+                with self.assertRaises(DogfoodValidationError):
+                    load_case(path)
+
+    def test_v2_rejects_unknown_top_level_key(self):
+        record = self._v2_record()
+        record["unexpected_top_level_key"] = True
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "unknown-v2.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            with self.assertRaisesRegex(DogfoodValidationError, "unsupported field"):
+                load_case(path)
+
+    def test_v2_evidence_is_nonempty_unique_and_case_scoped(self):
+        for evidence in ([], ["m1", "m1"], ["missing"]):
+            record = self._v2_record()
+            record["expected_actions"][0]["supporting_evidence_ids"] = evidence
+            with self.subTest(evidence=evidence), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "invalid-evidence.json"
+                path.write_text(json.dumps(record), encoding="utf-8")
+                with self.assertRaises(DogfoodValidationError):
+                    load_case(path)
+
     def test_committed_synthetic_examples_load(self):
         cases = load_dataset(EXAMPLES)
         self.assertEqual({case.case_id for case in cases}, {

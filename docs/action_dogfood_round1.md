@@ -108,3 +108,30 @@ H4-D2 consumes `DogfoodCase` values from
 `evaluation.action_dogfood.load_dataset()`. It is responsible for constructing
 model input and running interpretation/policy/runtime evaluation. This package
 does not score outputs or execute the lifecycle.
+
+## Frozen human-gold schema v2
+
+The committed synthetic fixtures and previously frozen Round-1 data remain
+schema v1 and continue to load and serialize with their legacy
+`resolution_description` field. The separate private D3B freeze is schema v2;
+it is never written over the v1 or D2 baselines.
+
+Schema v2 adds explicit `activation` (`active` or `dormant`),
+`annotation_revision`, and typed `human_decision_provenance`. Each expected
+Action carries a canonical `resolution_condition`, `lifecycle`,
+`next_step_owner`, non-empty case-scoped `supporting_evidence_ids`, and a
+concise annotation `rationale`. Legacy matching fields and deadline values
+remain available; `resolution_description` is accepted internally for v1
+compatibility but is not a v2 annotation field.
+
+The private D3B freeze lives at
+`backend/data/action_dogfood/d3b_round1_frozen_gold_v2/`, with cases under its
+`cases/` directory and its deterministic `manifest.json` at the directory
+root. The two HOLD cases `bge_document_submission` and
+`housing_maintenance` are intentionally excluded. Validate it with:
+
+```powershell
+python -m evaluation.validate_action_dogfood `
+  --path "<private-root>/d3b_round1_frozen_gold_v2/cases" `
+  --require-labeled
+```

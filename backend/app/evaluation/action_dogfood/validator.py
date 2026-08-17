@@ -5,8 +5,14 @@ from __future__ import annotations
 from datetime import date, datetime
 from collections.abc import Iterable
 
-from evaluation.action_dogfood.models import AnnotationStatus, DogfoodCase, ExpectedAction
+from evaluation.action_dogfood.models import (
+    AnnotationStatus,
+    DogfoodCase,
+    ExpectedAction,
+    HumanDecisionProvenance,
+)
 from models.action import ActionLifecycleState, TransitionRecommendationKind
+from models.action_semantics import NextStepOwner
 from models.action import Action
 from models.normalized_email import NormalizedEmail
 
@@ -44,7 +50,7 @@ def _unique(values: Iterable[str], field: str) -> None:
         raise DogfoodValidationError(f"{field} must contain unique IDs.")
 
 
-def _validate_expected_action(expected: ExpectedAction, case: DogfoodCase) -> None:
+def _validate_expected_action(expected: ExpectedAction, case: DogfoodCase, *, v2: bool = False) -> None:
     _text(expected.expected_action_id, "expected_action_id")
     _text(expected.goal, f"expected action {expected.expected_action_id} goal")
     _text(expected.resolution_description, "resolution_description", optional=True)
@@ -78,6 +84,34 @@ def _validate_expected_action(expected: ExpectedAction, case: DogfoodCase) -> No
         raise DogfoodValidationError("Action expectations must assert a lifecycle state or use no_confident_match.")
     for evidence_id in expected.supporting_evidence_ids:
         _text(evidence_id, "supporting_evidence_id")
+    if v2:
+        if not expected.supporting_evidence_ids:
+            raise DogfoodValidationError(
+                f"Expected action {expected.expected_action_id} must cite supporting evidence."
+            )
+        _unique(
+            expected.supporting_evidence_ids,
+            f"Expected action {expected.expected_action_id} supporting_evidence_ids",
+        )
+        _text(expected.resolution_condition, "resolution_condition")
+        _text(expected.rationale, f"expected action {expected.expected_action_id} rationale")
+        if not isinstance(expected.next_step_owner, NextStepOwner):
+            raise DogfoodValidationError(
+                f"Expected action {expected.expected_action_id} next_step_owner is invalid."
+            )
+        lifecycle_owner = {
+            ActionLifecycleState.NEEDS_USER_ACTION: {NextStepOwner.USER},
+            ActionLifecycleState.WAITING_FOR_OTHER_PARTY: {
+                NextStepOwner.OTHER_PARTY, NextStepOwner.EXTERNAL_EVENT,
+            },
+            ActionLifecycleState.COMPLETED: {NextStepOwner.NONE},
+            ActionLifecycleState.CANCELLED: {NextStepOwner.NONE},
+        }
+        allowed = lifecycle_owner.get(expected.expected_lifecycle_state)
+        if allowed is None or expected.next_step_owner not in allowed:
+            raise DogfoodValidationError(
+                f"Expected action {expected.expected_action_id} lifecycle/owner combination is invalid."
+            )
     if not set(expected.supporting_evidence_ids).issubset(case.evidence_ids):
         missing = sorted(set(expected.supporting_evidence_ids) - case.evidence_ids)
         raise DogfoodValidationError(
@@ -93,6 +127,25 @@ def validate_case(case: DogfoodCase, *, require_labeled: bool = False) -> Dogfoo
     _text(case.case_id, "case_id")
     _text(case.description, "description")
     _text(case.conversation_id, "conversation_id")
+    v2 = any(
+        value is not None
+        for value in (case.activation, case.annotation_revision, case.human_decision_provenance)
+    )
+    if v2:
+        if case.activation not in {"active", "dormant"}:
+            raise DogfoodValidationError("activation must be 'active' or 'dormant'.")
+        if (
+            isinstance(case.annotation_revision, bool)
+            or not isinstance(case.annotation_revision, int)
+            or case.annotation_revision < 1
+        ):
+            raise DogfoodValidationError("annotation_revision must be a positive integer.")
+        if not isinstance(case.human_decision_provenance, HumanDecisionProvenance):
+            raise DogfoodValidationError("human_decision_provenance must be typed provenance.")
+        if case.annotation_status != AnnotationStatus.LABELED:
+            raise DogfoodValidationError("v2 human gold cases must be labeled.")
+        if case.activation == "dormant" and case.expected_actions:
+            raise DogfoodValidationError("dormant cases cannot contain expected Actions.")
     if case.annotation_status not in (AnnotationStatus.UNLABELED, AnnotationStatus.LABELED):
         raise DogfoodValidationError("annotation_status must be 'unlabeled' or 'labeled'.")
     if not isinstance(case.safety_critical, bool):
@@ -132,7 +185,7 @@ def validate_case(case: DogfoodCase, *, require_labeled: bool = False) -> Dogfoo
                 f"{sorted(evidence_ids - case.evidence_ids)}."
             )
     for expected in case.expected_actions:
-        _validate_expected_action(expected, case)
+        _validate_expected_action(expected, case, v2=v2)
     if case.expected_match_kind is not None:
         if not isinstance(case.expected_match_kind, TransitionRecommendationKind):
             raise DogfoodValidationError("Case expected_match_kind is invalid.")
