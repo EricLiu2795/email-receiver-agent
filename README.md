@@ -107,3 +107,5 @@ This project does not currently claim production-ready RAG/vector retrieval, Can
 ## Privacy / safety note
 
 Never commit API keys, OAuth tokens, credentials, local `.env` files, personal WeChat/iLink authentication state, canonical SQLite data, real Gmail messages, or private evaluation snapshots. Local private dogfood output belongs outside tracked source paths. The repository includes synthetic examples and public-safe engineering documentation only; inspect `git diff` and staged files before publishing changes.
+
+> H4 milestone closeout record: see [docs/h4_closeout_record.md](docs/h4_closeout_record.md).
