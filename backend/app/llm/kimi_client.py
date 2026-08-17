@@ -9,6 +9,14 @@ from llm.action_interpretation import (
     KIMI_ACTION_INTERPRETATION_RESPONSE_FORMAT,
     action_interpretation_contents,
 )
+from llm.action_semantics import (
+    KIMI_ACTION_ACTIVATION_RESPONSE_FORMAT,
+    KIMI_ACTION_IDENTITY_RESPONSE_FORMAT,
+    KIMI_PROCESS_DISCOVERY_RESPONSE_FORMAT,
+    action_activation_contents,
+    action_identity_contents,
+    process_discovery_contents,
+)
 
 
 KIMI_CLASSIFICATION_SCHEMA = OPENAI_CLASSIFICATION_SCHEMA
@@ -291,3 +299,70 @@ class KimiStructuredModelClient:
             ) from exc
         self._successful_requests += 1
         return result
+
+    def _generate_action_semantics(
+        self, request, *, response_format, contents, stage, timeout_seconds=None
+    ):
+        """Execute one streamed D3 semantic stage without validating domain meaning."""
+
+        self._attempted_requests += 1
+        self._last_transport = "streaming"
+        parameters = {
+            "model": self.model_id,
+            "messages": [
+                {"role": "system", "content": request.instructions},
+                {"role": "user", "content": contents(request)},
+            ],
+            "response_format": response_format,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        if self.model_id == "kimi-k2.6":
+            parameters["extra_body"] = {"thinking": {"type": "disabled"}}
+        elif self.model_id == "kimi-k3":
+            parameters["reasoning_effort"] = self.reasoning_effort
+        try:
+            stream = self._client_for_timeout(timeout_seconds).chat.completions.create(**parameters)
+        except Exception as exc:
+            raise KimiRequestError(
+                f"Kimi Action {stage} request failed.",
+                category=self._transport_error_category(exc),
+            ) from exc
+        try:
+            result = self._consume_stream(stream)
+        except KimiResponseError:
+            raise
+        except Exception as exc:
+            raise KimiRequestError(
+                f"Kimi Action {stage} streaming response failed.",
+                category=self._transport_error_category(exc),
+            ) from exc
+        self._successful_requests += 1
+        return result
+
+    def generate_action_activation(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            response_format=KIMI_ACTION_ACTIVATION_RESPONSE_FORMAT,
+            contents=action_activation_contents,
+            stage="activation",
+            timeout_seconds=timeout_seconds,
+        )
+
+    def generate_process_discovery(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            response_format=KIMI_PROCESS_DISCOVERY_RESPONSE_FORMAT,
+            contents=process_discovery_contents,
+            stage="process discovery",
+            timeout_seconds=timeout_seconds,
+        )
+
+    def generate_action_identity(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            response_format=KIMI_ACTION_IDENTITY_RESPONSE_FORMAT,
+            contents=action_identity_contents,
+            stage="identity",
+            timeout_seconds=timeout_seconds,
+        )

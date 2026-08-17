@@ -109,6 +109,26 @@ class ConfigAndConnectorTests(unittest.TestCase):
         self.assertEqual(config.KIMI_MODEL_ID, "kimi-k2.6")
         self.assertEqual(config.KIMI_REASONING_EFFORT, "low")
 
+    def test_action_lifecycle_d3_rollout_is_separately_opt_in(self):
+        default = self.import_config({})
+        self.assertFalse(default.ACTION_LIFECYCLE_ENABLED)
+        self.assertFalse(default.ACTION_LIFECYCLE_D3_ENABLED)
+
+        d3 = self.import_config(
+            {
+                "ACTION_LIFECYCLE_ENABLED": "false",
+                "ACTION_LIFECYCLE_D3_ENABLED": "true",
+            }
+        )
+        self.assertFalse(d3.ACTION_LIFECYCLE_ENABLED)
+        self.assertTrue(d3.ACTION_LIFECYCLE_D3_ENABLED)
+
+    def test_invalid_action_lifecycle_d3_flag_fails_configuration(self):
+        with self.assertRaisesRegex(
+            ValueError, "ACTION_LIFECYCLE_D3_ENABLED must be true or false"
+        ):
+            self.import_config({"ACTION_LIFECYCLE_D3_ENABLED": "sometimes"})
+
     def test_environment_values_take_precedence_over_dotenv_values(self):
         config = self.import_config(
             {"OPENAI_MODEL_ID": "environment-model"},

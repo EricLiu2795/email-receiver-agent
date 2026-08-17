@@ -10,6 +10,14 @@ from llm.action_interpretation import (
     ACTION_INTERPRETATION_RESPONSE_FORMAT,
     action_interpretation_contents,
 )
+from llm.action_semantics import (
+    ACTION_ACTIVATION_RESPONSE_FORMAT,
+    ACTION_IDENTITY_RESPONSE_FORMAT,
+    PROCESS_DISCOVERY_RESPONSE_FORMAT,
+    action_activation_contents,
+    action_identity_contents,
+    process_discovery_contents,
+)
 
 
 OPENAI_CLASSIFICATION_SCHEMA = {
@@ -181,3 +189,53 @@ class OpenAIStructuredModelClient:
         self._record_usage(response)
         self._successful_requests += 1
         return result
+
+    def _generate_action_semantics(
+        self, request, *, response_format, contents, stage, timeout_seconds=None
+    ):
+        """Execute one D3 semantic stage; application validation remains upstream."""
+
+        self._attempted_requests += 1
+        try:
+            response = self._client_for_timeout(timeout_seconds).responses.create(
+                model=self.model_id,
+                instructions=request.instructions,
+                input=contents(request),
+                text={"format": response_format},
+                store=False,
+            )
+        except OpenAIResponseError:
+            raise
+        except Exception as exc:
+            raise OpenAIRequestError(f"OpenAI Action {stage} request failed.") from exc
+        result = self._extract_mapping(response)
+        self._record_usage(response)
+        self._successful_requests += 1
+        return result
+
+    def generate_action_activation(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            response_format=ACTION_ACTIVATION_RESPONSE_FORMAT,
+            contents=action_activation_contents,
+            stage="activation",
+            timeout_seconds=timeout_seconds,
+        )
+
+    def generate_process_discovery(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            response_format=PROCESS_DISCOVERY_RESPONSE_FORMAT,
+            contents=process_discovery_contents,
+            stage="process discovery",
+            timeout_seconds=timeout_seconds,
+        )
+
+    def generate_action_identity(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            response_format=ACTION_IDENTITY_RESPONSE_FORMAT,
+            contents=action_identity_contents,
+            stage="identity",
+            timeout_seconds=timeout_seconds,
+        )

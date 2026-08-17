@@ -10,6 +10,14 @@ from llm.action_interpretation import (
     GEMINI_ACTION_INTERPRETATION_CONFIG,
     action_interpretation_contents,
 )
+from llm.action_semantics import (
+    GEMINI_ACTION_ACTIVATION_CONFIG,
+    GEMINI_ACTION_IDENTITY_CONFIG,
+    GEMINI_PROCESS_DISCOVERY_CONFIG,
+    action_activation_contents,
+    action_identity_contents,
+    process_discovery_contents,
+)
 
 
 GEMINI_CLASSIFICATION_SCHEMA = {
@@ -146,3 +154,45 @@ class GeminiStructuredModelClient:
         self._record_usage(response)
         self._successful_requests += 1
         return result
+
+    def _generate_action_semantics(self, request, *, stage_config, contents, stage):
+        """Execute one D3 semantic stage; strict application validation stays upstream."""
+
+        self._attempted_requests += 1
+        config = {"system_instruction": request.instructions, **stage_config}
+        try:
+            response = self._client.models.generate_content(
+                model=self.model_id,
+                contents=contents(request),
+                config=config,
+            )
+        except Exception as exc:
+            raise GeminiRequestError(f"Gemini Action {stage} request failed.") from exc
+        result = self._extract_mapping(response)
+        self._record_usage(response)
+        self._successful_requests += 1
+        return result
+
+    def generate_action_activation(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            stage_config=GEMINI_ACTION_ACTIVATION_CONFIG,
+            contents=action_activation_contents,
+            stage="activation",
+        )
+
+    def generate_process_discovery(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            stage_config=GEMINI_PROCESS_DISCOVERY_CONFIG,
+            contents=process_discovery_contents,
+            stage="process discovery",
+        )
+
+    def generate_action_identity(self, request, timeout_seconds=None):
+        return self._generate_action_semantics(
+            request,
+            stage_config=GEMINI_ACTION_IDENTITY_CONFIG,
+            contents=action_identity_contents,
+            stage="identity",
+        )

@@ -97,19 +97,23 @@ def main(argv=None) -> int:
         print("dry_run=true provider_calls=0 gold_hash_unchanged=true")
         return 0
 
-    from llm.action_interpretation import create_action_interpretation_model
+    from llm.action_semantics import create_action_semantics_model
     configuration_error = None
     try:
-        model = create_action_interpretation_model(provider)
+        model = create_action_semantics_model(provider)
         model_id = model.model_id or model_id
     except Exception as exc:
         configuration_error = getattr(exc, "category", None) or exc.__class__.__name__.lower()
 
         class UnavailableConfiguredModel:
-            def generate_interpretation(self, _request):
-                error = RuntimeError("Configured Action interpretation provider is unavailable.")
+            def _unavailable(self, _request):
+                error = RuntimeError("Configured Action semantics provider is unavailable.")
                 error.category = configuration_error
                 raise error
+
+            generate_action_activation = _unavailable
+            generate_process_discovery = _unavailable
+            generate_action_identity = _unavailable
 
         model = UnavailableConfiguredModel()
     print(f"live_provider={provider} live_model={model_id}")

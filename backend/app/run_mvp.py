@@ -10,7 +10,12 @@ from pathlib import Path
 import sys
 
 from classifiers.rule_classifier import classify_email as classify_with_rules
-from config import ACTION_LIFECYCLE_ENABLED, DATA_DIR, DEFAULT_DATABASE_PATH
+from config import (
+    ACTION_LIFECYCLE_D3_ENABLED,
+    ACTION_LIFECYCLE_ENABLED,
+    DATA_DIR,
+    DEFAULT_DATABASE_PATH,
+)
 from delivery.providers import (
     ConsoleDeliveryProvider,
     DeliveryError,
@@ -23,6 +28,7 @@ from models.normalized_email import NormalizedEmail
 from storage.sqlite_store import SQLiteStore
 from services.email_agent_run import EmailAgentRunService
 from services.action_lifecycle import create_configured_action_lifecycle_service
+from services.action_lifecycle_d3 import create_configured_d3_action_lifecycle_service
 
 
 DEFAULT_DB_PATH = DEFAULT_DATABASE_PATH
@@ -85,6 +91,8 @@ def _make_delivery(channel: str, output_file: str | None, webhook_url: str | Non
 
 def _configured_action_lifecycle_factory():
     """Build H4 dependencies lazily only when explicit configuration enables them."""
+    if ACTION_LIFECYCLE_D3_ENABLED:
+        return lambda store: create_configured_d3_action_lifecycle_service(store)
     if not ACTION_LIFECYCLE_ENABLED:
         return None
     return lambda store: create_configured_action_lifecycle_service(store)

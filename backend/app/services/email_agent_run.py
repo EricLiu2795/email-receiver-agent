@@ -192,12 +192,23 @@ class EmailAgentRunService:
                             )
                     for conversation_id in sorted(candidate_conversation_ids):
                         try:
-                            lifecycle_outcomes.append(
-                                lifecycle_service.process_conversation(
-                                    conversation_id,
-                                    classification_context.get(conversation_id),
-                                )
+                            lifecycle_result = lifecycle_service.process_conversation(
+                                conversation_id,
+                                classification_context.get(conversation_id),
                             )
+                            if isinstance(lifecycle_result, ActionLifecycleOutcome):
+                                lifecycle_outcomes.append(lifecycle_result)
+                            elif isinstance(lifecycle_result, (tuple, list)) and all(
+                                isinstance(item, ActionLifecycleOutcome)
+                                for item in lifecycle_result
+                            ):
+                                # D3 genuinely returns 0..N per-process outcomes;
+                                # legacy lifecycle services still return one.
+                                lifecycle_outcomes.extend(lifecycle_result)
+                            else:
+                                raise TypeError(
+                                    "Action lifecycle processing returned an invalid outcome."
+                                )
                         except Exception as exc:
                             lifecycle_outcomes.append(
                                 ActionLifecycleOutcome(

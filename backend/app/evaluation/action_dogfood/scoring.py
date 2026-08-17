@@ -2,20 +2,31 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
-from itertools import permutations
 import re
 from typing import Any
 
 from evaluation.action_dogfood.models import DogfoodCase, ExpectedAction
 from models.action import (
     Action,
+    ActionOperation,
+    ActionOperationType,
+    ActionOrigin,
+    ActionProvenance,
     ActionLifecycleState,
     PolicyDecision,
     PolicyDecisionType,
     TransitionRecommendationKind,
+)
+from models.action_semantics import (
+    IdentityMatchKind,
+    MaterializationDecision,
+    MaterializationOperation,
+    ProcessAssessment,
+    ProcessIdentityResolution,
 )
 from services.action_interpretation import ActionInterpretationResult
 
@@ -59,7 +70,61 @@ class PredictedAction:
     policy_decision: PolicyDecision | None = None
 
 
-def project_prediction(
+@dataclass(frozen=True)
+class ConversationPrediction:
+    """One Conversation projected to zero or more operational Actions.
+
+    ``recommendation_kind`` preserves the collection-level result exposed by
+    the legacy singleton interpreter.  Multi-Action callers leave it unset and
+    use each predicted Action's ``match_kind`` instead.
+    """
+
+    conversation_id: str
+    predicted_actions: tuple[PredictedAction, ...]
+    recommendation_kind: TransitionRecommendationKind | None = None
+
+    def __post_init__(self):
+        if not isinstance(self.conversation_id, str) or not self.conversation_id.strip():
+            raise ValueError("ConversationPrediction conversation_id must be non-empty text.")
+        object.__setattr__(self, "conversation_id", self.conversation_id.strip())
+        if not isinstance(self.predicted_actions, (tuple, list)):
+            raise TypeError("ConversationPrediction predicted_actions must be a tuple or list.")
+        actions = tuple(self.predicted_actions)
+        if not all(isinstance(item, PredictedAction) for item in actions):
+            raise TypeError("ConversationPrediction predicted_actions contains an invalid value.")
+        prediction_ids = []
+        for item in actions:
+            if not isinstance(item.prediction_id, str) or not item.prediction_id.strip():
+                raise ValueError("Predicted Action prediction_id must be non-empty text.")
+            prediction_ids.append(item.prediction_id.strip())
+            if not isinstance(item.match_kind, TransitionRecommendationKind):
+                raise ValueError("Predicted Action match_kind is invalid.")
+            if item.match_kind is TransitionRecommendationKind.NO_CONFIDENT_MATCH:
+                raise ValueError("no_confident_match must be represented by zero predicted Actions.")
+            if item.match_kind is TransitionRecommendationKind.EXISTING_ACTION:
+                if not isinstance(item.target_action_id, str) or not item.target_action_id.strip():
+                    raise ValueError("An existing-Action prediction requires a target_action_id.")
+            elif item.target_action_id is not None:
+                raise ValueError("A new-Action prediction cannot target an existing Action.")
+        if len(prediction_ids) != len(set(prediction_ids)):
+            raise ValueError("ConversationPrediction prediction IDs must be unique.")
+        object.__setattr__(self, "predicted_actions", actions)
+
+        kind = self.recommendation_kind
+        if kind is not None and not isinstance(kind, TransitionRecommendationKind):
+            raise ValueError("ConversationPrediction recommendation_kind is invalid.")
+        if kind is TransitionRecommendationKind.NO_CONFIDENT_MATCH and actions:
+            raise ValueError("no_confident_match cannot contain predicted Actions.")
+        if kind in {
+            TransitionRecommendationKind.NEW_ACTION,
+            TransitionRecommendationKind.EXISTING_ACTION,
+        } and not actions:
+            raise ValueError("A mutation recommendation_kind requires at least one predicted Action.")
+        if len(actions) == 1 and kind not in (None, actions[0].match_kind):
+            raise ValueError("Singleton recommendation_kind must match its predicted Action.")
+
+
+def _project_prediction(
     interpretation: ActionInterpretationResult,
     decision: PolicyDecision | None,
     current_actions: tuple[Action, ...] = (),
@@ -91,6 +156,97 @@ def project_prediction(
     ),)
 
 
+def project_predictions(
+    projections: Iterable[tuple[ActionInterpretationResult, PolicyDecision | None]],
+    current_actions: tuple[Action, ...] = (),
+) -> tuple[PredictedAction, ...]:
+    """Project any number of legacy interpretation/decision pairs in order."""
+
+    predicted: list[PredictedAction] = []
+    for index, projection in enumerate(projections):
+        if not isinstance(projection, (tuple, list)) or len(projection) != 2:
+            raise TypeError(
+                f"Projection {index} must contain an interpretation and its policy decision."
+            )
+        interpretation, decision = projection
+        if not isinstance(interpretation, ActionInterpretationResult):
+            raise TypeError(f"Projection {index} contains an invalid interpretation.")
+        if decision is not None and not isinstance(decision, PolicyDecision):
+            raise TypeError(f"Projection {index} contains an invalid policy decision.")
+        predicted.extend(_project_prediction(interpretation, decision, current_actions))
+    return tuple(predicted)
+
+
+def project_prediction(
+    interpretation: ActionInterpretationResult,
+    decision: PolicyDecision | None,
+    current_actions: tuple[Action, ...] = (),
+) -> tuple[PredictedAction, ...]:
+    """Backward-compatible adapter for one legacy interpretation result."""
+
+    return _project_prediction(interpretation, decision, current_actions)
+
+
+def project_d3_predictions(
+    processes: tuple[ProcessAssessment, ...],
+    identities: tuple[ProcessIdentityResolution, ...],
+    decisions: tuple[MaterializationDecision, ...],
+) -> tuple[PredictedAction, ...]:
+    """Project validated D3 facts and deterministic policy decisions."""
+
+    if not (len(processes) == len(identities) == len(decisions)):
+        raise ValueError("D3 projections must cover each discovered process exactly once.")
+    predicted: list[PredictedAction] = []
+    for process, identity, decision in zip(processes, identities, decisions):
+        if not isinstance(process, ProcessAssessment):
+            raise TypeError("D3 processes must be ProcessAssessment values.")
+        if not isinstance(identity, ProcessIdentityResolution):
+            raise TypeError("D3 identities must be ProcessIdentityResolution values.")
+        if not isinstance(decision, MaterializationDecision):
+            raise TypeError("D3 decisions must be MaterializationDecision values.")
+        if decision.operation not in {
+            MaterializationOperation.CREATE,
+            MaterializationOperation.TRANSITION,
+        }:
+            continue
+        if identity.kind is IdentityMatchKind.NEW_ACTION:
+            match_kind = TransitionRecommendationKind.NEW_ACTION
+            target_action_id = None
+            operation = ActionOperationType.CREATE
+        elif identity.kind is IdentityMatchKind.EXISTING_ACTION:
+            match_kind = TransitionRecommendationKind.EXISTING_ACTION
+            target_action_id = identity.target_action_id
+            operation = ActionOperationType.TRANSITION
+        else:
+            continue
+        policy = PolicyDecision(
+            PolicyDecisionType.ALLOW if decision.mutation_authorized else PolicyDecisionType.DEFER,
+            ActionOperation(
+                operation,
+                target_action_id=target_action_id,
+                resulting_state=decision.resulting_state,
+            ),
+            decision.mutation_authorized,
+            ActionProvenance(
+                reason=f"D3 materialization policy: {decision.reason_code.value}."
+            ),
+            ActionOrigin.MODEL_PLUS_APPLICATION_POLICY,
+            recommendation_id=process.local_process_id,
+        )
+        predicted.append(PredictedAction(
+            prediction_id=process.local_process_id,
+            match_kind=match_kind,
+            target_action_id=target_action_id,
+            goal=process.goal,
+            resolution_description=process.resolution_condition,
+            lifecycle_state=decision.resulting_state,
+            deadline=None,
+            supporting_evidence_ids=process.supporting_evidence_ids,
+            policy_decision=policy,
+        ))
+    return tuple(predicted)
+
+
 def _pair_score(predicted: PredictedAction, gold: ExpectedAction) -> float:
     predicted_evidence = set(predicted.supporting_evidence_ids)
     gold_evidence = set(gold.supporting_evidence_ids)
@@ -111,31 +267,144 @@ class Alignment:
 def align_actions(
     predicted: tuple[PredictedAction, ...], gold: tuple[ExpectedAction, ...]
 ) -> Alignment:
-    """Maximize evidence/goal correspondence without lifecycle/deadline leakage."""
+    """Maximize correspondence with deterministic polynomial assignment.
+
+    The dummy-free rectangular Hungarian assignment is equivalent to the
+    previous exhaustive search because every pair score is non-negative and
+    exactly ``min(len(predicted), len(gold))`` pairs are selected.  Ties are
+    reviewed explicitly, while the row/column scan order provides a stable
+    selected alignment.
+    """
 
     if not predicted or not gold:
         return Alignment((), tuple(range(len(predicted))), tuple(range(len(gold))), False)
     if len(predicted) == len(gold) == 1:
         return Alignment(((0, 0),), (), (), False)
-    candidate_pairs: list[tuple[tuple[tuple[int, int], ...], float]] = []
-    if len(predicted) <= len(gold):
-        for gold_order in permutations(range(len(gold)), len(predicted)):
-            pairs = tuple((index, gold_order[index]) for index in range(len(predicted)))
-            candidate_pairs.append((pairs, sum(_pair_score(predicted[p], gold[g]) for p, g in pairs)))
-    else:
-        for predicted_order in permutations(range(len(predicted)), len(gold)):
-            pairs = tuple(sorted((predicted_order[index], index) for index in range(len(gold))))
-            candidate_pairs.append((pairs, sum(_pair_score(predicted[p], gold[g]) for p, g in pairs)))
-    best_score = max(score for _, score in candidate_pairs)
-    best = sorted(pairs for pairs, score in candidate_pairs if abs(score - best_score) < 1e-12)
-    chosen = best[0]
+    scores = [[_pair_score(item, target) for target in gold] for item in predicted]
+    assignment = _maximum_assignment(scores)
+    chosen = tuple(sorted(
+        (row, column) for row, column in enumerate(assignment) if column is not None
+    ))
+    best_score = sum(scores[row][column] for row, column in chosen)
+    # Detect whether removing any selected edge leaves an equally optimal
+    # assignment.  This is O(n^4), still polynomial, and avoids relying on
+    # floating-point perturbations that could hide review-worthy ties.
+    alignment_review_required = False
+    for row, column in chosen:
+        alternate_scores = [list(values) for values in scores]
+        alternate_scores[row][column] = float("-inf")
+        alternate = _maximum_assignment(alternate_scores)
+        alternate_total = sum(
+            scores[index][target]
+            for index, target in enumerate(alternate)
+            if target is not None
+        )
+        if abs(alternate_total - best_score) < 1e-12:
+            alignment_review_required = True
+            break
     used_p = {p for p, _ in chosen}
     used_g = {g for _, g in chosen}
     return Alignment(
         chosen,
         tuple(index for index in range(len(predicted)) if index not in used_p),
         tuple(index for index in range(len(gold)) if index not in used_g),
-        len(best) > 1,
+        alignment_review_required,
+    )
+
+
+def _maximum_assignment(scores: list[list[float]]) -> tuple[int | None, ...]:
+    """Return a deterministic maximum-weight rectangular assignment.
+
+    The implementation is the O(min(r,c)^2 max(r,c)) Hungarian algorithm,
+    using row/column order as its deterministic tie-break.  ``-inf`` entries
+    are treated as forbidden edges; this is used only for tie detection.
+    """
+
+    if not scores:
+        return ()
+    row_count = len(scores)
+    column_count = len(scores[0])
+    if not column_count or any(len(row) != column_count for row in scores):
+        raise ValueError("assignment scores must be a non-empty rectangular matrix")
+    if row_count > column_count:
+        transposed = [
+            [scores[row][column] for row in range(row_count)]
+            for column in range(column_count)
+        ]
+        reverse = _maximum_assignment(transposed)
+        result: list[int | None] = [None] * row_count
+        for column, row in enumerate(reverse):
+            if row is not None:
+                result[row] = column
+        return tuple(result)
+
+    # 1-indexed Hungarian potentials.  Costs are negated because the
+    # canonical algorithm minimizes.
+    u = [0.0] * (row_count + 1)
+    v = [0.0] * (column_count + 1)
+    matched_column = [0] * (column_count + 1)
+    predecessor = [0] * (column_count + 1)
+    for row in range(1, row_count + 1):
+        matched_column[0] = row
+        min_cost = [float("inf")] * (column_count + 1)
+        used = [False] * (column_count + 1)
+        column = 0
+        while True:
+            used[column] = True
+            current_row = matched_column[column]
+            delta = float("inf")
+            next_column = 0
+            for candidate in range(1, column_count + 1):
+                if used[candidate]:
+                    continue
+                score = scores[current_row - 1][candidate - 1]
+                cost = float("inf") if score == float("-inf") else -score
+                reduced = cost - u[current_row] - v[candidate]
+                if reduced < min_cost[candidate]:
+                    min_cost[candidate] = reduced
+                    predecessor[candidate] = column
+                if min_cost[candidate] < delta:
+                    delta = min_cost[candidate]
+                    next_column = candidate
+            if delta == float("inf"):
+                # A forbidden-edge matrix can lack a perfect assignment.  The
+                # caller uses this only for tie checks, where an unmatched row
+                # is the correct representation of that alternate.
+                return _maximum_assignment_with_forbidden(scores)
+            for candidate in range(column_count + 1):
+                if used[candidate]:
+                    u[matched_column[candidate]] += delta
+                    v[candidate] -= delta
+                else:
+                    min_cost[candidate] -= delta
+            column = next_column
+            if matched_column[column] == 0:
+                break
+        while True:
+            previous = predecessor[column]
+            matched_column[column] = matched_column[previous]
+            column = previous
+            if column == 0:
+                break
+    result = [None] * row_count
+    for column in range(1, column_count + 1):
+        row = matched_column[column]
+        if row:
+            result[row - 1] = column - 1
+    return tuple(result)
+
+
+def _maximum_assignment_with_forbidden(scores: list[list[float]]) -> tuple[int | None, ...]:
+    """Find the best assignment when a forbidden edge removes perfectness."""
+
+    row_count, column_count = len(scores), len(scores[0])
+    # Keep this fallback polynomial and bounded: augment with one dummy
+    # column per row, allowing unmatched rows at score zero.
+    padded = [list(row) + [0.0] * row_count for row in scores]
+    assignment = _maximum_assignment(padded)
+    return tuple(
+        None if column is None or column >= column_count else column
+        for column in assignment
     )
 
 
@@ -340,6 +609,30 @@ def score_case(
     }
 
 
+def score_conversation_prediction(
+    case: DogfoodCase,
+    prediction: ConversationPrediction,
+    *,
+    provider_error: str | None = None,
+) -> dict[str, Any]:
+    """Score one validated Conversation-level 0..N prediction."""
+
+    if not isinstance(case, DogfoodCase):
+        raise TypeError("case must be a DogfoodCase.")
+    if not isinstance(prediction, ConversationPrediction):
+        raise TypeError("prediction must be a ConversationPrediction.")
+    if prediction.conversation_id != case.conversation_id:
+        raise ValueError(
+            "ConversationPrediction conversation_id does not match the dogfood case."
+        )
+    return score_case(
+        case,
+        prediction.predicted_actions,
+        provider_error=provider_error,
+        recommendation_kind=prediction.recommendation_kind,
+    )
+
+
 def aggregate_scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
     scored = [row for row in rows if row["provider_error"] is None]
     tp = sum(row["detection"] == {"gold": True, "predicted": True} for row in scored)
@@ -433,6 +726,8 @@ def add_lifecycle_values(row: dict[str, Any], case: DogfoodCase, predicted: tupl
 
 
 __all__ = [
-    "Alignment", "PredictedAction", "aggregate_scores", "align_actions",
-    "add_lifecycle_values", "lexical_similarity", "project_prediction", "score_case",
+    "Alignment", "ConversationPrediction", "PredictedAction", "aggregate_scores",
+    "align_actions", "add_lifecycle_values", "lexical_similarity", "project_prediction",
+    "project_predictions", "project_d3_predictions", "score_case",
+    "score_conversation_prediction",
 ]

@@ -20,18 +20,18 @@ from evaluation.action_dogfood.context import (
 )
 from evaluation.action_dogfood.models import DogfoodCase
 from evaluation.action_dogfood.scoring import (
+    ConversationPrediction,
     add_lifecycle_values,
     aggregate_scores,
-    project_prediction,
-    score_case,
+    project_d3_predictions,
+    score_conversation_prediction,
 )
-from models.action import HydrationCompletenessInput
-from services.action_interpretation import ActionInterpretationService
-from services.action_transition_policy import (
-    ActionPolicyContext,
-    ActionPolicyInput,
-    evaluate_action_transition,
+from services.action_semantics import (
+    decide_materializations,
+    evaluate_activation,
+    resolve_process_identities,
 )
+from services.action_semantics_interpretation import ActionSemanticsInterpreter
 
 
 def json_value(value: Any) -> Any:
@@ -78,37 +78,34 @@ def _usage_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any
 
 
 class CapturingModel:
-    """Capture private raw output and sanitized provider failure metadata."""
+    """Capture raw outputs from each staged D3 semantic call."""
 
     def __init__(self, model):
         self.model = model
-        self.raw: Mapping[str, Any] | None = None
+        self.raw: dict[str, Any] = {}
         self.error_category: str | None = None
 
-    def generate_interpretation(self, request):
+    def _call(self, stage: str, method_name: str, request):
         try:
-            self.raw = self.model.generate_interpretation(request)
-            return self.raw
+            value = getattr(self.model, method_name)(request)
+            self.raw[stage] = value
+            return value
         except Exception as exc:
             self.error_category = getattr(exc, "category", None) or exc.__class__.__name__.lower()
             raise
 
+    def generate_action_activation(self, request):
+        return self._call("activation", "generate_action_activation", request)
 
-def _policy(case: DogfoodCase, interpretation):
-    current = next(
-        (item for item in case.initial_actions if item.action_id == interpretation.recommendation.target_action_id),
-        None,
-    )
-    return evaluate_action_transition(ActionPolicyInput(
-        context=ActionPolicyContext(
-            current_action=current,
-            conversation_id=case.conversation_id,
-            available_actions=case.initial_actions,
-        ),
-        recommendation=interpretation.recommendation,
-        evidence=interpretation.evidence,
-        hydration=case.hydration or HydrationCompletenessInput(None, None, None, None),
-    ))
+    def generate_process_discovery(self, request):
+        return self._call("process_discovery", "generate_process_discovery", request)
+
+    def generate_action_identity(self, request):
+        return self._call("identity_matching", "generate_action_identity", request)
+
+
+def _meaningful_message_count(messages) -> int:
+    return sum(bool(item.subject.strip() or item.body.strip()) for item in messages)
 
 
 def execute_live(
@@ -129,30 +126,97 @@ def execute_live(
         key = (item.case_id, item.fingerprint)
         if key not in unique_results:
             capture = CapturingModel(model)
-            service = ActionInterpretationService(capture)
             usage_before = _usage(getattr(model, "client", model))
             started = time.perf_counter()
-            interpretation = service.interpret(item.pack)
+            case = by_case[item.case_id]
+            try:
+                interpreter = ActionSemanticsInterpreter(capture)
+                messages = tuple(item.pack.messages)
+                active_actions = tuple(item.pack.active_actions)
+                meaningful_count = _meaningful_message_count(messages)
+                if not active_actions and meaningful_count < 2:
+                    meaningful = tuple(
+                        message for message in messages
+                        if message.subject.strip() or message.body.strip()
+                    )
+                    activation_facts = interpreter.assess_activation(
+                        case.conversation_id,
+                        meaningful[-1] if meaningful else messages[-1],
+                    ) if messages else None
+                    activation = evaluate_activation(
+                        activation_facts, meaningful_count
+                    ) if activation_facts is not None else None
+                    processes = (
+                        interpreter.discover_processes(
+                            case.conversation_id, messages, item.pack.hydration
+                        )
+                        if activation and activation.activate else ()
+                    )
+                else:
+                    processes = interpreter.discover_processes(
+                        case.conversation_id, messages, item.pack.hydration
+                    )
+                proposed_matches = (
+                    interpreter.match_identities(
+                        case.conversation_id,
+                        messages,
+                        processes,
+                        active_actions,
+                        item.pack.hydration,
+                    ) if active_actions and processes else ()
+                )
+                identities = resolve_process_identities(
+                    processes,
+                    active_actions,
+                    proposed_matches,
+                    conversation_id=case.conversation_id,
+                    conversation_evidence_ids=tuple(message.id for message in messages),
+                )
+                decisions = decide_materializations(
+                    processes,
+                    identities,
+                    case.initial_actions,
+                    conversation_id=case.conversation_id,
+                )
+                predicted_actions = project_d3_predictions(
+                    processes, identities, decisions
+                )
+                prediction = ConversationPrediction(
+                    case.conversation_id,
+                    predicted_actions,
+                    recommendation_kind=(
+                        predicted_actions[0].match_kind
+                        if len(predicted_actions) == 1 else None
+                    ),
+                )
+                interpretation_success = True
+                interpretation_error = None
+            except Exception:
+                provider_error = capture.error_category or "runtimeerror"
+                prediction = ConversationPrediction(case.conversation_id, ())
+                predicted_actions = ()
+                interpretation_success = False
+                interpretation_error = capture.error_category or "runtimeerror"
             latency = time.perf_counter() - started
             usage_after = _usage(getattr(model, "client", model))
             usage_delta = _usage_delta(usage_before, usage_after)
-            provider_error = capture.error_category
-            decision = None
-            if not interpretation.safe_failure:
-                decision = _policy(by_case[item.case_id], interpretation)
+            provider_error = (
+                capture.error_category or ("runtimeerror" if not interpretation_success else None)
+            )
             unique_results[key] = {
-                "interpretation": interpretation,
-                "raw": capture.raw,
+                "prediction": prediction,
+                "raw": capture.raw or None,
                 "provider_error": provider_error,
-                "policy_decision": decision,
                 "latency_seconds": latency,
                 "token_usage": usage_delta,
+                "interpretation_success": interpretation_success,
+                "interpretation_error": interpretation_error,
             }
             progress(
                 f"provider={provider} model={model_id} mode={item.mode.value} "
                 f"case={item.case_id} latency={latency:.3f}s "
                 f"usage={json.dumps(usage_delta, sort_keys=True)} "
-                f"success={not interpretation.safe_failure}"
+                f"success={interpretation_success}"
             )
         result = unique_results[key]
         records.append({
@@ -166,19 +230,15 @@ def execute_live(
             "reused_from_mode": item.reused_from_mode.value if item.reused_from_mode else None,
             "provider": provider,
             "model_id": model_id,
-            "interpretation_success": not result["interpretation"].safe_failure,
-            "interpretation_error_category": result["interpretation"].error_category,
+            "interpretation_success": result["interpretation_success"],
+            "interpretation_error_category": result["interpretation_error"],
             "provider_error": result["provider_error"],
             "raw_structured_output": result["raw"],
-            "transition_recommendation": result["interpretation"].recommendation,
-            "action_evidence_facts": result["interpretation"].evidence,
-            "action_goal": result["interpretation"].action_goal,
-            "resolution_description": result["interpretation"].resolution_description,
-            "policy_decision": result["policy_decision"],
+            "prediction": result["prediction"],
+            "predicted_actions": result["prediction"].predicted_actions,
             "latency_seconds": result["latency_seconds"],
             "token_usage": result["token_usage"],
-            "_interpretation": result["interpretation"],
-            "_decision": result["policy_decision"],
+            "_prediction": result["prediction"],
         })
     return records
 
@@ -191,23 +251,16 @@ def score_records(
     projections: dict[tuple[str, str], tuple] = {}
     for record in records:
         case = by_case[record["case_id"]]
-        effective_error = record["provider_error"] or (
-            record["_interpretation"].error_category if record["_interpretation"].safe_failure else None
-        )
-        predicted = (
-            () if effective_error
-            else project_prediction(
-                record["_interpretation"], record["_decision"], case.initial_actions
-            )
-        )
-        projections[(record["case_id"], record["context_mode"])] = predicted
-        row = score_case(
+        effective_error = record["provider_error"]
+        prediction = record["_prediction"]
+        predicted_actions = prediction.predicted_actions
+        projections[(record["case_id"], record["context_mode"])] = prediction.predicted_actions
+        row = score_conversation_prediction(
             case,
-            predicted,
+            prediction,
             provider_error=effective_error,
-            recommendation_kind=(None if effective_error else record["_interpretation"].recommendation.kind),
         )
-        add_lifecycle_values(row, case, predicted)
+        add_lifecycle_values(row, case, prediction.predicted_actions)
         mode_rows.setdefault(record["context_mode"], []).append(row)
     modes = {mode: {"summary": aggregate_scores(rows), "cases": rows} for mode, rows in mode_rows.items()}
     all_rows = [row for rows in mode_rows.values() for row in rows]

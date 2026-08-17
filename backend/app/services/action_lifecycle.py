@@ -59,6 +59,9 @@ class ActionLifecycleOutcomeStatus(str, Enum):
     POLICY_FAILED = "policy_failed"
     PERSISTENCE_FAILED = "persistence_failed"
     NO_CHANGE = "no_change"
+    DORMANT = "dormant"
+    NO_PROCESS = "no_process"
+    RESOLVED_BEFORE_MATERIALIZATION = "resolved_before_materialization"
 
 
 @dataclass(frozen=True)
@@ -68,6 +71,10 @@ class ActionLifecycleOutcome:
     action_id: str | None = None
     policy_decision: PolicyDecisionType | None = None
     error_category: str | None = None
+    local_process_id: str | None = None
+    reason_code: str | None = None
+    stage: str | None = None
+    field_path: str | None = None
 
 
 def _utc_now() -> datetime:
