@@ -51,21 +51,30 @@ class ActionSemanticsStage(str, Enum):
 
 @dataclass(frozen=True)
 class ActionSemanticsDiagnostic:
-    """Sanitized field-level failure metadata safe for runtime reporting."""
+    """Sanitized field-level failure metadata safe for runtime reporting.
+
+    ``expected_constraint`` and ``observed_summary`` preserve why a value
+    failed (allowed enum values, required keys, or observed type) without
+    exposing credentials or private evidence bodies.
+    """
 
     stage: ActionSemanticsStage
     category: str
     field_path: str | None = None
+    expected_constraint: str | None = None
+    observed_summary: str | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "stage", ActionSemanticsStage(self.stage))
         if not isinstance(self.category, str) or not self.category.strip():
             raise ValueError("Diagnostic category must be non-empty text.")
         object.__setattr__(self, "category", self.category.strip())
-        if self.field_path is not None:
-            if not isinstance(self.field_path, str) or not self.field_path.strip():
-                raise ValueError("Diagnostic field_path must be non-empty text or None.")
-            object.__setattr__(self, "field_path", self.field_path.strip())
+        for name in ("field_path", "expected_constraint", "observed_summary"):
+            value = getattr(self, name)
+            if value is not None:
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"Diagnostic {name} must be non-empty text or None.")
+                object.__setattr__(self, name, value.strip())
 
 
 class ActionSemanticsInterpretationError(ValueError):
@@ -371,15 +380,17 @@ def _exact_keys(value, expected, stage, path):
     actual = set(value)
     missing = sorted(expected - actual)
     if missing:
-        _invalid(stage, f"{path}.{missing[0]}", "missing_field")
+        _invalid(stage, f"{path}.{missing[0]}", "missing_field",
+                 expected=",".join(sorted(expected)))
     unexpected = sorted(actual - expected)
     if unexpected:
-        _invalid(stage, f"{path}.{unexpected[0]}", "unexpected_field")
+        _invalid(stage, f"{path}.{unexpected[0]}", "unexpected_field",
+                 expected=",".join(sorted(expected)), observed=unexpected[0])
 
 
 def _object_list(value, stage, path, max_items):
     if not isinstance(value, list) or len(value) > max_items:
-        _invalid(stage, path)
+        _invalid(stage, path, "type_error", expected="array", observed=f"type={type(value).__name__}")
     for index, item in enumerate(value):
         if not isinstance(item, Mapping):
             _invalid(stage, f"{path}[{index}]", "invalid_object")
@@ -388,13 +399,14 @@ def _object_list(value, stage, path, max_items):
 
 def _boolean(value, stage, path):
     if not isinstance(value, bool):
-        _invalid(stage, path)
+        _invalid(stage, path, "type_error", expected="boolean", observed=f"type={type(value).__name__}")
     return value
 
 
 def _text(value, stage, path, max_chars):
     if not isinstance(value, str) or not value.strip() or len(value) > max_chars:
-        _invalid(stage, path)
+        _invalid(stage, path, "type_error", expected=f"non-empty string <= {max_chars}",
+                 observed=f"type={type(value).__name__} len={len(value) if isinstance(value, str) else 'n/a'}")
     return value.strip()
 
 
@@ -406,13 +418,14 @@ def _optional_text(value, stage, path, max_chars):
 
 def _text_list(value, stage, path, *, max_items, max_chars):
     if not isinstance(value, list) or len(value) > max_items:
-        _invalid(stage, path)
+        _invalid(stage, path, "type_error", expected=f"array of strings <= {max_items}",
+                 observed=f"type={type(value).__name__}")
     normalized = tuple(
         _text(item, stage, f"{path}[{index}]", max_chars)
         for index, item in enumerate(value)
     )
     if len(normalized) != len(set(normalized)):
-        _invalid(stage, path, "duplicate_value")
+        _invalid(stage, path, "duplicate_value", expected="unique items")
     return normalized
 
 
@@ -420,24 +433,27 @@ def _enum(value, enum_type, stage, path):
     try:
         return enum_type(value)
     except (TypeError, ValueError):
-        _invalid(stage, path)
+        _invalid(stage, path, "enum_error",
+                 expected=",".join(item.value for item in enum_type),
+                 observed=repr(value)[:120])
 
 
 def _enum_list(value, enum_type, stage, path, *, max_items):
     if not isinstance(value, list) or len(value) > max_items:
-        _invalid(stage, path)
+        _invalid(stage, path, "type_error", expected=f"array <= {max_items}",
+                 observed=f"type={type(value).__name__}")
     normalized = tuple(
         _enum(item, enum_type, stage, f"{path}[{index}]")
         for index, item in enumerate(value)
     )
     if len(normalized) != len(set(normalized)):
-        _invalid(stage, path, "duplicate_value")
+        _invalid(stage, path, "duplicate_value", expected="unique items")
     return normalized
 
 
-def _invalid(stage, field_path, category="response_validation"):
+def _invalid(stage, field_path, category="response_validation", expected=None, observed=None):
     raise ActionSemanticsInterpretationError(
-        ActionSemanticsDiagnostic(stage, category, field_path)
+        ActionSemanticsDiagnostic(stage, category, field_path, expected, observed)
     )
 
 

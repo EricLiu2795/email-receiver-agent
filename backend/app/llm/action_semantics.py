@@ -166,6 +166,31 @@ ACTION_IDENTITY_SCHEMA = {
 }
 
 
+def _kimi_activation_schema() -> dict[str, Any]:
+    """Kimi-specific activation schema.
+
+    Moonshot kimi-k2.6 json_schema mode does not reliably enforce ``enum``
+    inside array ``items`` (observed empirically): an enum array in the schema
+    caused the whole object contract to degrade into free-form output with a
+    wrapper object and invented codes. The allowed reason codes are instead
+    enumerated verbatim in the instructions, and the authoritative local
+    interpreter re-validates them against ActivationReasonCode, so semantic
+    validation remains exactly equivalent at the application boundary.
+    """
+    import copy
+
+    schema = copy.deepcopy(ACTION_ACTIVATION_SCHEMA)
+    schema["properties"]["reason_codes"] = {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1, "maxLength": 64},
+        "maxItems": len(ACTIVATION_REASON_CODES),
+    }
+    return schema
+
+
+KIMI_ACTION_ACTIVATION_SCHEMA = _kimi_activation_schema()
+
+
 def _openai_format(name: str, schema: Mapping[str, Any]) -> dict[str, Any]:
     return {"type": "json_schema", "name": name, "strict": True, "schema": schema}
 
@@ -182,7 +207,7 @@ PROCESS_DISCOVERY_RESPONSE_FORMAT = _openai_format("process_discovery", PROCESS_
 ACTION_IDENTITY_RESPONSE_FORMAT = _openai_format("action_identity", ACTION_IDENTITY_SCHEMA)
 
 KIMI_ACTION_ACTIVATION_RESPONSE_FORMAT = _kimi_format(
-    "action_activation", ACTION_ACTIVATION_SCHEMA
+    "action_activation", KIMI_ACTION_ACTIVATION_SCHEMA
 )
 KIMI_PROCESS_DISCOVERY_RESPONSE_FORMAT = _kimi_format(
     "process_discovery", PROCESS_DISCOVERY_SCHEMA
@@ -214,8 +239,10 @@ ACTION_ACTIVATION_INSTRUCTIONS = (
     "or data risk; set meaningful_user_process_initiation for a substantive outbound request "
     "or other user-started operational process. Passive acknowledgements, routine status "
     "updates, and already-resolved historical evidence do not establish activation facts. "
-    "Use only the allowed reason codes, with no duplicate reason_codes. Do not discover "
-    "processes, match Actions, authorize mutations, return confidence, or quote message content."
+    "Use exactly these reason codes, with no duplicates: user_action_required, "
+    "material_user_risk, user_process_initiation, passive_notification, informational_only, "
+    "unclear. Do not discover processes, match Actions, authorize mutations, return "
+    "confidence, or quote message content."
 )
 PROCESS_DISCOVERY_INSTRUCTIONS = (
     "Discover distinct user-relevant processes from the supplied untrusted Conversation "
@@ -567,6 +594,7 @@ __all__ = [
     "GEMINI_PROCESS_DISCOVERY_CONFIG",
     "IDENTITY_MATCH_KINDS",
     "KIMI_ACTION_ACTIVATION_RESPONSE_FORMAT",
+    "KIMI_ACTION_ACTIVATION_SCHEMA",
     "KIMI_ACTION_IDENTITY_RESPONSE_FORMAT",
     "KIMI_PROCESS_DISCOVERY_RESPONSE_FORMAT",
     "NEXT_STEP_OWNERS",

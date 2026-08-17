@@ -31,7 +31,10 @@ from services.action_semantics import (
     evaluate_activation,
     resolve_process_identities,
 )
-from services.action_semantics_interpretation import ActionSemanticsInterpreter
+from services.action_semantics_interpretation import (
+    ActionSemanticsInterpreter,
+    ActionSemanticsInterpretationError,
+)
 
 
 def json_value(value: Any) -> Any:
@@ -136,6 +139,8 @@ def execute_live(
             activation_value = None
             processes = ()
             decisions = ()
+            validation_diagnostic = None
+            provider_error = None
             try:
                 interpreter = ActionSemanticsInterpreter(capture)
                 messages = tuple(item.pack.messages)
@@ -203,6 +208,26 @@ def execute_live(
                 )
                 interpretation_success = True
                 interpretation_error = None
+            except ActionSemanticsInterpretationError as exc:
+                diagnostic = exc.diagnostic
+                prediction = ConversationPrediction(
+                    case.conversation_id,
+                    (),
+                    activation=activation_value,
+                    processes=processes,
+                    materialization_decisions=decisions,
+                )
+                predicted_actions = ()
+                interpretation_success = False
+                interpretation_error = diagnostic.category
+                if diagnostic.field_path is not None:
+                    # Local semantic validation failure (provider call succeeded).
+                    validation_diagnostic = diagnostic
+                    provider_error = "validation:" + diagnostic.category
+                else:
+                    # Provider/transport failure wrapped at the model boundary.
+                    validation_diagnostic = None
+                    provider_error = capture.error_category or diagnostic.category
             except Exception:
                 provider_error = capture.error_category or "runtimeerror"
                 prediction = ConversationPrediction(
@@ -218,9 +243,6 @@ def execute_live(
             latency = time.perf_counter() - started
             usage_after = _usage(getattr(model, "client", model))
             usage_delta = _usage_delta(usage_before, usage_after)
-            provider_error = (
-                capture.error_category or ("runtimeerror" if not interpretation_success else None)
-            )
             unique_results[key] = {
                 "prediction": prediction,
                 "raw": capture.raw or None,
@@ -231,6 +253,11 @@ def execute_live(
                 "interpretation_error": interpretation_error,
                 "semantic_stage_call_count": capture.stage_call_count,
                 "semantic_stage_call_counts": dict(capture.stage_call_counts),
+                "semantic_stage": validation_diagnostic.stage.value if validation_diagnostic else None,
+                "validation_category": validation_diagnostic.category if validation_diagnostic else None,
+                "validation_field_path": validation_diagnostic.field_path if validation_diagnostic else None,
+                "validation_expected": validation_diagnostic.expected_constraint if validation_diagnostic else None,
+                "validation_observed": validation_diagnostic.observed_summary if validation_diagnostic else None,
             }
             progress(
                 f"provider={provider} model={model_id} mode={item.mode.value} "
@@ -253,6 +280,11 @@ def execute_live(
             "interpretation_success": result["interpretation_success"],
             "interpretation_error_category": result["interpretation_error"],
             "provider_error": result["provider_error"],
+            "semantic_stage": result["semantic_stage"],
+            "validation_category": result["validation_category"],
+            "validation_field_path": result["validation_field_path"],
+            "validation_expected": result["validation_expected"],
+            "validation_observed": result["validation_observed"],
             "raw_structured_output": result["raw"],
             "prediction": result["prediction"],
             "predicted_actions": result["prediction"].predicted_actions,
@@ -289,6 +321,9 @@ def score_records(
             record["semantic_stage_call_count"]
             if record["reused_from_mode"] is None else 0
         )
+        row["semantic_stage"] = record["semantic_stage"]
+        row["validation_category"] = record["validation_category"]
+        row["validation_field_path"] = record["validation_field_path"]
         add_lifecycle_values(row, case, prediction.predicted_actions)
         mode_rows.setdefault(record["context_mode"], []).append(row)
     modes = {mode: {"summary": aggregate_scores(rows), "cases": rows} for mode, rows in mode_rows.items()}
@@ -419,7 +454,11 @@ def error_clusters(mode_rows) -> dict[str, list[dict[str, str]]]:
         for row in rows:
             names = []
             if row["provider_error"]:
-                names.append("provider/schema failure")
+                if row.get("validation_category"):
+                    field = f"@{row['validation_field_path']}" if row.get("validation_field_path") else ""
+                    names.append(f"validation:{row['validation_category']}{field}")
+                else:
+                    names.append("provider/schema failure")
             elif row["detection"] == {"gold": False, "predicted": True}:
                 names.append("false Action creation")
             if row["provider_error"] is None and row["detection"] == {"gold": True, "predicted": False}:
