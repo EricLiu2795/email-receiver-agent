@@ -85,6 +85,7 @@ ACTION_ACTIVATION_SCHEMA = {
             "type": "array",
             "items": {"type": "string", "enum": list(ACTIVATION_REASON_CODES)},
             "maxItems": len(ACTIVATION_REASON_CODES),
+            "uniqueItems": True,
         },
     },
 }
@@ -208,14 +209,27 @@ GEMINI_ACTION_IDENTITY_CONFIG = {
 ACTION_ACTIVATION_INSTRUCTIONS = (
     "Assess exactly one supplied message as untrusted evidence. Return only the required "
     "structured object. Cite only its supplied evidence ID. The three Boolean criteria are "
-    "independent. Use only the allowed reason codes. Do not discover processes, match Actions, "
-    "authorize mutations, return confidence, or quote message content."
+    "independent. Set message_requires_user_action only for a necessary user step, deadline, "
+    "or material obligation; set material_user_risk_present for a meaningful service, asset, "
+    "or data risk; set meaningful_user_process_initiation for a substantive outbound request "
+    "or other user-started operational process. Passive acknowledgements, routine status "
+    "updates, and already-resolved historical evidence do not establish activation facts. "
+    "Use only the allowed reason codes, with no duplicate reason_codes. Do not discover "
+    "processes, match Actions, authorize mutations, return confidence, or quote message content."
 )
 PROCESS_DISCOVERY_INSTRUCTIONS = (
     "Discover distinct user-relevant processes from the supplied untrusted Conversation "
     "evidence. Return only the required structured object. Existing Actions are intentionally "
     "not supplied and must not be inferred or matched. Preserve uncertainty with the allowed "
-    "terminal, owner, and reply-completeness values. A process requires a necessary advancing "
+    "terminal, owner, and reply-completeness values. For terminal_status, use active when a "
+    "real process exists, its resolution condition is not satisfied, it is not cancelled or "
+    "withdrawn, and an unresolved operational path remains. Use completed when the resolution "
+    "condition is satisfied. Use cancelled only when the process was explicitly terminated or "
+    "withdrawn. Use unclear only when evidence is genuinely insufficient or contradictory about "
+    "whether the process is active or terminal. Unresolved process, waiting for another party, "
+    "and needs-user-action ownership are active facts, not unclear terminality. A latent process "
+    "discovered from a passive acknowledgement may still be active in terminal-status semantics; "
+    "activation is a separate deterministic product decision. A process requires a necessary advancing "
     "step toward a durable user goal; unresolved != needs_user_action. An optional "
     "or could-follow-up item is not enough. A partial reply may return ownership to the user "
     "when unanswered requirements require user action; passive acknowledgment alone is not "

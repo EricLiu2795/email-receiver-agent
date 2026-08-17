@@ -42,10 +42,11 @@ def evaluate_activation(
     assessment: ActivationAssessment,
     meaningful_message_count: int,
 ) -> ActivationDecision:
-    """Activate discovery on a strong fact or meaningful conversation depth.
+    """Authorize discovery only when message-level semantic facts are strong.
 
-    Depth is only a reason to perform deeper interpretation.  Neither this
-    decision nor a depth trigger proves that an Action/process exists.
+    Meaningful conversation depth remains a diagnostic signal for accumulated
+    evidence, but it is never sufficient authorization by itself. Activation
+    still does not prove that a durable process or Action exists.
     """
 
     if not isinstance(assessment, ActivationAssessment):
@@ -63,9 +64,9 @@ def evaluate_activation(
     strong = assessment.strong_fact_present
     by_depth = meaningful_message_count >= MEANINGFUL_MESSAGE_ACTIVATION_THRESHOLD
     return ActivationDecision(
-        activate=strong or by_depth,
+        activate=strong,
         strong_fact_present=strong,
-        activated_by_depth=by_depth,
+        meaningful_depth_present=by_depth,
         reason_codes=assessment.reason_codes,
     )
 

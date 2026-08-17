@@ -125,6 +125,11 @@ def main(argv=None) -> int:
         "model_id": model_id,
         "dataset_size": len(cases),
         "unique_live_calls": 0 if configuration_error else unique_calls,
+        "actual_semantic_stage_calls": sum(
+            record["semantic_stage_call_count"]
+            for record in records
+            if record["reused_from_mode"] is None
+        ),
         "deduplicated_calls_saved": deduplicated,
         "provider_failures": provider_failures,
         "production_vs_full_identical_case_count": production_full_identical,

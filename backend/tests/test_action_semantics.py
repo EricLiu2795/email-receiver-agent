@@ -9,7 +9,7 @@ APP_DIR = Path(__file__).resolve().parents[1] / "app"
 sys.path.insert(0, str(APP_DIR))
 
 from models.action import Action, ActionLifecycleState
-from llm.action_semantics import PROCESS_DISCOVERY_INSTRUCTIONS
+from llm.action_semantics import ACTION_ACTIVATION_SCHEMA, PROCESS_DISCOVERY_INSTRUCTIONS
 from models.action_semantics import (
     ActionSemanticsValidationError,
     ActivationAssessment,
@@ -116,6 +116,14 @@ class ActivationSemanticsTests(unittest.TestCase):
         self.assertNotIn("confidence", {item.name for item in fields(ActivationAssessment)})
         with self.assertRaises(ActionSemanticsValidationError):
             activation(reason_codes=("unbounded_reason",))
+        with self.assertRaises(ActionSemanticsValidationError):
+            activation(reason_codes=(
+                ActivationReasonCode.INFORMATIONAL_ONLY,
+                ActivationReasonCode.INFORMATIONAL_ONLY,
+            ))
+        self.assertTrue(
+            ACTION_ACTIVATION_SCHEMA["properties"]["reason_codes"]["uniqueItems"]
+        )
 
     def test_each_strong_fact_activates_discovery(self):
         fact_names = (
@@ -128,16 +136,16 @@ class ActivationSemanticsTests(unittest.TestCase):
                 decision = evaluate_activation(activation(**{fact_name: True}), 0)
                 self.assertTrue(decision.activate)
                 self.assertTrue(decision.strong_fact_present)
-                self.assertFalse(decision.activated_by_depth)
+                self.assertFalse(decision.meaningful_depth_present)
 
-    def test_depth_activates_deeper_discovery_but_is_not_a_strong_fact(self):
+    def test_depth_is_diagnostic_and_never_authorizes_discovery(self):
         shallow = evaluate_activation(activation(), 1)
         deep = evaluate_activation(activation(), 2)
         self.assertFalse(shallow.activate)
-        self.assertTrue(deep.activate)
+        self.assertFalse(deep.activate)
         self.assertFalse(deep.strong_fact_present)
-        self.assertTrue(deep.activated_by_depth)
-        self.assertTrue(should_activate(activation(), 3))
+        self.assertTrue(deep.meaningful_depth_present)
+        self.assertFalse(should_activate(activation(), 3))
 
     def test_reason_metadata_alone_does_not_activate_and_count_is_strict(self):
         assessed = activation(reason_codes=(ActivationReasonCode.UNCLEAR,))
@@ -250,6 +258,11 @@ class LifecycleSemanticsTests(unittest.TestCase):
             'BAD goal: "job application"',
             'GOOD goal: "reach a final outcome for requisition <identifier>"',
             "brittle lexical blacklists",
+            "real process exists",
+            "resolution condition is not satisfied",
+            "explicitly terminated",
+            "genuinely insufficient",
+            "not unclear terminality",
         )
         for phrase in required_phrases:
             with self.subTest(phrase=phrase):
@@ -299,6 +312,30 @@ class LifecycleSemanticsTests(unittest.TestCase):
                 decision = derive_lifecycle(assessed)
                 self.assertTrue(decision.deferred)
                 self.assertIsNone(decision.lifecycle_state)
+
+    def test_terminal_status_contract_maps_active_and_unclear_safely(self):
+        for label, owner in (
+            ("Codespaces deadline", NextStepOwner.USER),
+            ("unresolved maintenance repair", NextStepOwner.OTHER_PARTY),
+            ("partial BGE reply", NextStepOwner.USER),
+            ("latent passive application process", NextStepOwner.OTHER_PARTY),
+        ):
+            with self.subTest(label=label):
+                decision = derive_lifecycle(
+                    process(terminal_status=ProcessTerminalStatus.ACTIVE, next_step_owner=owner)
+                )
+                self.assertFalse(decision.deferred)
+        self.assertEqual(
+            derive_lifecycle(
+                process(terminal_status=ProcessTerminalStatus.COMPLETED)
+            ).lifecycle_state,
+            ActionLifecycleState.COMPLETED,
+        )
+        self.assertTrue(
+            derive_lifecycle(
+                process(terminal_status=ProcessTerminalStatus.UNCLEAR)
+            ).deferred
+        )
 
 
 class IdentitySemanticsTests(unittest.TestCase):

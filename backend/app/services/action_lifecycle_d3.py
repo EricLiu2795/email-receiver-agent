@@ -140,11 +140,10 @@ class D3ActionLifecycleService(ActionLifecycleService):
         messages = tuple(conversation.messages)
         meaningful_count = sum(_message_is_meaningful(item) for item in messages)
 
-        # A materialized Action is already operationally active.  Otherwise a
-        # multi-message Conversation activates deterministically without a
-        # needless model call.  A single-message container gets the typed
-        # message-level assessment.
-        if not active_actions and meaningful_count < 2:
+        # A materialized Action is already operationally active. Otherwise
+        # assess the latest meaningful evidence (or latest message if all are
+        # blank); conversation depth is diagnostic and never bypasses policy.
+        if not active_actions:
             if not messages:
                 return (self._outcome(
                     conversation_id,

@@ -168,13 +168,19 @@ class D3RuntimeTests(unittest.TestCase):
             store.close()
             temporary.cleanup()
 
-    def test_multi_message_depth_activates_without_activation_model_call(self):
+    def test_multi_message_depth_does_not_bypass_activation_model_call(self):
         temporary, store, conversation_id = self.database((message(), message("m2")))
         try:
-            interpreter = FakeD3Interpreter(processes=())
+            interpreter = FakeD3Interpreter(
+                activation=ActivationAssessment(
+                    False, False, False, ("m1",),
+                    (ActivationReasonCode.PASSIVE_NOTIFICATION,),
+                ),
+                processes=(),
+            )
             outcome = self.service(store, interpreter).process_conversation(conversation_id)[0]
-            self.assertEqual(outcome.status, ActionLifecycleOutcomeStatus.NO_PROCESS)
-            self.assertEqual((interpreter.activation_calls, interpreter.discovery_calls), (0, 1))
+            self.assertEqual(outcome.status, ActionLifecycleOutcomeStatus.DORMANT)
+            self.assertEqual((interpreter.activation_calls, interpreter.discovery_calls), (1, 0))
         finally:
             store.close()
             temporary.cleanup()
@@ -193,6 +199,38 @@ class D3RuntimeTests(unittest.TestCase):
         finally:
             store.close()
             temporary.cleanup()
+
+    def test_semantic_activation_examples_are_not_depth_authorized(self):
+        examples = (
+            ("application_thread", False, ActivationReasonCode.PASSIVE_NOTIFICATION),
+            ("maintenance_required_followup", False, ActivationReasonCode.INFORMATIONAL_ONLY),
+            ("light_switch_request", True, ActivationReasonCode.USER_PROCESS_INITIATION),
+            ("Codespaces deadline", True, ActivationReasonCode.MATERIAL_USER_RISK),
+        )
+        for label, expected_active, reason in examples:
+            with self.subTest(label=label):
+                temporary, store, conversation_id = self.database((message(), message("m2")))
+                try:
+                    interpreter = FakeD3Interpreter(
+                        activation=ActivationAssessment(
+                            False,
+                            reason is ActivationReasonCode.MATERIAL_USER_RISK,
+                            reason is ActivationReasonCode.USER_PROCESS_INITIATION,
+                            ("m1",),
+                            (reason,),
+                        ),
+                        processes=(process(),),
+                    )
+                    outcome = self.service(store, interpreter).process_conversation(conversation_id)[0]
+                    expected_status = (
+                        ActionLifecycleOutcomeStatus.CREATED
+                        if expected_active else ActionLifecycleOutcomeStatus.DORMANT
+                    )
+                    self.assertEqual(outcome.status, expected_status)
+                    self.assertEqual(interpreter.activation_calls, 1)
+                finally:
+                    store.close()
+                    temporary.cleanup()
 
     def test_zero_existing_actions_create_multiple_processes_and_skip_identity_call(self):
         temporary, store, conversation_id = self.database((message(), message("m2")))
@@ -514,6 +552,113 @@ class D3RuntimeTests(unittest.TestCase):
             self.assertEqual(outcome.status, ActionLifecycleOutcomeStatus.INTERPRETATION_FAILED)
             self.assertEqual(outcome.stage, "process_discovery")
             self.assertEqual(outcome.field_path, "process_discovery.processes[0].confidence")
+            self.assertEqual(ActionRepository(store).list_actions_for_conversation(conversation_id), [])
+        finally:
+            store.close()
+            temporary.cleanup()
+
+    def test_raw_active_terminal_status_materializes_through_policy(self):
+        temporary, store, conversation_id = self.database()
+        try:
+            class RawModel:
+                def generate_action_activation(self, request):
+                    return {
+                        "message_requires_user_action": True,
+                        "material_user_risk_present": False,
+                        "meaningful_user_process_initiation": False,
+                        "supporting_evidence_ids": ["m1"],
+                        "reason_codes": ["user_action_required"],
+                    }
+
+                def generate_process_discovery(self, request):
+                    return {"processes": [{
+                        "local_process_id": "raw-active",
+                        "goal": "Restore reliable control of the room light.",
+                        "resolution_condition": "The room light operates reliably.",
+                        "terminal_status": "active",
+                        "next_step_owner": "user",
+                        "reply_completeness": "not_applicable",
+                        "unresolved_requirements": ["Replace the faulty switch."],
+                        "supporting_evidence_ids": ["m1"],
+                    }]}
+
+                def generate_action_identity(self, request):
+                    raise AssertionError("No identity call is expected without candidates.")
+
+            outcome = self.service(store, ActionSemanticsInterpreter(RawModel())).process_conversation(
+                conversation_id
+            )[0]
+            actions = ActionRepository(store).list_actions_for_conversation(conversation_id)
+            self.assertEqual(outcome.status, ActionLifecycleOutcomeStatus.CREATED)
+            self.assertEqual(len(actions), 1)
+            self.assertEqual(actions[0].lifecycle_state, ActionLifecycleState.NEEDS_USER_ACTION)
+            self.assertEqual(actions[0].goal, "Restore reliable control of the room light.")
+        finally:
+            store.close()
+            temporary.cleanup()
+
+    def test_raw_unclear_terminal_status_defers_without_mutation(self):
+        temporary, store, conversation_id = self.database()
+        try:
+            class RawModel:
+                def generate_action_activation(self, request):
+                    return {
+                        "message_requires_user_action": True,
+                        "material_user_risk_present": False,
+                        "meaningful_user_process_initiation": False,
+                        "supporting_evidence_ids": ["m1"],
+                        "reason_codes": ["user_action_required"],
+                    }
+
+                def generate_process_discovery(self, request):
+                    return {"processes": [{
+                        "local_process_id": "raw-unclear",
+                        "goal": "Resolve the uncertain process.",
+                        "resolution_condition": "The process outcome is confirmed.",
+                        "terminal_status": "unclear",
+                        "next_step_owner": "user",
+                        "reply_completeness": "unclear",
+                        "unresolved_requirements": ["Clarify the evidence."],
+                        "supporting_evidence_ids": ["m1"],
+                    }]}
+
+                def generate_action_identity(self, request):
+                    raise AssertionError("No identity call is expected without candidates.")
+
+            outcome = self.service(store, ActionSemanticsInterpreter(RawModel())).process_conversation(
+                conversation_id
+            )[0]
+            self.assertEqual(outcome.status, ActionLifecycleOutcomeStatus.DEFERRED)
+            self.assertEqual(ActionRepository(store).list_actions_for_conversation(conversation_id), [])
+        finally:
+            store.close()
+            temporary.cleanup()
+
+    def test_raw_duplicate_activation_reason_codes_fail_before_discovery(self):
+        temporary, store, conversation_id = self.database()
+        try:
+            class RawModel:
+                def generate_action_activation(self, request):
+                    return {
+                        "message_requires_user_action": True,
+                        "material_user_risk_present": False,
+                        "meaningful_user_process_initiation": False,
+                        "supporting_evidence_ids": ["m1"],
+                        "reason_codes": ["user_action_required", "user_action_required"],
+                    }
+
+                def generate_process_discovery(self, request):
+                    raise AssertionError("Discovery must not run after activation validation fails.")
+
+                def generate_action_identity(self, request):
+                    raise AssertionError("Identity must not run after activation validation fails.")
+
+            outcome = self.service(store, ActionSemanticsInterpreter(RawModel())).process_conversation(
+                conversation_id
+            )[0]
+            self.assertEqual(outcome.status, ActionLifecycleOutcomeStatus.INTERPRETATION_FAILED)
+            self.assertEqual(outcome.stage, "activation")
+            self.assertEqual(outcome.field_path, "activation.reason_codes")
             self.assertEqual(ActionRepository(store).list_actions_for_conversation(conversation_id), [])
         finally:
             store.close()

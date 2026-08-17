@@ -29,6 +29,10 @@ from models.action import (  # noqa: E402
     HydrationCompletenessInput,
     PolicyDecision, PolicyDecisionType, TransitionRecommendationKind,
 )
+from models.action_semantics import (  # noqa: E402
+    MaterializationDecision, MaterializationOperation, MaterializationReasonCode,
+    NextStepOwner, ProcessAssessment, ProcessTerminalStatus, ReplyCompleteness,
+)
 from models.normalized_email import MessageDirection, NormalizedEmail  # noqa: E402
 from services.action_interpretation import ActionInterpretationService  # noqa: E402
 
@@ -380,6 +384,77 @@ class ActionDogfoodEvaluatorTests(unittest.TestCase):
         self.assertEqual(summary["action_detection"]["accuracy"], 0.5)
         self.assertEqual(summary["cases"]["false_positives"], ["case-1"])
 
+    def test_semantic_metrics_score_activation_and_owners_before_materialization(self):
+        expected = (
+            ExpectedAction(
+                "A-user", "User process", "User process resolved",
+                ActionLifecycleState.NEEDS_USER_ACTION, None, ("m1",),
+                TransitionRecommendationKind.NEW_ACTION, next_step_owner=NextStepOwner.USER,
+            ),
+            ExpectedAction(
+                "A-other", "Other process", "Other process resolved",
+                ActionLifecycleState.WAITING_FOR_OTHER_PARTY, None, ("m1",),
+                TransitionRecommendationKind.NEW_ACTION, next_step_owner=NextStepOwner.OTHER_PARTY,
+            ),
+        )
+        item = case(case_id="semantic-metrics", expected=expected)
+        processes = (
+            ProcessAssessment(
+                "p-user", "User process", "User process resolved", ProcessTerminalStatus.ACTIVE,
+                NextStepOwner.USER, ReplyCompleteness.NOT_APPLICABLE, ("missing",), ("m1",),
+            ),
+            ProcessAssessment(
+                "p-other", "Other process", "Other process resolved", ProcessTerminalStatus.UNCLEAR,
+                NextStepOwner.OTHER_PARTY, ReplyCompleteness.NOT_APPLICABLE, ("missing",), ("m1",),
+            ),
+        )
+        decisions = (
+            MaterializationDecision(
+                "p-user", MaterializationOperation.CREATE, True,
+                MaterializationReasonCode.NEW_ACTION_AUTHORIZED,
+                resulting_state=ActionLifecycleState.NEEDS_USER_ACTION,
+            ),
+            MaterializationDecision(
+                "p-other", MaterializationOperation.DEFER, False,
+                MaterializationReasonCode.LIFECYCLE_DEFERRED,
+            ),
+        )
+        labeled = DogfoodCase(
+            item.case_id, item.description, item.conversation_id, item.messages,
+            item.initial_actions, expected, activation="active",
+        )
+        row = score_conversation_prediction(
+            labeled,
+            ConversationPrediction(
+                labeled.conversation_id, (), activation=True,
+                processes=processes, materialization_decisions=decisions,
+            ),
+        )
+        summary = aggregate_scores([row])
+        self.assertEqual(summary["activation_accuracy"], 1.0)
+        self.assertEqual(summary["user_owner_accuracy"], 1.0)
+        self.assertEqual(summary["other_party_owner_accuracy"], 1.0)
+        self.assertEqual(summary["defer_reason_counts"], {"lifecycle_deferred": 1})
+
+    def test_owner_metric_counts_missed_active_gold_as_incorrect(self):
+        expected = ExpectedAction(
+            "A-owner", "User process", "User process resolved",
+            ActionLifecycleState.NEEDS_USER_ACTION, None, ("m1",),
+            TransitionRecommendationKind.NEW_ACTION, next_step_owner=NextStepOwner.USER,
+        )
+        labeled = DogfoodCase(
+            "missed-owner", "Synthetic missed owner", "conv-missed-owner",
+            (message(),), (), (expected,), activation="active",
+        )
+        row = score_conversation_prediction(
+            labeled,
+            ConversationPrediction(labeled.conversation_id, (), activation=True),
+        )
+        summary = aggregate_scores([row])
+        self.assertEqual(row["next_step_owner_evaluated"], 1)
+        self.assertEqual(summary["next_step_owner_accuracy"], 0.0)
+        self.assertEqual(summary["user_owner_accuracy"], 0.0)
+
     def test_no_confident_match_is_scored_when_gold_covers_it(self):
         item = DogfoodCase(
             "no-match", "Synthetic ambiguous case", "conv-no-match", (message(),), (), (),
@@ -468,6 +543,10 @@ class ActionDogfoodEvaluatorTests(unittest.TestCase):
         self.assertEqual(len(records), 3)
         self.assertEqual(records[2]["reused_from_mode"], "production_context")
         scores = score_records((item,), records)
+        self.assertEqual(scores["semantic_stage_call_count"], model.calls)
+        self.assertEqual(
+            scores["overall"]["semantic_stage_call_count"], model.calls
+        )
         self.assertIn("absolute_metrics", scores["ablation"]["production_context"])
         self.assertEqual(scores["ablation"]["full_persisted_context"]["cases_changed"], 0)
         with tempfile.TemporaryDirectory() as root:

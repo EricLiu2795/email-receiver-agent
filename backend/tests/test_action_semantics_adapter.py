@@ -178,6 +178,10 @@ class ActionSemanticsContractTests(unittest.TestCase):
         match_schema = ACTION_IDENTITY_SCHEMA["properties"]["matches"]["items"]
         self.assertFalse(process_schema["additionalProperties"])
         self.assertFalse(match_schema["additionalProperties"])
+        self.assertTrue(
+            ACTION_ACTIVATION_SCHEMA["properties"]["reason_codes"]["uniqueItems"]
+        )
+
         self.assertEqual(
             set(ACTIVATION_REASON_CODES),
             {

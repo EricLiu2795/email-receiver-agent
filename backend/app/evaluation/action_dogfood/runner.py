@@ -84,8 +84,12 @@ class CapturingModel:
         self.model = model
         self.raw: dict[str, Any] = {}
         self.error_category: str | None = None
+        self.stage_call_count = 0
+        self.stage_call_counts: dict[str, int] = {}
 
     def _call(self, stage: str, method_name: str, request):
+        self.stage_call_count += 1
+        self.stage_call_counts[stage] = self.stage_call_counts.get(stage, 0) + 1
         try:
             value = getattr(self.model, method_name)(request)
             self.raw[stage] = value
@@ -129,12 +133,16 @@ def execute_live(
             usage_before = _usage(getattr(model, "client", model))
             started = time.perf_counter()
             case = by_case[item.case_id]
+            activation_value = None
+            processes = ()
+            decisions = ()
             try:
                 interpreter = ActionSemanticsInterpreter(capture)
                 messages = tuple(item.pack.messages)
                 active_actions = tuple(item.pack.active_actions)
                 meaningful_count = _meaningful_message_count(messages)
-                if not active_actions and meaningful_count < 2:
+                activation_value = True if active_actions else None
+                if not active_actions:
                     meaningful = tuple(
                         message for message in messages
                         if message.subject.strip() or message.body.strip()
@@ -146,13 +154,14 @@ def execute_live(
                     activation = evaluate_activation(
                         activation_facts, meaningful_count
                     ) if activation_facts is not None else None
+                    activation_value = activation.activate if activation is not None else None
                     processes = (
                         interpreter.discover_processes(
                             case.conversation_id, messages, item.pack.hydration
                         )
                         if activation and activation.activate else ()
                     )
-                else:
+                elif active_actions:
                     processes = interpreter.discover_processes(
                         case.conversation_id, messages, item.pack.hydration
                     )
@@ -188,12 +197,21 @@ def execute_live(
                         predicted_actions[0].match_kind
                         if len(predicted_actions) == 1 else None
                     ),
+                    activation=activation_value,
+                    processes=processes,
+                    materialization_decisions=decisions,
                 )
                 interpretation_success = True
                 interpretation_error = None
             except Exception:
                 provider_error = capture.error_category or "runtimeerror"
-                prediction = ConversationPrediction(case.conversation_id, ())
+                prediction = ConversationPrediction(
+                    case.conversation_id,
+                    (),
+                    activation=activation_value,
+                    processes=processes,
+                    materialization_decisions=decisions,
+                )
                 predicted_actions = ()
                 interpretation_success = False
                 interpretation_error = capture.error_category or "runtimeerror"
@@ -211,6 +229,8 @@ def execute_live(
                 "token_usage": usage_delta,
                 "interpretation_success": interpretation_success,
                 "interpretation_error": interpretation_error,
+                "semantic_stage_call_count": capture.stage_call_count,
+                "semantic_stage_call_counts": dict(capture.stage_call_counts),
             }
             progress(
                 f"provider={provider} model={model_id} mode={item.mode.value} "
@@ -236,6 +256,11 @@ def execute_live(
             "raw_structured_output": result["raw"],
             "prediction": result["prediction"],
             "predicted_actions": result["prediction"].predicted_actions,
+            "activation": result["prediction"].activation,
+            "discovered_processes": result["prediction"].processes,
+            "materialization_decisions": result["prediction"].materialization_decisions,
+            "semantic_stage_call_count": result["semantic_stage_call_count"],
+            "semantic_stage_call_counts": result["semantic_stage_call_counts"],
             "latency_seconds": result["latency_seconds"],
             "token_usage": result["token_usage"],
             "_prediction": result["prediction"],
@@ -260,6 +285,10 @@ def score_records(
             prediction,
             provider_error=effective_error,
         )
+        row["semantic_stage_call_count"] = (
+            record["semantic_stage_call_count"]
+            if record["reused_from_mode"] is None else 0
+        )
         add_lifecycle_values(row, case, prediction.predicted_actions)
         mode_rows.setdefault(record["context_mode"], []).append(row)
     modes = {mode: {"summary": aggregate_scores(rows), "cases": rows} for mode, rows in mode_rows.items()}
@@ -273,6 +302,9 @@ def score_records(
             {"context_mode": mode, "case_id": row["case_id"], **aligned}
             for mode, rows in mode_rows.items() for row in rows for aligned in row["aligned_actions"]
         ],
+        "semantic_stage_call_count": sum(
+            row["semantic_stage_call_count"] for rows in mode_rows.values() for row in rows
+        ),
     }
     return result
 
@@ -299,6 +331,12 @@ def _metric_values(summary: dict[str, Any]) -> dict[str, Any]:
         "exact_action_count_accuracy": summary["exact_action_count_accuracy"],
         "matching_accuracy_on_covered_cases": summary["matching_accuracy_on_covered_cases"],
         "lifecycle_accuracy": summary["lifecycle_accuracy"],
+        "activation_accuracy": summary["activation_accuracy"],
+        "next_step_owner_accuracy": summary["next_step_owner_accuracy"],
+        "user_owner_accuracy": summary["user_owner_accuracy"],
+        "other_party_owner_accuracy": summary["other_party_owner_accuracy"],
+        "defer_reason_counts": summary["defer_reason_counts"],
+        "semantic_stage_call_count": summary["semantic_stage_call_count"],
         "deadline_presence_accuracy": summary["deadline_presence_accuracy"],
         "deadline_precision_accuracy": summary["deadline_precision_accuracy"],
         "deadline_exact_value_accuracy": summary["deadline_exact_value_accuracy"],
@@ -351,7 +389,12 @@ def ablation(mode_rows, projections, mode_sections) -> dict[str, Any]:
             "absolute_metrics": _metric_values(mode_sections[mode]["summary"]),
             "delta_vs_production": {
                 key: (
-                    None if value is None or production_metrics.get(key) is None
+                    None if (
+                        value is None
+                        or production_metrics.get(key) is None
+                        or not isinstance(value, (int, float))
+                        or not isinstance(production_metrics.get(key), (int, float))
+                    )
                     else value - production_metrics[key]
                 )
                 for key, value in _metric_values(mode_sections[mode]["summary"]).items()
@@ -428,6 +471,7 @@ def render_report(metadata: dict[str, Any], scores: dict[str, Any]) -> str:
         f"- Model ID: `{metadata['model_id']}`",
         f"- Dataset size: {metadata['dataset_size']}",
         f"- Unique live model calls: {metadata['unique_live_calls']}",
+        f"- Actual semantic stage calls: {metadata.get('actual_semantic_stage_calls', 'n/a')}",
         f"- Deduplicated calls saved: {metadata['deduplicated_calls_saved']}",
         f"- Provider failures: {metadata['provider_failures']}", "",
         "| Context mode | Detection F1 | Exact count | Lifecycle | Deadline exact | Evidence F1 | Unsafe mutations |",
@@ -460,6 +504,21 @@ def render_report(metadata: dict[str, Any], scores: dict[str, Any]) -> str:
     else:
         safest = structural = "unavailable (provider failure)"
     lines += ["", f"- BEST STRUCTURAL MODE: `{structural}`", f"- SAFEST MODE: `{safest}`", ""]
+    lines += [
+        "## D3 semantic instrumentation", "",
+        "Activation and ownership metrics are computed from the pre-materialization "
+        "semantic facts; deferred processes remain scorable.", "",
+    ]
+    for mode, section in scores["modes"].items():
+        summary = section["summary"]
+        lines.append(
+            f"- `{mode}`: activation={fmt(summary['activation_accuracy'])}, "
+            f"owner={fmt(summary['next_step_owner_accuracy'])}, "
+            f"user-owner={fmt(summary['user_owner_accuracy'])}, "
+            f"other-party-owner={fmt(summary['other_party_owner_accuracy'])}, "
+            f"stage-calls={summary['semantic_stage_call_count']}"
+        )
+    lines.append("")
     lines += [
         "## Context semantics", "",
         "- `no_classifier_context`: empty `requires_action_by_message`; all other Conversation evidence is unchanged.",

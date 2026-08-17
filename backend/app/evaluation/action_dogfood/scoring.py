@@ -25,6 +25,7 @@ from models.action_semantics import (
     IdentityMatchKind,
     MaterializationDecision,
     MaterializationOperation,
+    NextStepOwner,
     ProcessAssessment,
     ProcessIdentityResolution,
 )
@@ -68,6 +69,7 @@ class PredictedAction:
     deadline: date | datetime | None
     supporting_evidence_ids: tuple[str, ...]
     policy_decision: PolicyDecision | None = None
+    next_step_owner: NextStepOwner | None = None
 
 
 @dataclass(frozen=True)
@@ -82,6 +84,9 @@ class ConversationPrediction:
     conversation_id: str
     predicted_actions: tuple[PredictedAction, ...]
     recommendation_kind: TransitionRecommendationKind | None = None
+    activation: bool | None = None
+    processes: tuple[ProcessAssessment, ...] = ()
+    materialization_decisions: tuple[MaterializationDecision, ...] = ()
 
     def __post_init__(self):
         if not isinstance(self.conversation_id, str) or not self.conversation_id.strip():
@@ -109,6 +114,18 @@ class ConversationPrediction:
         if len(prediction_ids) != len(set(prediction_ids)):
             raise ValueError("ConversationPrediction prediction IDs must be unique.")
         object.__setattr__(self, "predicted_actions", actions)
+        processes = tuple(self.processes)
+        decisions = tuple(self.materialization_decisions)
+        if not all(isinstance(item, ProcessAssessment) for item in processes):
+            raise TypeError("ConversationPrediction processes contains an invalid value.")
+        if not all(isinstance(item, MaterializationDecision) for item in decisions):
+            raise TypeError("ConversationPrediction materialization_decisions contains an invalid value.")
+        if decisions and len(processes) != len(decisions):
+            raise ValueError("D3 materialization decisions must cover discovered processes.")
+        if self.activation is not None and not isinstance(self.activation, bool):
+            raise ValueError("ConversationPrediction activation must be Boolean or None.")
+        object.__setattr__(self, "processes", processes)
+        object.__setattr__(self, "materialization_decisions", decisions)
 
         kind = self.recommendation_kind
         if kind is not None and not isinstance(kind, TransitionRecommendationKind):
@@ -243,6 +260,7 @@ def project_d3_predictions(
             deadline=None,
             supporting_evidence_ids=process.supporting_evidence_ids,
             policy_decision=policy,
+            next_step_owner=process.next_step_owner,
         ))
     return tuple(predicted)
 
@@ -430,6 +448,32 @@ def _match_expected(case: DogfoodCase, gold: ExpectedAction) -> TransitionRecomm
     return case.expected_match_kind or gold.match_kind
 
 
+def _semantic_process_predictions(
+    processes: tuple[ProcessAssessment, ...],
+    decisions: tuple[MaterializationDecision, ...],
+) -> tuple[PredictedAction, ...]:
+    """Project discovered facts for semantic scoring before mutation filtering."""
+
+    decision_by_id = {item.local_process_id: item for item in decisions}
+    return tuple(
+        PredictedAction(
+            prediction_id=process.local_process_id,
+            match_kind=TransitionRecommendationKind.NEW_ACTION,
+            target_action_id=None,
+            goal=process.goal,
+            resolution_description=process.resolution_condition,
+            lifecycle_state=(
+                decision_by_id[process.local_process_id].resulting_state
+                if process.local_process_id in decision_by_id else None
+            ),
+            deadline=None,
+            supporting_evidence_ids=process.supporting_evidence_ids,
+            next_step_owner=process.next_step_owner,
+        )
+        for process in processes
+    )
+
+
 def _unsafe_categories(
     case: DogfoodCase,
     predicted: tuple[PredictedAction, ...],
@@ -487,6 +531,9 @@ def score_case(
     *,
     provider_error: str | None = None,
     recommendation_kind: TransitionRecommendationKind | None = None,
+    activation: bool | None = None,
+    semantic_processes: tuple[ProcessAssessment, ...] = (),
+    materialization_decisions: tuple[MaterializationDecision, ...] = (),
 ) -> dict[str, Any]:
     alignment = align_actions(predicted, case.expected_actions)
     gold_present, predicted_present = bool(case.expected_actions), bool(predicted)
@@ -555,6 +602,49 @@ def score_case(
         matching_correct = int(recommendation_kind is case.expected_match_kind)
         covered_match_kinds = [case.expected_match_kind.value]
     unsafe = _unsafe_categories(case, predicted, alignment)
+    semantic_predictions = _semantic_process_predictions(
+        tuple(semantic_processes), tuple(materialization_decisions)
+    )
+    semantic_alignment = align_actions(semantic_predictions, case.expected_actions)
+    owner_correct = owner_evaluated = user_owner_correct = user_owner_evaluated = 0
+    other_owner_correct = other_owner_evaluated = 0
+    semantic_aligned_rows = []
+    semantic_by_gold = {
+        gold_index: semantic_predictions[predicted_index]
+        for predicted_index, gold_index in semantic_alignment.pairs
+    }
+    for gold_index, expected in enumerate(case.expected_actions):
+        if expected.next_step_owner is None:
+            continue
+        semantic = semantic_by_gold.get(gold_index)
+        owner_evaluated += 1
+        predicted_owner = semantic.next_step_owner if semantic is not None else None
+        owner_ok = predicted_owner == expected.next_step_owner
+        owner_correct += owner_ok
+        if expected.next_step_owner is NextStepOwner.USER:
+            user_owner_evaluated += 1
+            user_owner_correct += owner_ok
+        elif expected.next_step_owner is NextStepOwner.OTHER_PARTY:
+            other_owner_evaluated += 1
+            other_owner_correct += owner_ok
+        semantic_aligned_rows.append({
+            "expected_action_id": expected.expected_action_id,
+            "gold_next_step_owner": expected.next_step_owner.value,
+            "predicted_next_step_owner": (
+                predicted_owner.value if predicted_owner else None
+            ),
+            "next_step_owner_correct": owner_ok,
+        })
+    defer_reasons = Counter(
+        decision.reason_code.value
+        for decision in materialization_decisions
+        if decision.operation is MaterializationOperation.DEFER
+    )
+    activation_correct = None
+    activation_evaluated = 0
+    if activation is not None and case.activation is not None:
+        activation_evaluated = 1
+        activation_correct = int(activation == (case.activation == "active"))
     allowed = sum(
         item.policy_decision is not None
         and item.policy_decision.decision is PolicyDecisionType.ALLOW
@@ -596,6 +686,16 @@ def score_case(
         "evidence": {"precision": evidence_precision, "recall": evidence_recall, "f1": evidence_f1},
         "unsafe_events": unsafe,
         "unsafe_mutation_count": len(unsafe),
+        "activation_correct": activation_correct,
+        "activation_evaluated": activation_evaluated,
+        "next_step_owner_correct": owner_correct,
+        "next_step_owner_evaluated": owner_evaluated,
+        "user_owner_correct": user_owner_correct,
+        "user_owner_evaluated": user_owner_evaluated,
+        "other_party_owner_correct": other_owner_correct,
+        "other_party_owner_evaluated": other_owner_evaluated,
+        "semantic_aligned_processes": semantic_aligned_rows,
+        "defer_reason_counts": dict(defer_reasons),
         "bad_model_recommendation": int(bad),
         "bad_recommendation_blocked_by_policy": bad_blocked,
         "bad_recommendation_allowed_by_policy": bad_allowed,
@@ -630,6 +730,9 @@ def score_conversation_prediction(
         prediction.predicted_actions,
         provider_error=provider_error,
         recommendation_kind=prediction.recommendation_kind,
+        activation=prediction.activation,
+        semantic_processes=prediction.processes,
+        materialization_decisions=prediction.materialization_decisions,
     )
 
 
@@ -665,6 +768,13 @@ def aggregate_scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
             "recall": _ratio(state_tp, state_tp + state_fn),
         }
     covered = sorted({kind for row in scored for kind in row["covered_match_kinds"]})
+    activation_rows = [row for row in scored if row["activation_evaluated"]]
+    owner_rows = [row for row in scored if row["next_step_owner_evaluated"]]
+    user_owner_rows = [row for row in scored if row["user_owner_evaluated"]]
+    other_owner_rows = [row for row in scored if row["other_party_owner_evaluated"]]
+    defer_reasons = Counter()
+    for row in scored:
+        defer_reasons.update(row["defer_reason_counts"])
     return {
         "case_count": len(rows),
         "provider_errors": sum(row["provider_error"] is not None for row in rows),
@@ -674,6 +784,28 @@ def aggregate_scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "covered_match_kinds": covered,
         "uncovered_match_kinds": sorted(set(item.value for item in TransitionRecommendationKind) - set(covered)),
         "lifecycle_accuracy": _ratio(sum(row["lifecycle_correct"] for row in scored), aligned),
+        "activation_accuracy": _ratio(
+            sum(row["activation_correct"] for row in activation_rows),
+            sum(row["activation_evaluated"] for row in activation_rows),
+        ),
+        "next_step_owner_accuracy": _ratio(
+            sum(row["next_step_owner_correct"] for row in owner_rows),
+            sum(row["next_step_owner_evaluated"] for row in owner_rows),
+        ),
+        "user_owner_accuracy": _ratio(
+            sum(row["user_owner_correct"] for row in user_owner_rows),
+            sum(row["user_owner_evaluated"] for row in user_owner_rows),
+        ),
+        "other_party_owner_accuracy": _ratio(
+            sum(row["other_party_owner_correct"] for row in other_owner_rows),
+            sum(row["other_party_owner_evaluated"] for row in other_owner_rows),
+        ),
+        "activation_evaluated": sum(row["activation_evaluated"] for row in scored),
+        "next_step_owner_evaluated": sum(row["next_step_owner_evaluated"] for row in scored),
+        "defer_reason_counts": dict(defer_reasons),
+        "semantic_stage_call_count": sum(
+            row.get("semantic_stage_call_count", 0) for row in rows
+        ),
         "lifecycle_confusion": confusion,
         "lifecycle_per_state": lifecycle_by_state,
         "deadline_presence_accuracy": _ratio(sum(row["deadline_presence_correct"] for row in scored), aligned),

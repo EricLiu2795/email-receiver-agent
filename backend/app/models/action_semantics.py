@@ -75,25 +75,24 @@ class ActivationDecision:
 
     activate: bool
     strong_fact_present: bool
-    activated_by_depth: bool
+    meaningful_depth_present: bool
     reason_codes: tuple[ActivationReasonCode, ...] = ()
 
     def __post_init__(self):
-        for field_name in ("activate", "strong_fact_present", "activated_by_depth"):
+        for field_name in ("activate", "strong_fact_present", "meaningful_depth_present"):
             if not isinstance(getattr(self, field_name), bool):
                 raise ActionSemanticsValidationError(
                     f"Activation decision {field_name} must be Boolean."
                 )
-        if self.activate != (self.strong_fact_present or self.activated_by_depth):
+        if self.activate != self.strong_fact_present:
             raise ActionSemanticsValidationError(
-                "Activation decision must equal its strong-fact/depth triggers."
+                "Activation decision must equal semantic strong facts; depth is diagnostic only."
             )
         object.__setattr__(
             self,
             "reason_codes",
             _enum_tuple(self.reason_codes, ActivationReasonCode, "Activation decision reason_codes"),
         )
-
 
 class ProcessTerminalStatus(str, Enum):
     ACTIVE = "active"
