@@ -263,6 +263,16 @@ class ActionRepository:
         ).fetchall()
         return [self._row_to_action(row) for row in rows]
 
+    def list_all_actions(self) -> list[Action]:
+        """Return every persisted Action (active and terminal) for projections."""
+        rows = self.connection.execute(
+            """
+            SELECT * FROM actions
+            ORDER BY created_at, action_id
+            """
+        ).fetchall()
+        return [self._row_to_action(row) for row in rows]
+
     def update_action(self, action: Action) -> None:
         try:
             due_at, due_precision = _serialize_due(action.due_at, "Action due_at")
