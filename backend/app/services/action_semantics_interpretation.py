@@ -15,6 +15,7 @@ from enum import Enum
 from typing import Any
 
 from llm.action_semantics import (
+    ACTION_ACTIVATION_INSTRUCTIONS,
     MAX_EVIDENCE_IDS,
     MAX_MATCHES,
     MAX_PROCESSES,
@@ -108,6 +109,34 @@ class ActionSemanticsInterpreter:
         stage = ActionSemanticsStage.ACTIVATION
         request = ActionActivationRequest(conversation_id, _message_payload(message))
         raw = self._call(stage, self.model.generate_action_activation, request)
+        return self._validate_activation(raw, (message.id,))
+
+    def assess_activation_window(
+        self,
+        conversation_id: str,
+        messages: tuple[NormalizedEmail, ...],
+        instructions: str | None = None,
+    ) -> ActivationAssessment:
+        """Experimental window-aware activation over a bounded evidence sequence.
+
+        Uses the same strict output validation and evidence-scope rule as the
+        single-message path; only the supplied evidence window differs.  The
+        caller supplies the experimental window instruction explicitly.
+
+        """
+        stage = ActionSemanticsStage.ACTIVATION
+        request = ActionActivationRequest(
+            conversation_id,
+            None,
+            instructions or ACTION_ACTIVATION_INSTRUCTIONS,
+            messages=tuple(_message_payload(item) for item in messages),
+        )
+        raw = self._call(stage, self.model.generate_action_activation, request)
+        return self._validate_activation(raw, tuple(message.id for message in messages))
+
+    @staticmethod
+    def _validate_activation(raw, scope_ids) -> ActivationAssessment:
+        stage = ActionSemanticsStage.ACTIVATION
         _exact_keys(
             raw,
             {
@@ -145,7 +174,7 @@ class ActionSemanticsInterpreter:
             _invalid(stage, "activation.supporting_evidence_ids")
         assessment = ActivationAssessment(requires, risk, initiation, evidence, codes)
         try:
-            return validate_activation_evidence_scope(assessment, (message.id,))
+            return validate_activation_evidence_scope(assessment, tuple(scope_ids))
         except ValueError:
             _invalid(stage, "activation.supporting_evidence_ids", "unknown_evidence")
 

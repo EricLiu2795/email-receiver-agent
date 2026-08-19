@@ -123,6 +123,8 @@ def execute_live(
     provider: str,
     model_id: str,
     progress=print,
+    activation_window: str | None = None,
+    window_instructions: str | None = None,
 ) -> list[dict[str, Any]]:
     """Execute each unique request once, sequentially, without persistence."""
 
@@ -141,6 +143,7 @@ def execute_live(
             decisions = ()
             validation_diagnostic = None
             provider_error = None
+            window_trace = None
             try:
                 interpreter = ActionSemanticsInterpreter(capture)
                 messages = tuple(item.pack.messages)
@@ -152,10 +155,28 @@ def execute_live(
                         message for message in messages
                         if message.subject.strip() or message.body.strip()
                     )
-                    activation_facts = interpreter.assess_activation(
-                        case.conversation_id,
-                        meaningful[-1] if meaningful else messages[-1],
-                    ) if messages else None
+                    if activation_window is None:
+                        activation_facts = interpreter.assess_activation(
+                            case.conversation_id,
+                            meaningful[-1] if meaningful else messages[-1],
+                        ) if messages else None
+                    else:
+                        from evaluation.activation_window import (
+                            WINDOW_ACTIVATION_INSTRUCTIONS,
+                            select_window,
+                        )
+                        window = select_window(messages, activation_window)
+                        window_trace = {
+                            "window_variant": activation_window,
+                            "window_message_count": len(window),
+                            "evidence_ids": [item.id for item in window],
+                            "directions": [item.direction.value for item in window],
+                        }
+                        activation_facts = interpreter.assess_activation_window(
+                            case.conversation_id,
+                            window,
+                            instructions=window_instructions or WINDOW_ACTIVATION_INSTRUCTIONS,
+                        ) if window else None
                     activation = evaluate_activation(
                         activation_facts, meaningful_count
                     ) if activation_facts is not None else None
@@ -258,6 +279,7 @@ def execute_live(
                 "validation_field_path": validation_diagnostic.field_path if validation_diagnostic else None,
                 "validation_expected": validation_diagnostic.expected_constraint if validation_diagnostic else None,
                 "validation_observed": validation_diagnostic.observed_summary if validation_diagnostic else None,
+                "window_trace": window_trace,
             }
             progress(
                 f"provider={provider} model={model_id} mode={item.mode.value} "
@@ -285,6 +307,7 @@ def execute_live(
             "validation_field_path": result["validation_field_path"],
             "validation_expected": result["validation_expected"],
             "validation_observed": result["validation_observed"],
+            "window_trace": result["window_trace"],
             "raw_structured_output": result["raw"],
             "prediction": result["prediction"],
             "predicted_actions": result["prediction"].predicted_actions,

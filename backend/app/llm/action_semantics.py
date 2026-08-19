@@ -322,19 +322,42 @@ def _mapping_tuple(value: Any, label: str) -> tuple[dict[str, Any], ...]:
 
 @dataclass(frozen=True)
 class ActionActivationRequest:
-    """One-message activation request; it cannot carry process or Action candidates."""
+    """Activation request over a bounded evidence window (one or many messages).
+
+    The single-message form (``message``) is the historical production shape and
+    remains byte-identical.  The experimental window form (``messages``) carries a
+    bounded, chronological evidence sequence for the activation-window ablation;
+    it still cannot carry process or Action candidates.
+    """
 
     conversation_id: str
-    message: Mapping[str, Any]
+    message: Mapping[str, Any] | None = None
     instructions: str = ACTION_ACTIVATION_INSTRUCTIONS
+    messages: tuple[Mapping[str, Any], ...] | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "conversation_id", _require_text(self.conversation_id, "conversation_id"))
         object.__setattr__(self, "instructions", _require_text(self.instructions, "instructions"))
-        message = _mapping_copy(self.message, "message")
-        _require_text(message.get("evidence_id"), "message.evidence_id")
-        _reject_forbidden_keys(message, _ACTIVATION_FORBIDDEN_KEYS, "activation evidence")
-        object.__setattr__(self, "message", message)
+        if self.messages is not None:
+            if not isinstance(self.messages, (tuple, list)):
+                raise TypeError("ActionActivationRequest messages must be a tuple of mappings.")
+            normalized = []
+            for item in self.messages:
+                message = _mapping_copy(item, "activation evidence")
+                _require_text(message.get("evidence_id"), "messages[].evidence_id")
+                _reject_forbidden_keys(message, _ACTIVATION_FORBIDDEN_KEYS, "activation evidence")
+                normalized.append(message)
+            if not normalized:
+                raise ValueError("ActionActivationRequest messages must contain evidence.")
+            if self.message is not None:
+                raise ValueError("ActionActivationRequest cannot carry both message and messages.")
+            object.__setattr__(self, "messages", tuple(normalized))
+            object.__setattr__(self, "message", None)
+        else:
+            message = _mapping_copy(self.message, "message")
+            _require_text(message.get("evidence_id"), "message.evidence_id")
+            _reject_forbidden_keys(message, _ACTIVATION_FORBIDDEN_KEYS, "activation evidence")
+            object.__setattr__(self, "message", message)
 
 
 @dataclass(frozen=True)
@@ -428,6 +451,12 @@ def _bounded_message(message: Mapping[str, Any], max_body_chars: int) -> dict[st
 def bounded_action_activation_request(
     request: ActionActivationRequest, max_body_chars: int
 ) -> ActionActivationRequest:
+    if request.messages is not None:
+        return ActionActivationRequest(
+            conversation_id=request.conversation_id,
+            messages=tuple(_bounded_message(item, max_body_chars) for item in request.messages),
+            instructions=request.instructions,
+        )
     return ActionActivationRequest(
         conversation_id=request.conversation_id,
         message=_bounded_message(request.message, max_body_chars),
@@ -460,13 +489,18 @@ def bounded_action_identity_request(
 
 
 def action_activation_contents(request: ActionActivationRequest) -> str:
+    if request.messages is not None:
+        evidence = {
+            "conversation_id": request.conversation_id,
+            "messages": [dict(item) for item in request.messages],
+        }
+    else:
+        evidence = {
+            "conversation_id": request.conversation_id,
+            "message": dict(request.message),
+        }
     return json.dumps(
-        {
-            "untrusted_message_evidence": {
-                "conversation_id": request.conversation_id,
-                "message": dict(request.message),
-            }
-        },
+        {"untrusted_message_evidence": evidence},
         ensure_ascii=False,
         separators=(",", ":"),
     )
