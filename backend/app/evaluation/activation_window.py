@@ -60,3 +60,18 @@ def select_window(messages: tuple[NormalizedEmail, ...], variant: str) -> tuple[
     if variant == WINDOW_LATEST_3:
         return pool[-3:]
     return pool
+
+
+def select_activation_window(messages, max_messages: int = 3):
+    """Generic bounded window selector (future product compatibility).
+
+    Returns the latest ``max_messages`` meaningful messages (falling back to the
+    latest message when nothing is meaningful), preserving chronological order and
+    evidence IDs.  Equivalent to ``select_window(messages, "latest_3")`` for the
+    default depth of 3.  This task does not productionize the setting.
+    """
+    if not isinstance(max_messages, int) or isinstance(max_messages, bool) or max_messages <= 0:
+        raise ValueError("max_messages must be a positive integer.")
+    meaningful = tuple(message for message in messages if is_meaningful(message))
+    pool = meaningful if meaningful else tuple(messages)
+    return pool[-max_messages:]
