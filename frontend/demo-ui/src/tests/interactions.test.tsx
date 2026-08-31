@@ -62,6 +62,27 @@ const immediateSource: ActionDataSource = {
   },
 }
 
+describe('App — selected Assistant snapshot', () => {
+  it('opens on Assistant with the four concept tabs and visible state rail', async () => {
+    const { container, unmount } = render(<App dataSource={immediateSource} />)
+    await act(async () => {})
+
+    expect(container.querySelector('.concept-tab.active')?.textContent).toBe('Assistant')
+    expect([...container.querySelectorAll('.concept-tab')].map((tab) => tab.textContent)).toEqual([
+      'Inbox',
+      'Focus',
+      'Assistant',
+      'Flow',
+    ])
+    expect(container.querySelector('.assistant-main')).not.toBeNull()
+    expect(container.querySelector('.assistant-panel')).not.toBeNull()
+    expect(container.querySelector('.assistant-input')?.getAttribute('placeholder')).toBe(
+      'Search your tracked Actions…',
+    )
+    unmount()
+  })
+})
+
 describe('ActionRow — three distinct interaction targets', () => {
   it('clicking the completion circle marks Done and does NOT open detail', () => {
     const onOpen = vi.fn()
@@ -130,7 +151,9 @@ describe('ActionRow — three distinct interaction targets', () => {
 
 describe('App — unified board interactions', () => {
   it('completing an Action moves it out of active sections into Completed (same screen)', async () => {
-    const { container, unmount } = render(<App dataSource={immediateSource} />)
+    const { container, unmount } = render(
+      <App dataSource={immediateSource} initialConcept="legacy-board" />,
+    )
     await act(async () => {}) // flush the async data load
 
     const needsYou = sectionOf(container, 'Needs You')
@@ -159,7 +182,9 @@ describe('App — unified board interactions', () => {
   })
 
   it('Waiting -> Needs You moves the Action between visible sections on the same screen', async () => {
-    const { container, unmount } = render(<App dataSource={immediateSource} />)
+    const { container, unmount } = render(
+      <App dataSource={immediateSource} initialConcept="legacy-board" />,
+    )
     await act(async () => {})
 
     const goal = 'Restore normal control of a first-floor light'
@@ -176,7 +201,9 @@ describe('App — unified board interactions', () => {
   })
 
   it('clicking the Action body opens the detail view', async () => {
-    const { container, unmount } = render(<App dataSource={immediateSource} />)
+    const { container, unmount } = render(
+      <App dataSource={immediateSource} initialConcept="legacy-board" />,
+    )
     await act(async () => {})
 
     const row = rowOf(container, 'Restore reliable cloud backup and synchronization')

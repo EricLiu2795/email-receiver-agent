@@ -7,7 +7,7 @@
  * Timestamps are computed relative to "now" so the demo always reads as live:
  * the "approaching deadline" and "waiting since" signals stay realistic.
  */
-import type { ActionView } from '../domain/actionView'
+import type { ActionView, LifecycleHistoryEntry } from '../domain/actionView'
 
 /** ISO-8601 datetime for `daysAgo` days before now (fractional days allowed). */
 function daysAgo(days: number): string {
@@ -19,6 +19,11 @@ function daysFromNow(days: number): string {
   return new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10)
 }
 
+/** Synthetic lifecycle history mirroring the backend append-only event shape. */
+function history(entries: LifecycleHistoryEntry[]): LifecycleHistoryEntry[] {
+  return entries
+}
+
 export const demoActions: ActionView[] = [
   // ---------------------------------------------------------------- NEEDS USER ACTION
   {
@@ -28,6 +33,13 @@ export const demoActions: ActionView[] = [
       'Work is committed, pushed, exported, or otherwise preserved before scheduled deletion.',
     status: 'needs_user_action',
     deadline: daysFromNow(2),
+    dueAtPrecision: 'date',
+    createdAt: daysAgo(3),
+    updatedAt: daysAgo(1),
+    lifecycleHistory: history([
+      { eventType: 'created', occurredAt: daysAgo(3), origin: 'model_plus_application_policy', resultingState: 'needs_user_action', reason: 'Detected from inbound message', evidenceCount: 3 },
+      { eventType: 'due_date_updated', occurredAt: daysAgo(1), origin: 'model_plus_application_policy', dueDateUpdate: { operation: 'set', value: daysFromNow(2) }, reason: 'Deadline confirmed by provider', evidenceCount: 0 },
+    ]),
     recommended: true,
     recommendationReason: 'Approaching deadline with explicit asset-loss risk',
     rationale:
@@ -68,6 +80,11 @@ export const demoActions: ActionView[] = [
     resolutionCondition:
       'Storage returns within available capacity and backup/synchronization resumes.',
     status: 'needs_user_action',
+    createdAt: daysAgo(4),
+    updatedAt: daysAgo(4),
+    lifecycleHistory: history([
+      { eventType: 'created', occurredAt: daysAgo(4), origin: 'model_plus_application_policy', resultingState: 'needs_user_action', reason: 'Detected from inbound message', evidenceCount: 2 },
+    ]),
     recommended: true,
     recommendationReason: 'Material data-protection risk',
     rationale:
@@ -102,6 +119,12 @@ export const demoActions: ActionView[] = [
       'The light can be switched normally and no longer remains continuously on.',
     status: 'waiting_for_other_party',
     waitingSince: daysAgo(2),
+    createdAt: daysAgo(2.2),
+    updatedAt: daysAgo(2),
+    lifecycleHistory: history([
+      { eventType: 'created', occurredAt: daysAgo(2.2), origin: 'model_plus_application_policy', resultingState: 'needs_user_action', reason: 'Repair need detected from outbound report', evidenceCount: 1 },
+      { eventType: 'state_transitioned', occurredAt: daysAgo(2), origin: 'model_plus_application_policy', previousState: 'needs_user_action', resultingState: 'waiting_for_other_party', reason: 'Maintenance confirmed receipt', evidenceCount: 1 },
+    ]),
     rationale:
       'A repair request was already submitted; the outcome now depends on maintenance.',
     evidence: [
@@ -131,6 +154,12 @@ export const demoActions: ActionView[] = [
     resolutionCondition: 'The new password is successfully applied.',
     status: 'waiting_for_other_party',
     waitingSince: daysAgo(5),
+    createdAt: daysAgo(5),
+    updatedAt: daysAgo(4.5),
+    lifecycleHistory: history([
+      { eventType: 'created', occurredAt: daysAgo(5), origin: 'model_plus_application_policy', resultingState: 'needs_user_action', reason: 'Password request detected', evidenceCount: 1 },
+      { eventType: 'state_transitioned', occurredAt: daysAgo(4.5), origin: 'model_plus_application_policy', previousState: 'needs_user_action', resultingState: 'waiting_for_other_party', reason: 'Management replied; assistance pending', evidenceCount: 1 },
+    ]),
     recommended: true,
     recommendationReason: 'Long waiting duration',
     rationale:
@@ -162,6 +191,12 @@ export const demoActions: ActionView[] = [
     resolutionCondition: 'Drywall closure, finishing, and painting are complete.',
     status: 'waiting_for_other_party',
     waitingSince: daysAgo(3),
+    createdAt: daysAgo(4),
+    updatedAt: daysAgo(3),
+    lifecycleHistory: history([
+      { eventType: 'created', occurredAt: daysAgo(4), origin: 'model_plus_application_policy', resultingState: 'needs_user_action', reason: 'Ceiling damage detected from report', evidenceCount: 1 },
+      { eventType: 'state_transitioned', occurredAt: daysAgo(3), origin: 'model_plus_application_policy', previousState: 'needs_user_action', resultingState: 'waiting_for_other_party', reason: 'Repair scheduled by maintenance', evidenceCount: 1 },
+    ]),
     rationale: 'Repair is underway and currently owned by maintenance.',
     evidence: [
       {

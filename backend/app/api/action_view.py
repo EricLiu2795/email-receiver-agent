@@ -75,6 +75,44 @@ def _waiting_since(action: Action, events: tuple[ActionEvent, ...]) -> str | Non
     return _iso(action.created_at)
 
 
+def _due_at_precision(action: Action) -> str | None:
+    """'date' or 'datetime', mirroring the persisted due_at_precision column."""
+    if action.due_at is None:
+        return None
+    return "datetime" if isinstance(action.due_at, datetime) else "date"
+
+
+def _lifecycle_history(events: tuple[ActionEvent, ...]) -> list[dict]:
+    """Ordered history derived from the append-only ActionEvents already loaded.
+
+    Bounded projection only: raw provenance metadata and message bodies are
+    never exposed; evidence appears only as a count.
+    """
+    history = []
+    for event in events:
+        entry = {
+            "eventType": event.event_type.value,
+            "occurredAt": _iso(event.occurred_at),
+            "origin": event.origin.value,
+            "evidenceCount": len(event.supporting_evidence),
+        }
+        if event.previous_state is not None:
+            entry["previousState"] = event.previous_state.value
+        if event.resulting_state is not None:
+            entry["resultingState"] = event.resulting_state.value
+        if event.provenance.reason:
+            entry["reason"] = event.provenance.reason
+        if event.provenance.reason_code is not None:
+            entry["reasonCode"] = event.provenance.reason_code
+        if event.due_date_update is not None:
+            entry["dueDateUpdate"] = {
+                "operation": event.due_date_update.operation.value,
+                "value": _iso(event.due_date_update.due_at),
+            }
+        history.append(entry)
+    return history
+
+
 def _is_near_deadline(action: Action, days: int = RECOMMENDATION_DEADLINE_DAYS) -> bool:
     if action.due_at is None:
         return False
@@ -144,9 +182,13 @@ class ActionViewMapper:
             "resolutionCondition": action.resolution_description or "",
             "status": status,
             "deadline": _iso(action.due_at),
+            "dueAtPrecision": _due_at_precision(action),
+            "createdAt": _iso(action.created_at),
+            "updatedAt": _iso(action.updated_at),
             "waitingSince": _waiting_since(action, events),
             "rationale": _lifecycle_rationale(action.lifecycle_state),
             "evidence": evidence,
             "recommended": recommended,
             "recommendationReason": "Approaching deadline" if recommended else None,
+            "lifecycleHistory": _lifecycle_history(events),
         }
