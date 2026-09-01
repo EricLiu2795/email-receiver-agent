@@ -477,3 +477,38 @@ body {
   color: var(--ink-faint);
   margin-top: 1px;
 }
+
+/* Concept switcher (shared 4-concept foundation) */
+.concept-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 18px;
+}
+
+.concept-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 999px;
+  padding: 5px 16px;
+  cursor: pointer;
+}
+
+.concept-tab:hover { border-color: var(--line-strong); color: var(--ink); }
+
+.concept-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.concept-placeholder {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 48px 0;
+}

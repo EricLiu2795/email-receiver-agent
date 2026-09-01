@@ -61,4 +61,26 @@ export interface ActionView {
   recommended?: boolean
   /** Short human reason for the recommendation, when present. */
   recommendationReason?: string
+  /** ISO-8601 creation timestamp of the Action (backend-derived). */
+  createdAt?: string
+  /** ISO-8601 last-update timestamp of the Action (backend-derived). */
+  updatedAt?: string
+  /** Precision of the deadline: 'date' (yyyy-mm-dd) or 'datetime' (full ISO-8601). */
+  dueAtPrecision?: 'date' | 'datetime'
+  /** Ordered append-only lifecycle history derived from backend ActionEvents. */
+  lifecycleHistory?: LifecycleHistoryEntry[]
+}
+
+export interface LifecycleHistoryEntry {
+  eventType: 'created' | 'state_transitioned' | 'due_date_updated' | 'user_override' | 'recommendation_recorded'
+  /** ISO-8601 occurrence timestamp. */
+  occurredAt: string
+  origin: 'user' | 'model_plus_application_policy' | 'system_or_migration'
+  previousState?: ActionStatus
+  resultingState?: ActionStatus
+  reason?: string
+  reasonCode?: string
+  dueDateUpdate?: { operation: 'set' | 'clear'; value?: string }
+  /** Number of evidence references attached to the event (no raw bodies). */
+  evidenceCount: number
 }

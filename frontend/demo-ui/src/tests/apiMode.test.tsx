@@ -74,7 +74,7 @@ describe('API mode', () => {
 
   it('persists Done through the API source and refreshes the board', async () => {
     const source = new FakeApiSource()
-    const { container, unmount } = render(<App dataSource={source} />)
+    const { container, unmount } = render(<App dataSource={source} initialConcept="legacy-board" />)
     await act(async () => {})
     const row = [...container.querySelectorAll('li.action-row')].find((li) =>
       li.textContent?.includes('Preserve uncommitted cloud work'),
@@ -96,7 +96,7 @@ describe('API mode', () => {
         return [apiAction]
       },
     }
-    const { container, unmount } = render(<App dataSource={source} />)
+    const { container, unmount } = render(<App dataSource={source} initialConcept="legacy-board" />)
     await act(async () => {})
     expect(calls).toBe(1)
     const refresh = [...container.querySelectorAll('button')].find((b) => b.textContent === 'Refresh')

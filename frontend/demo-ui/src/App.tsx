@@ -7,10 +7,15 @@ import { apiActionDataSource } from './data/ApiActionDataSource'
 import { effectiveStatus, type StatusOverrides } from './lib/status'
 import { Board } from './components/Board'
 import { ActionDetail } from './components/ActionDetail'
+import type { ConceptKey, LegacyViewKey } from './concepts'
+import { ConceptSwitcher } from './concepts/ConceptSwitcher'
+import { AssistantView } from './concepts/AssistantView'
 
 interface Props {
   /** Injectable boundary — defaults to VITE_ACTION_SOURCE ('api' | 'mock'). */
   dataSource?: ActionDataSource
+  /** Test/entry hook: initial concept slot. Defaults to the selected Assistant UI. */
+  initialConcept?: ConceptKey | LegacyViewKey
 }
 
 type View = { name: 'board' } | { name: 'detail'; actionId: string }
@@ -22,13 +27,14 @@ function resolveDefaultSource(): ActionDataSource {
   return mode === 'mock' ? mockActionDataSource : apiActionDataSource
 }
 
-export function App({ dataSource = resolveDefaultSource() }: Props) {
+export function App({ dataSource = resolveDefaultSource(), initialConcept = 'assistant' }: Props) {
   const [actions, setActions] = useState<ActionView[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [refreshing, setRefreshing] = useState(false)
   const [overrides, setOverrides] = useState<StatusOverrides>({})
   const [view, setView] = useState<View>({ name: 'board' })
+  const [concept, setConcept] = useState<ConceptKey | LegacyViewKey>(initialConcept)
 
   const persistedStatuses = dataSource.persistedStatuses ?? ALL_STATUSES
   const isApiMode = dataSource.completeAction !== undefined
@@ -75,6 +81,17 @@ export function App({ dataSource = resolveDefaultSource() }: Props) {
     })
   }, [dataSource, load, actions])
 
+  /** Cancellation. API mode: persist Cancelled via the backend boundary.
+   *  Mock mode: local-only override (no un-cancel). */
+  const cancel = useCallback(async (id: string) => {
+    if (dataSource.cancelAction !== undefined) {
+      await dataSource.cancelAction(id)
+      await load(true)
+      return
+    }
+    setOverrides((prev) => ({ ...prev, [id]: 'cancelled' }))
+  }, [dataSource, load])
+
   /** Status control. Persistable statuses route through the backend boundary;
    *  anything else is a local-only override (defensive; the control disables
    *  non-persistable options in API mode). */
@@ -110,46 +127,91 @@ export function App({ dataSource = resolveDefaultSource() }: Props) {
     )
   }
 
-  if (view.name === 'board') {
-    return (
-      <Board
-        actions={effectiveActions}
-        onOpenAction={openDetail}
-        onComplete={(id) => void complete(id)}
-        onStatusChange={(id, status) => void changeStatus(id, status)}
-        onRefresh={() => void load(true)}
-        refreshing={refreshing}
-        persistedStatuses={persistedStatuses}
-        canUncomplete={!isApiMode}
-        sourceLabel={isApiMode ? 'live API' : 'mock data'}
-      />
-    )
+  /** Shared props contract for the four concept views. All concepts receive
+   *  the same real data and callbacks — only presentation differs. */
+  const conceptProps = {
+    actions: effectiveActions,
+    onComplete: (id: string) => void complete(id),
+    onCancel: (id: string) => void cancel(id),
+    onSelect: (id: string | null) =>
+      setView(id === null ? { name: 'board' } : { name: 'detail', actionId: id }),
+    selectedId: view.name === 'detail' ? view.actionId : null,
+    loading,
+    error,
+    onRetry: () => void load(),
   }
 
-  const action = effectiveActions.find((a) => a.id === view.actionId)
-  if (action === undefined) {
-    return (
-      <Board
-        actions={effectiveActions}
-        onOpenAction={openDetail}
-        onComplete={(id) => void complete(id)}
-        onStatusChange={(id, status) => void changeStatus(id, status)}
-        onRefresh={() => void load(true)}
-        refreshing={refreshing}
-        persistedStatuses={persistedStatuses}
-        canUncomplete={!isApiMode}
-        sourceLabel={isApiMode ? 'live API' : 'mock data'}
-      />
-    )
+  /** The selected snapshot publishes Assistant plus the legacy board fallback.
+   *  Other concept experiments remain local for comparison but are not part of
+   *  this runtime publication. */
+  let conceptContent: React.ReactNode
+  switch (concept) {
+    case 'legacy-board':
+      if (view.name === 'board') {
+        conceptContent = (
+          <Board
+            actions={effectiveActions}
+            onOpenAction={openDetail}
+            onComplete={(id) => void complete(id)}
+            onStatusChange={(id, status) => void changeStatus(id, status)}
+            onRefresh={() => void load(true)}
+            refreshing={refreshing}
+            persistedStatuses={persistedStatuses}
+            canUncomplete={!isApiMode}
+            sourceLabel={isApiMode ? 'live API' : 'mock data'}
+          />
+        )
+      } else {
+        const action = effectiveActions.find((a) => a.id === view.actionId)
+        conceptContent =
+          action === undefined ? (
+            <Board
+              actions={effectiveActions}
+              onOpenAction={openDetail}
+              onComplete={(id) => void complete(id)}
+              onStatusChange={(id, status) => void changeStatus(id, status)}
+              onRefresh={() => void load(true)}
+              refreshing={refreshing}
+              persistedStatuses={persistedStatuses}
+              canUncomplete={!isApiMode}
+              sourceLabel={isApiMode ? 'live API' : 'mock data'}
+            />
+          ) : (
+            <ActionDetail
+              action={action}
+              backLabel="All Actions"
+              correctedLocally={overrides[view.actionId] !== undefined}
+              onBack={backToBoard}
+              onStatusChange={(status) => void changeStatus(view.actionId, status)}
+              persistedStatuses={persistedStatuses}
+            />
+          )
+      }
+      break
+    case 'assistant':
+      conceptContent = <AssistantView {...conceptProps} />
+      break
+    case 'inbox':
+    case 'focus':
+    case 'flow':
+      conceptContent = (
+        <p className="concept-placeholder">
+          This concept is not included in the selected Assistant snapshot.
+        </p>
+      )
+      break
   }
+
   return (
-    <ActionDetail
-      action={action}
-      backLabel="All Actions"
-      correctedLocally={overrides[view.actionId] !== undefined}
-      onBack={backToBoard}
-      onStatusChange={(status) => void changeStatus(view.actionId, status)}
-      persistedStatuses={persistedStatuses}
-    />
+    <>
+      <ConceptSwitcher
+        active={concept === 'legacy-board' ? null : (concept as ConceptKey)}
+        onSelect={(key) => {
+          setConcept(key)
+          setView({ name: 'board' })
+        }}
+      />
+      {conceptContent}
+    </>
   )
 }
