@@ -1,111 +1,255 @@
-# Email Receiver Agent
+# Personal Action Agent
 
-An in-progress Personal Action Agent / Inbox Operations Agent. The project turns communication evidence into durable, automatically maintained Actions: what needs the user, what is waiting on another party, and how an ongoing process evolves over time.
+Your inbox already contains many of your commitments. Personal Action Agent
+turns email conversations into a living view of what needs your attention, what
+you are waiting on, what deadlines are approaching, and what has been resolved.
+
+This is not just an email summarizer or a chatbot over Gmail. Its central idea
+is persistent operational state:
+
+```text
+Traditional email AI:       email -> summary or answer
+
+Personal Action Agent:      conversation evidence
+                                  -> durable Action
+                                  -> state changes as new evidence arrives
+```
 
 ## Why this exists
 
-Important work is often buried in email threads. A useful assistant must preserve evidence, understand the surrounding Conversation, and maintain an operational state over time instead of producing a one-off label or summary. This repository explores that boundary with provider-neutral models, explicit persistence, deterministic policy, and offline evaluation.
+An email thread is often the record of an unfinished real-world process: an
+interview to schedule, a document to submit, a repair to follow up on, or a
+reply to wait for. A one-time label or summary loses the thread's history and
+does not tell you what is true now.
 
-## Current capabilities
+Personal Action Agent treats related messages as evidence for a durable Action.
+The Action has a current lifecycle state, a resolution condition, supporting
+evidence, and a history of important changes. That makes the system useful for
+understanding not only *what a message says*, but *what still needs to happen*.
 
-- Gmail ingestion, parsing, normalization, and connector-level authentication boundaries.
-- Provider-neutral `NormalizedEmail` evidence with inbound/outbound direction, RFC reply metadata, and internal Conversation grouping.
-- Selective full-thread hydration and persistent Conversation tracking.
-- SQLite migrations and schema evolution for durable inbox, Conversation, Action, and ActionEvent state.
-- Durable `Action` projections with append-only `ActionEvent` provenance.
-- Deterministic Action transition policy between semantic interpretation and database mutation.
-- Structured LLM adapters for OpenAI, Kimi, and Gemini with strict response validation and safe failure behavior.
-- A Personal Agent / WeChat interaction surface using a mockable provider boundary; live transport remains explicitly opt-in.
-- Offline regression, synthetic evaluation, local dogfood export, deterministic alignment, and private-data-safe evaluation tooling.
+## How it works
 
-## Architecture
+Consider a scheduling thread:
 
 ```text
-Email Provider
-    ↓
-Provider-Neutral Normalization
-    ↓
-Conversation Evidence
-    ↓
-Selective Conversation Hydration
-    ↓
-Structured LLM Semantic Interpretation
-    ↓
-Deterministic Policy
-    ↓
-Durable Action + ActionEvent State
-    ↓
-Personal Agent / Action Views
+Recruiter: "Can you send your availability for next week?"
+    -> Action: Schedule interview
+       State: Needs You
+
+You reply with availability
+    -> State: Waiting
+       The next step belongs to the recruiter.
+
+Recruiter confirms Tuesday at 2 PM
+    -> Action: resolved / scheduled
 ```
 
-The core safety boundary is intentional:
+The current demo presents this as an assistant-centered workspace with a
+visible Action state rail. It brings together:
+
+- Needs You and Waiting views, with Completed kept as a secondary view.
+- Recommended items for attention signals such as an approaching deadline;
+  deadlines also appear on Action rows and details.
+- Queryable Actions through the local API and the existing personal-agent
+  command surface.
+- Action detail with the next resolution condition, rationale, source evidence,
+  deadline or waiting information, and an expandable history timeline.
+
+## The core model
+
+### Conversation
+
+Related inbound and outbound messages are grouped as one ongoing communication
+history rather than treated as isolated emails.
+
+### Action
+
+A durable real-world process or commitment extracted from that Conversation.
+Examples include scheduling an interview, submitting a required document,
+resolving a maintenance request, or waiting for someone else's response.
+
+An Action currently has one of four lifecycle states:
+
+- Needs user action
+- Waiting for another party
+- Completed
+- Cancelled
+
+### ActionEvent
+
+Every important Action change is recorded as history. Previous state,
+resulting state, provenance, and supporting evidence are retained instead of
+silently overwriting what happened before.
+
+## What it does today
+
+- Ingests Gmail messages and normalizes them into provider-neutral email
+  evidence, including inbound/outbound direction and reply metadata.
+- Groups related messages into Conversations and can selectively hydrate a
+  tracked conversation when the provider supports fetching its history.
+- Maintains persistent Actions in SQLite with lifecycle state, due dates, and
+  supporting evidence.
+- Records append-only ActionEvent history and provenance for Action changes.
+- Exposes a local HTTP API for Action lists, detail views, and explicit
+  complete/cancel commands.
+- Provides a React/Vite Assistant UI with mock-data mode and API-backed mode.
+- Includes structured provider adapters for OpenAI, Kimi, and Gemini, with
+  local response validation and safe failure handling.
+- Includes offline tests and evaluation tooling built around synthetic or
+  controlled evidence.
+
+The current implementation does not include Calendar or other calendar-source
+integration, autonomous email sending, production multi-user deployment, or a
+general-purpose attention engine. The demo's Recommended view is a small,
+deterministic near-deadline projection rather than a complete ranking system.
+
+## System design
+
+Inbound and outbound Gmail evidence feed the same Conversation model:
+
+```mermaid
+flowchart TD
+    G[Gmail messages] --> N[Provider-neutral normalization]
+    N --> C[Conversations]
+    C --> H[Optional conversation hydration]
+    H --> I[Semantic interpretation]
+    I --> P[Deterministic Action policy]
+    P --> A[Actions + ActionEvent history]
+    A --> API[Local Action API]
+    API --> UI[Assistant React UI]
+```
+
+## Trust and state management
+
+The LLM interprets messy communication, but it does not directly mutate
+persistent state:
 
 ```text
-LLM recommendation
-≠
-authorized database mutation
+Conversation evidence
+        |
+        v
+LLM interprets semantic facts
+        |
+        v
+Deterministic application policy validates the recommendation
+        |
+        v
+Action / ActionEvent state is updated
 ```
 
-Model output is advisory. Deterministic policy checks scope, evidence, lifecycle rules, hydration, terminal safeguards, and user authority before the repository can write an Action or ActionEvent.
+This boundary matters because durable state needs deterministic lifecycle rules,
+identity handling, idempotency, and auditability. Model output is advisory;
+application policy decides whether a recommendation is in scope, supported by
+evidence, and valid for the current Action lifecycle. Explicit user complete
+and cancel commands are recorded as user-originated history.
 
-## Example Action lifecycle
+## Demo
 
-```text
-Recruiter asks for availability
-→ needs_user_action
+The easiest path is the mock-data demo. It needs no Gmail credentials, model
+keys, or private database.
 
-User replies
-→ waiting_for_other_party
+### Mock mode
 
-Recruiter proposes a time
-→ needs_user_action
-
-Process resolves
-→ completed
-```
-
-`Action` is the mutable current projection; `ActionEvent` preserves append-only mutation provenance. The current lifecycle vocabulary is `needs_user_action`, `waiting_for_other_party`, `completed`, and `cancelled`.
-
-## Engineering highlights
-
-The repository has been built incrementally through tested H4 contracts: normalized evidence and Conversations, hydration and tracking, SQLite migration/repository layers, structured provider adapters, a pure transition-policy boundary, a runtime lifecycle service, Personal Action projections, and reusable offline evaluation infrastructure. The evaluation tooling is designed to support realistic methodology without committing private Gmail bodies or private dogfood snapshots.
-
-## Current status / In Progress
-
-The committed repository is a substantial working research/prototype system, not a finished product. H4/D3 Action-semantics work is actively evolving and is intentionally marked **In Progress**. The next semantic iteration is exploring structural Conversation activation, 0..N process discovery, separate Action identity matching, ownership-based lifecycle derivation, and stricter provider contracts. Those contracts are not presented here as finalized product behavior.
-
-## Running locally
-
-Create a virtual environment, install `requirements.txt`, and copy `.env.example` to a local `.env` only when connector or model credentials are needed. The default sample path is offline and safe:
+From PowerShell:
 
 ```powershell
-python -m pip install -r requirements.txt
-python backend/app/run_mvp.py --connector sample --delivery console
+cd frontend/demo-ui
+npm install
+$env:VITE_ACTION_SOURCE = "mock"
+npm run dev
 ```
 
-Gmail, model providers, webhook delivery, and live WeChat transport require explicit local configuration and are not invoked by the offline tests.
+Open the local URL printed by Vite, normally `http://localhost:5173`.
+The fixtures are synthetic and anonymized. Node 20.19 or newer is recommended
+for the current Vite toolchain.
 
-## Tests
+### API-backed mode
 
-Run the full offline suite from the repository root:
+This mode uses a synthetic SQLite store and the real local API boundary. It
+still makes no Gmail or model calls.
+
+Terminal 1, from the repository root:
+
+```powershell
+$env:PYTHONPATH = "backend/app"
+python -m api.seed_demo_actions --reset
+python -m api.personal_action_api
+```
+
+Terminal 2:
+
+```powershell
+cd frontend/demo-ui
+npm install
+$env:VITE_ACTION_SOURCE = "api"
+npm run dev
+```
+
+The API listens on `http://127.0.0.1:8765`, and the Vite dev server proxies
+`/api` requests to it. In API mode, listing and detail reads come from the
+persistent store; Done and Cancelled are explicit persisted user commands.
+
+### Tests
+
+Backend offline tests, from the repository root:
 
 ```powershell
 python -m unittest discover -s backend/tests -q
 ```
 
-The test suite uses synthetic fixtures, fake provider clients, temporary SQLite databases, and deterministic policy checks. It does not require Gmail access or live model calls.
+Frontend tests and a production build:
 
-## Roadmap
+```powershell
+cd frontend/demo-ui
+npm test
+npm run build
+```
 
-- Complete and validate the H4/D3 semantic pipeline behind an explicit rollout boundary.
-- Improve long-running replay, evaluation, and decision-provenance diagnostics.
-- Continue testing provider-neutral Conversation and Action behavior against synthetic and carefully controlled local fixtures.
-- Explore additional communication sources only after their privacy and evidence contracts are clear.
+These commands use synthetic fixtures, fake provider clients, and temporary
+databases. They do not make live Gmail or model-provider calls.
 
-This project does not currently claim production-ready RAG/vector retrieval, Canvas/Slack/Calendar ingestion, autonomous email sending, production-scale multi-user deployment, finalized D3 semantic quality, or strong product-market validation.
+## Repository structure
 
-## Privacy / safety note
+```text
+backend/app/              Domain models, services, persistence, connectors, API
+backend/tests/             Offline unit and integration tests
+backend/data/              Synthetic fixtures and public-safe sample data
+frontend/demo-ui/          React demo, mock data source, and API data source
+docs/                      Engineering notes and evaluation methodology
+```
 
-Never commit API keys, OAuth tokens, credentials, local `.env` files, personal WeChat/iLink authentication state, canonical SQLite data, real Gmail messages, or private evaluation snapshots. Local private dogfood output belongs outside tracked source paths. The repository includes synthetic examples and public-safe engineering documentation only; inspect `git diff` and staged files before publishing changes.
+## Evaluation and reliability
 
-> H4 milestone closeout record: see [docs/h4_closeout_record.md](docs/h4_closeout_record.md).
+The project is developed with offline regression tests, human-reviewed
+real-email evaluation, controlled model/evidence experiments, and explicit
+safety boundaries between model output and state mutation. Private Gmail
+bodies, credentials, and local evaluation snapshots are not tracked in the
+repository.
+
+## Current status and what's next
+
+Current:
+
+- Persistent email-derived Actions and ActionEvent history.
+- Lifecycle tracking for Needs You, Waiting, Completed, and Cancelled.
+- Local Assistant UI with mock-data and API-backed demo paths.
+- Gmail normalization, Conversation evidence, deadlines, and explicit user
+  complete/cancel controls.
+
+Exploring next:
+
+- Calendar as another evidence source.
+- Cross-source Action reconciliation.
+- Proactive notifications.
+- Retrieval only if growing Action history creates a real retrieval need.
+
+Known limitations are intentional: Action identity is currently scoped to one
+Conversation, semantic edge cases are not all solved, and this repository is a
+local engineering project rather than a production deployment.
+
+## Privacy
+
+Never commit API keys, OAuth tokens, credentials, local `.env` files, private
+provider authentication state, canonical SQLite data, real Gmail messages, or
+private evaluation snapshots. Inspect `git diff` and staged files before
+publishing changes.
