@@ -15,14 +15,16 @@ import unittest
 
 
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
+TESTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR))
+sys.path.insert(0, str(TESTS_DIR))
 
 
 from api.personal_action_api import PersonalActionApiApp  # noqa: E402
 from models.action import ActionOrigin  # noqa: E402
 from storage.action_repository import ActionRepository  # noqa: E402
 from storage.sqlite_store import SQLiteStore  # noqa: E402
-from tests.test_personal_action_api import _now, _seed  # noqa: E402
+from test_personal_action_api import _now, _seed  # noqa: E402
 
 
 class ActionViewHistoryTests(unittest.TestCase):
@@ -127,7 +129,7 @@ class ActionViewHistoryTests(unittest.TestCase):
 
 def _seed_module():
     """The sibling test module already exposes the domain classes it seeds with."""
-    from tests import test_personal_action_api
+    import test_personal_action_api
 
     return test_personal_action_api
 
