@@ -218,6 +218,62 @@ function baseProps() {
 }
 
 describe('AssistantView transcript', () => {
+  it('uses the explicit retrieval seam when one is provided', async () => {
+    const props = {
+      ...baseProps(),
+      queryAssistant: vi.fn(async () => ({
+        matches: [fixtures[1]],
+        summary: 'Found one waiting Action.',
+        kind: 'waiting' as const,
+        operation: 'list_actions' as const,
+      })),
+    }
+    const { container, unmount } = render(<AssistantView {...props} />)
+    submitQuery(container, 'What am I waiting on?')
+    await act(async () => {})
+    expect(props.queryAssistant).toHaveBeenCalledWith({
+      operation: 'search_evidence',
+      query: 'What am I waiting on?',
+    })
+    expect(container.textContent).toContain('Found one waiting Action.')
+    unmount()
+  })
+
+  it('maps a suggestion chip to a typed retrieval operation', async () => {
+    const props = {
+      ...baseProps(),
+      queryAssistant: vi.fn(async () => ({
+        matches: [],
+        summary: 'No waiting Actions.',
+        kind: 'waiting' as const,
+        operation: 'list_actions' as const,
+      })),
+    }
+    const { container, unmount } = render(<AssistantView {...props} />)
+    click(container.querySelector('.assistant-chip-button') as Element)
+    await act(async () => {})
+    expect(props.queryAssistant).toHaveBeenCalledWith({
+      operation: 'list_actions',
+      state: 'needs_user_action',
+    })
+    unmount()
+  })
+
+  it('shows a safe retrieval error when the backend seam fails', async () => {
+    const props = {
+      ...baseProps(),
+      queryAssistant: vi.fn(async () => {
+        throw new Error('API 503 unavailable')
+      }),
+    }
+    const { container, unmount } = render(<AssistantView {...props} />)
+    submitQuery(container, 'maintenance')
+    await act(async () => {})
+    expect(container.querySelector('[role="alert"]')?.textContent).toContain('API 503 unavailable')
+    expect(container.textContent).not.toContain('SQLite')
+    unmount()
+  })
+
   it('asks and renders an answer with compact clickable cards stating basis', () => {
     const props = baseProps()
     const { container, unmount } = render(<AssistantView {...props} />)

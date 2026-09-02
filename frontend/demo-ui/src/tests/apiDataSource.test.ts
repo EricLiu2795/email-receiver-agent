@@ -63,6 +63,25 @@ describe('ApiActionDataSource', () => {
     expect(calls[1][0]).toBe('/api/actions/act-1/cancel')
   })
 
+  it('POSTs explicit Assistant retrieval operations without local routing', async () => {
+    stubResponse(true, { matches: [sampleAction], summary: 'Found one.' })
+    const source = new ApiActionDataSource()
+    const result = await source.queryAssistant!({
+      operation: 'list_actions',
+      state: 'waiting_for_other_party',
+      limit: 1,
+    })
+    expect(result.matches).toEqual([sampleAction])
+    const call = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0]
+    expect(call[0]).toBe('/api/assistant/query')
+    expect(call[1]?.method).toBe('POST')
+    expect(JSON.parse(call[1]?.body as string)).toEqual({
+      operation: 'list_actions',
+      state: 'waiting_for_other_party',
+      limit: 1,
+    })
+  })
+
   it('only advertises Done and Cancelled as persistable statuses', () => {
     const source = new ApiActionDataSource()
     expect(source.persistedStatuses).toEqual(['completed', 'cancelled'])

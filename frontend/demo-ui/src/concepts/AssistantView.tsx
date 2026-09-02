@@ -1,28 +1,21 @@
 /**
  * UI Concept C — "Assistant + Visible State".
  *
- * Mental model: a deterministic local assistant that can search and summarize
- * the user's tracked Actions. NO fake AI: there is no LLM persona, no typing
- * indicator, no invented answers. Every answer comes from `answerQuery`, a
- * pure function that filters the same `actions` prop shown in the side panel.
- * The side panel makes the agent's state visible at all times; clicking any
- * item (panel, card, chip) opens the shared embedded detail card.
+ * Mental model: a deterministic Assistant workspace that can search and
+ * summarize the user's tracked Actions. There is no LLM persona or invented
+ * answer: mock mode uses the pure `answerQuery` fallback, while API mode calls
+ * the explicit read-only retrieval seam. The side panel makes the agent's
+ * state visible at all times; clicking any item opens shared detail.
  */
 import { useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { ActionView } from '../domain/actionView'
+import type { AssistantQueryRequest, AssistantQueryResult } from '../domain/assistantQuery'
 import { STATUS_LABELS } from '../lib/status'
 import { formatDeadline, formatTimestamp, formatWaitingSince, relativeDay } from '../lib/format'
 import './assistant.css'
 
-export interface AssistantQueryResult {
-  /** Exact matched Actions (deterministic filter of the actions prop). */
-  matches: ActionView[]
-  /** Human-readable summary line describing what was searched. */
-  summary: string
-  /** Which tier of the query grammar matched. */
-  kind: 'needs-today' | 'waiting' | 'due-soon' | 'free-text' | 'no-match'
-}
+export type { AssistantQueryResult }
 
 const NEEDS_PATTERNS = [
   'what needs me today',
@@ -52,9 +45,12 @@ function normalize(text: string): string {
 /** True when deadline is today or later and within the next 7 days. */
 function dueWithinSevenDays(action: ActionView): boolean {
   if (!action.deadline) return false
-  const end = new Date(action.deadline + 'T23:59:59').getTime()
-  const now = Date.now()
-  return end >= now && end <= now + 7 * 86_400_000
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const end = new Date(today)
+  end.setDate(end.getDate() + 7)
+  const due = new Date(action.deadline + 'T00:00:00')
+  return due >= today && due <= end
 }
 
 function freeTextMatch(action: ActionView, query: string): boolean {
@@ -132,12 +128,34 @@ interface Message {
 }
 
 const INTRO_TEXT =
-  'I can search and summarize your tracked Actions. Everything I answer is computed locally from the Action list shown in the panel — no hidden processing.'
+  'I can search and summarize your tracked Actions. Answers use the same Action state and recorded evidence shown in this workspace.'
+
+function localDateOffset(days: number): string {
+  const value = new Date()
+  value.setDate(value.getDate() + days)
+  const year = value.getFullYear()
+  const month = String(value.getMonth() + 1).padStart(2, '0')
+  const day = String(value.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
 
 const SUGGESTED_QUERIES = [
-  'What needs me today?',
-  'What am I waiting on?',
-  "What's due soon?",
+  {
+    label: 'What needs me today?',
+    request: { operation: 'list_actions', state: 'needs_user_action' } satisfies AssistantQueryRequest,
+  },
+  {
+    label: 'What am I waiting on?',
+    request: { operation: 'list_actions', state: 'waiting_for_other_party' } satisfies AssistantQueryRequest,
+  },
+  {
+    label: "What's due soon?",
+    request: {
+      operation: 'list_actions',
+      due_after: localDateOffset(0),
+      due_before: localDateOffset(7),
+    } satisfies AssistantQueryRequest,
+  },
 ]
 
 interface Props {
@@ -149,6 +167,7 @@ interface Props {
   loading: boolean
   error: string | null
   onRetry: () => void
+  queryAssistant?: (request: AssistantQueryRequest) => Promise<AssistantQueryResult>
 }
 
 export function AssistantView({
@@ -160,9 +179,12 @@ export function AssistantView({
   loading,
   error,
   onRetry,
+  queryAssistant,
 }: Props) {
   const [messages, setMessages] = useState<Message[]>([{ id: 0, role: 'system', text: INTRO_TEXT }])
   const [draft, setDraft] = useState('')
+  const [querying, setQuerying] = useState(false)
+  const [queryError, setQueryError] = useState<string | null>(null)
   const nextId = useRef(1)
 
   const needsYou = useMemo(() => actions.filter((a) => a.status === 'needs_user_action'), [actions])
@@ -187,16 +209,35 @@ export function AssistantView({
     [actions, selectedId],
   )
 
-  function ask(query: string) {
+  function ask(query: string, request?: AssistantQueryRequest) {
     const trimmed = query.trim()
-    if (!trimmed || loading) return
-    const result = answerQuery(actions, trimmed)
+    if (!trimmed || loading || querying) return
     setMessages((prev) => [
       ...prev,
       { id: nextId.current++, role: 'user', text: trimmed },
-      { id: nextId.current++, role: 'system', result },
     ])
     setDraft('')
+    setQueryError(null)
+    if (queryAssistant === undefined) {
+      const result = answerQuery(actions, trimmed)
+      setMessages((prev) => [...prev, { id: nextId.current++, role: 'system', result }])
+      return
+    }
+    setQuerying(true)
+    const retrievalRequest = request ?? ({ operation: 'search_evidence', query: trimmed } satisfies AssistantQueryRequest)
+    void queryAssistant(retrievalRequest)
+      .then((result) => {
+        setMessages((prev) => [...prev, { id: nextId.current++, role: 'system', result }])
+      })
+      .catch((err) => {
+        const detail = err instanceof Error ? err.message : String(err)
+        setQueryError(detail)
+        setMessages((prev) => [
+          ...prev,
+          { id: nextId.current++, role: 'system', text: `Assistant query failed: ${detail}` },
+        ])
+      })
+      .finally(() => setQuerying(false))
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -249,6 +290,7 @@ export function AssistantView({
           {loading ? (
             <li className="assistant-loading">Loading tracked Actions…</li>
           ) : null}
+          {querying ? <li className="assistant-loading">Searching tracked evidence...</li> : null}
         </ol>
 
         {error ? (
@@ -259,6 +301,8 @@ export function AssistantView({
             </button>
           </div>
         ) : null}
+
+        {queryError ? <div className="assistant-error" role="alert">{queryError}</div> : null}
 
         {!loading && !error && actions.length === 0 ? (
           <p className="assistant-empty">No tracked Actions yet. Nothing to search.</p>
@@ -330,16 +374,16 @@ export function AssistantView({
 
         <form className="assistant-composer" onSubmit={handleSubmit}>
           <div className="assistant-chips" role="list">
-            {SUGGESTED_QUERIES.map((query) => (
+            {SUGGESTED_QUERIES.map(({ label, request }) => (
               <button
-                key={query}
+                key={label}
                 type="button"
                 role="listitem"
                 className="assistant-chip-button"
-                disabled={loading}
-                onClick={() => ask(query)}
+                disabled={loading || querying}
+                onClick={() => ask(label, request)}
               >
-                {query}
+                {label}
               </button>
             ))}
           </div>
@@ -349,10 +393,10 @@ export function AssistantView({
             aria-label="Search your tracked Actions"
             placeholder="Search your tracked Actions…"
             value={draft}
-            disabled={loading}
+            disabled={loading || querying}
             onChange={(event) => setDraft(event.target.value)}
           />
-          <button type="submit" className="assistant-send" disabled={loading || !draft.trim()}>
+          <button type="submit" className="assistant-send" disabled={loading || querying || !draft.trim()}>
             Ask
           </button>
         </form>

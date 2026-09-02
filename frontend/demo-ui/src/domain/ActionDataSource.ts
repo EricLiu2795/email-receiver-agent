@@ -16,6 +16,7 @@
  * which lifecycle statuses can actually be persisted through this source.
  */
 import type { ActionStatus, ActionView } from './actionView'
+import type { AssistantQueryRequest, AssistantQueryResult } from './assistantQuery'
 
 export interface ActionDataSource {
   /** Active operational Actions to display on the board. */
@@ -24,6 +25,8 @@ export interface ActionDataSource {
   completeAction?(id: string): Promise<void>
   /** Persist a human "cancel" correction (optional). */
   cancelAction?(id: string): Promise<void>
+  /** Optional explicit read-only Assistant retrieval seam. */
+  queryAssistant?(request: AssistantQueryRequest): Promise<AssistantQueryResult>
   /** Lifecycle statuses that can be persisted through this source. */
   persistedStatuses?: ActionStatus[]
 }

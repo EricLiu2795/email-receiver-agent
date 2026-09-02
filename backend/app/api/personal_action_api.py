@@ -11,17 +11,33 @@ Endpoints:
     GET  /api/actions/{id}                one Action (detail + evidence)
     POST /api/actions/{id}/complete       mark Done (user override)
     POST /api/actions/{id}/cancel         cancel (user override)
+    POST /api/assistant/query             bounded deterministic retrieval
 """
 
 from __future__ import annotations
 
 import argparse
+from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
 
 from api.action_view import ActionViewMapper
+from assistant.retrieval import (
+    AssistantRetrievalError,
+    AssistantRetrievalService,
+    InvalidDateRangeError,
+    InvalidLifecycleStateError,
+    InvalidQueryError,
+    InvalidRetrievalLimitError,
+    MAX_HISTORY_EVENTS,
+    ProvenanceReference,
+    RetrievedMessage,
+    UnknownActionError,
+    UnknownConversationError,
+)
+from models.action import ActionEvent, EvidenceReference
 from personal_agent.action_service import PersonalActionService
 from storage.action_repository import ActionRepository
 from storage.sqlite_store import SQLiteStore
@@ -39,6 +55,7 @@ class PersonalActionApiApp:
     def __init__(self, db_path: str | Path):
         self.db_path = Path(db_path)
         self._service = PersonalActionService(self.db_path)
+        self._retrieval = AssistantRetrievalService(self.db_path)
         self._mapper = ActionViewMapper(self._message_meta)
 
     # -- evidence enrichment (backend-internal; never exposes a raw full body) --
@@ -64,9 +81,9 @@ class PersonalActionApiApp:
             "excerpt": body[:EXCERPT_CHARS],
         }
 
-    def _view(self, action) -> dict:
+    def _view(self, action, event_limit: int | None = None) -> dict:
         with SQLiteStore(self.db_path) as store:
-            events = tuple(ActionRepository(store).list_action_events(action.action_id))
+            events = tuple(ActionRepository(store).list_action_events(action.action_id, limit=event_limit))
         return self._mapper.map(action, events)
 
     # -- reads --
@@ -85,6 +102,179 @@ class PersonalActionApiApp:
         if action is None:
             return None
         return self._view(action)
+
+    # -- Assistant retrieval seam -------------------------------------------
+    @staticmethod
+    def _iso(value: date | datetime | None) -> str | None:
+        if value is None:
+            return None
+        if isinstance(value, datetime):
+            return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+        return value.isoformat()
+
+    @classmethod
+    def _date_bound(cls, value, field: str) -> date | datetime | None:
+        if value is None:
+            return None
+        if not isinstance(value, str) or not value.strip():
+            raise InvalidDateRangeError(f"{field} must be an ISO date or datetime.")
+        text = value.strip()
+        try:
+            if len(text) == 10:
+                return date.fromisoformat(text)
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise InvalidDateRangeError(f"{field} must be an ISO date or datetime.") from exc
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise InvalidDateRangeError(f"{field} datetime must be timezone-aware.")
+        return parsed
+
+    @classmethod
+    def _provenance(cls, reference: ProvenanceReference) -> dict:
+        return {
+            "sourceType": reference.source_type.value,
+            "sourceId": reference.source_id,
+            "timestamp": cls._iso(reference.timestamp),
+            "actionId": reference.action_id,
+            "conversationId": reference.conversation_id,
+            "actionEventId": reference.action_event_id,
+        }
+
+    @classmethod
+    def _evidence_reference(cls, reference: EvidenceReference) -> dict:
+        return {
+            "sourceType": "email" if reference.kind.value == "message" else reference.kind.value,
+            "sourceId": reference.reference_id,
+            "conversationId": reference.conversation_id,
+        }
+
+    @classmethod
+    def _event(cls, event: ActionEvent, provenance: ProvenanceReference) -> dict:
+        payload = {
+            "eventId": event.event_id,
+            "actionId": event.action_id,
+            "conversationId": event.conversation_id,
+            "timestamp": cls._iso(event.occurred_at),
+            "eventType": event.event_type.value,
+            "actor": event.origin.value,
+            "source": event.origin.value,
+            "reason": event.provenance.reason,
+            "reasonCode": event.provenance.reason_code,
+            "supportingEvidence": [cls._evidence_reference(item) for item in event.supporting_evidence],
+            "provenance": cls._provenance(provenance),
+        }
+        if event.previous_state is not None:
+            payload["previousState"] = event.previous_state.value
+        if event.resulting_state is not None:
+            payload["resultingState"] = event.resulting_state.value
+        if event.due_date_update is not None:
+            payload["dueDateUpdate"] = {
+                "operation": event.due_date_update.operation.value,
+                "value": cls._iso(event.due_date_update.due_at),
+            }
+        return payload
+
+    @classmethod
+    def _message(cls, message: RetrievedMessage) -> dict:
+        payload = {
+            "messageId": message.message_id,
+            "conversationId": message.conversation_id,
+            "timestamp": cls._iso(message.timestamp),
+            "direction": message.direction.value,
+            "sender": {"name": message.sender_name, "email": message.sender_email},
+            "recipients": list(message.recipients),
+            "subject": message.subject,
+            "excerpt": message.excerpt,
+            "provenance": cls._provenance(message.provenance),
+        }
+        if hasattr(message, "matched_fields"):
+            payload["matchedFields"] = list(message.matched_fields)
+        return payload
+
+    def assistant_query(self, payload: dict) -> dict:
+        """Dispatch one explicit read-only retrieval operation.
+
+        This compatibility seam accepts operation names and typed fields rather
+        than classifying natural language. A future Assistant runtime can call
+        the same service methods directly.
+        """
+        if not isinstance(payload, dict):
+            raise AssistantRetrievalError("Assistant query must be a JSON object.")
+        operation = payload.get("operation")
+        if not isinstance(operation, str):
+            raise AssistantRetrievalError("Assistant operation is required.")
+
+        if operation == "list_actions":
+            result = self._retrieval.list_actions(
+                state=payload.get("state"),
+                due_before=self._date_bound(payload.get("due_before"), "due_before"),
+                due_after=self._date_bound(payload.get("due_after"), "due_after"),
+                limit=payload.get("limit"),
+            )
+            actions = [self._view(item.action, MAX_HISTORY_EVENTS) for item in result]
+            return {
+                "operation": operation,
+                "actions": actions,
+                "matches": actions,
+                "provenance": [self._provenance(ref) for item in result for ref in item.provenance],
+            }
+
+        if operation == "get_action":
+            result = self._retrieval.get_action(payload.get("action_id"))
+            action = self._view(result.action, MAX_HISTORY_EVENTS)
+            return {
+                "operation": operation,
+                "action": action,
+                "matches": [action],
+                "provenance": [self._provenance(ref) for ref in result.provenance],
+            }
+
+        if operation == "get_action_history":
+            result = self._retrieval.get_action_history(payload.get("action_id"))
+            return {
+                "operation": operation,
+                "actionId": result.action.action.action_id,
+                "history": [
+                    self._event(event, provenance)
+                    for event, provenance in zip(result.events, result.provenance)
+                ],
+                "provenance": [self._provenance(ref) for ref in result.provenance],
+            }
+
+        if operation == "get_conversation_timeline":
+            result = self._retrieval.get_conversation_timeline(
+                payload.get("conversation_id"),
+                limit=payload.get("limit"),
+            )
+            return {
+                "operation": operation,
+                "conversationId": result.conversation_id,
+                "timeline": [self._message(item) for item in result.messages],
+                "provenance": [self._provenance(ref) for ref in result.provenance],
+            }
+
+        if operation == "search_evidence":
+            result = self._retrieval.search_evidence(payload.get("query"), limit=payload.get("limit"))
+            evidence = [self._message(item) for item in result.hits]
+            matched_ids = {item.message_id for item in result.hits}
+            matched_conversations = {item.conversation_id for item in result.hits}
+            action_results = self._retrieval.list_actions(limit=50)
+            matches = [
+                self._view(item.action, MAX_HISTORY_EVENTS)
+                for item in action_results
+                if item.action.conversation_id in matched_conversations
+                or any(reference.reference_id in matched_ids for reference in item.action.supporting_evidence)
+            ]
+            return {
+                "operation": operation,
+                "query": result.query,
+                "evidence": evidence,
+                "matches": matches,
+                "summary": f"Found {len(evidence)} matching communication records.",
+                "provenance": [self._provenance(ref) for ref in result.provenance],
+            }
+
+        raise AssistantRetrievalError(f"Unsupported Assistant operation: {operation}.")
 
     # -- mutations (through the accepted human-correction boundary) --
     def complete(self, action_id: str) -> dict:
@@ -149,6 +339,34 @@ class _ActionApiHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?", 1)[0]
+        if path == "/api/assistant/query":
+            try:
+                content_length = int(self.headers.get("Content-Length", "0"))
+                if content_length < 0 or content_length > 64 * 1024:
+                    raise AssistantRetrievalError("Assistant query body is too large.")
+                raw = self.rfile.read(content_length)
+                payload = json.loads(raw.decode("utf-8")) if raw else None
+                response = self.app.assistant_query(payload)
+            except (UnknownActionError, UnknownConversationError) as exc:
+                self._send_error(404, str(exc))
+                return
+            except (
+                InvalidDateRangeError,
+                InvalidLifecycleStateError,
+                InvalidQueryError,
+                InvalidRetrievalLimitError,
+                AssistantRetrievalError,
+                json.JSONDecodeError,
+                UnicodeDecodeError,
+                ValueError,
+            ) as exc:
+                self._send_error(400, str(exc))
+                return
+            except Exception:
+                self._send_error(500, "Unable to retrieve Assistant context.")
+                return
+            self._send(200, response)
+            return
         match = re.fullmatch(r"/api/actions/([^/]+)/(complete|cancel)", path)
         if match is None:
             self._send_error(404, "Not found.")

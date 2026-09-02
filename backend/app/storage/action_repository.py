@@ -273,6 +273,43 @@ class ActionRepository:
         ).fetchall()
         return [self._row_to_action(row) for row in rows]
 
+    def list_actions(
+        self,
+        *,
+        state: ActionLifecycleState | None = None,
+        due_before: date | datetime | None = None,
+        due_after: date | datetime | None = None,
+        limit: int | None = None,
+    ) -> list[Action]:
+        """Read Actions with explicit lifecycle/deadline filters.
+
+        This is a read-only query seam for application services.  Callers are
+        responsible for validating user-facing limits and lifecycle values.
+        """
+        clauses = []
+        parameters: list[object] = []
+        if state is not None:
+            clauses.append("lifecycle_state = ?")
+            parameters.append(state.value if isinstance(state, ActionLifecycleState) else str(state))
+        if due_before is not None:
+            value, _precision = _serialize_due(due_before, "Action due_before")
+            clauses.append("due_at IS NOT NULL AND due_at <= ?")
+            parameters.append(value)
+        if due_after is not None:
+            value, _precision = _serialize_due(due_after, "Action due_after")
+            clauses.append("due_at IS NOT NULL AND due_at >= ?")
+            parameters.append(value)
+
+        statement = "SELECT * FROM actions"
+        if clauses:
+            statement += " WHERE " + " AND ".join(clauses)
+        statement += " ORDER BY (due_at IS NULL), due_at ASC, created_at ASC, action_id ASC"
+        if limit is not None:
+            statement += " LIMIT ?"
+            parameters.append(limit)
+        rows = self.connection.execute(statement, parameters).fetchall()
+        return [self._row_to_action(row) for row in rows]
+
     def update_action(self, action: Action) -> None:
         try:
             due_at, due_precision = _serialize_due(action.due_at, "Action due_at")
@@ -391,15 +428,17 @@ class ActionRepository:
         except (TypeError, ValueError) as exc:
             raise ActionPersistenceError("Persisted ActionEvent contains invalid domain data.") from exc
 
-    def list_action_events(self, action_id: str) -> list[ActionEvent]:
-        rows = self.connection.execute(
-            """
-            SELECT * FROM action_events
-            WHERE action_id = ?
-            ORDER BY occurred_at, event_id
-            """,
-            (str(action_id),),
-        ).fetchall()
+    def list_action_events(self, action_id: str, *, limit: int | None = None) -> list[ActionEvent]:
+        statement = (
+            "SELECT * FROM action_events "
+            "WHERE action_id = ? "
+            "ORDER BY occurred_at, event_id"
+        )
+        parameters: list[object] = [str(action_id)]
+        if limit is not None:
+            statement += " LIMIT ?"
+            parameters.append(limit)
+        rows = self.connection.execute(statement, parameters).fetchall()
         return [self._row_to_event(row) for row in rows]
 
     def create_action_with_event(self, action: Action, event: ActionEvent) -> None:

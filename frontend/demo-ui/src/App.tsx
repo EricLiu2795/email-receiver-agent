@@ -139,6 +139,7 @@ export function App({ dataSource = resolveDefaultSource(), initialConcept = 'ass
     loading,
     error,
     onRetry: () => void load(),
+    queryAssistant: dataSource.queryAssistant,
   }
 
   /** The selected snapshot publishes Assistant plus the legacy board fallback.

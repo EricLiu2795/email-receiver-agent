@@ -252,6 +252,66 @@ class SQLiteStore:
             messages=messages,
         )
 
+    def list_conversation_messages(
+        self,
+        conversation_id: str,
+        *,
+        limit: int,
+    ) -> list[NormalizedEmail] | None:
+        """Return a bounded chronological message slice, or ``None`` if unknown."""
+        connection = self._require_connection()
+        if connection.execute(
+            "SELECT 1 FROM conversations WHERE conversation_id = ?",
+            (conversation_id,),
+        ).fetchone() is None:
+            return None
+        rows = connection.execute(
+            """
+            SELECT e.*
+            FROM conversation_memberships m
+            JOIN emails e ON e.email_key = m.email_key
+            WHERE m.conversation_id = ?
+            ORDER BY e.received_at ASC, e.email_key ASC
+            LIMIT ?
+            """,
+            (conversation_id, limit),
+        ).fetchall()
+        return [self._email_from_row(row) for row in rows]
+
+    def search_emails(
+        self,
+        query: str,
+        *,
+        limit: int,
+    ) -> list[tuple[NormalizedEmail, str | None]]:
+        """Search persisted normalized email fields and return bounded matches.
+
+        The query is treated as a literal substring.  Conversation membership
+        is returned alongside each message so higher layers never need raw SQL.
+        """
+        connection = self._require_connection()
+        if not isinstance(query, str) or not query.strip():
+            return []
+        escaped = query.casefold().strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        pattern = f"%{escaped}%"
+        rows = connection.execute(
+            """
+            SELECT e.*, m.conversation_id
+            FROM emails e
+            LEFT JOIN conversation_memberships m ON m.email_key = e.email_key
+            WHERE LOWER(COALESCE(e.subject, '')) LIKE ? ESCAPE '\\'
+               OR LOWER(COALESCE(e.body, '')) LIKE ? ESCAPE '\\'
+               OR LOWER(COALESCE(e.from_name, '')) LIKE ? ESCAPE '\\'
+               OR LOWER(COALESCE(e.from_email, '')) LIKE ? ESCAPE '\\'
+               OR LOWER(COALESCE(e.recipients_json, '')) LIKE ? ESCAPE '\\'
+               OR LOWER(COALESCE(e.direction, '')) LIKE ? ESCAPE '\\'
+            ORDER BY e.received_at ASC, e.email_key ASC
+            LIMIT ?
+            """,
+            (pattern, pattern, pattern, pattern, pattern, pattern, limit),
+        ).fetchall()
+        return [(self._email_from_row(row), row["conversation_id"]) for row in rows]
+
     def conversation_id_for_email(self, email: NormalizedEmail) -> str | None:
         connection = self._require_connection()
         row = connection.execute(

@@ -11,6 +11,7 @@
  */
 import type { ActionDataSource } from '../domain/ActionDataSource'
 import type { ActionStatus, ActionView } from './../domain/actionView'
+import type { AssistantQueryRequest, AssistantQueryResult } from '../domain/assistantQuery'
 
 /** Empty base = same-origin through the Vite proxy; override with an absolute URL. */
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? ''
@@ -51,6 +52,47 @@ export class ApiActionDataSource implements ActionDataSource {
       method: 'POST',
     })
   }
+
+  async queryAssistant(queryRequest: AssistantQueryRequest): Promise<AssistantQueryResult> {
+    try {
+      const data = await request<AssistantApiResponse>('/api/assistant/query', {
+        method: 'POST',
+        body: JSON.stringify(queryRequest),
+      })
+      const matches = data.matches ?? data.actions ?? []
+      return {
+        matches,
+        summary: data.summary ?? (matches.length > 0 ? `Found ${matches.length} matching Actions.` : 'No matching Actions found.'),
+        kind: queryRequest.operation === 'list_actions' && queryRequest.state === 'waiting_for_other_party'
+          ? 'waiting'
+          : queryRequest.operation === 'list_actions' && queryRequest.state === 'needs_user_action'
+            ? 'needs-today'
+            : queryRequest.operation === 'list_actions' && queryRequest.due_after !== undefined && queryRequest.due_before !== undefined
+              ? 'due-soon'
+            : queryRequest.operation === 'search_evidence'
+              ? (matches.length > 0 ? 'free-text' : 'no-match')
+              : (matches.length > 0 ? 'free-text' : 'no-match'),
+        operation: queryRequest.operation,
+        provenance: data.provenance,
+        evidence: data.evidence,
+        history: data.history,
+        timeline: data.timeline,
+      }
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err)
+      throw new Error('Assistant retrieval failed â€” ' + detail)
+    }
+  }
+}
+
+interface AssistantApiResponse {
+  matches?: ActionView[]
+  actions?: ActionView[]
+  summary?: string
+  provenance?: AssistantQueryResult['provenance']
+  evidence?: unknown[]
+  history?: unknown[]
+  timeline?: unknown[]
 }
 
 /** Shared instance for the demo app when VITE_ACTION_SOURCE=api (default). */
