@@ -96,6 +96,9 @@ LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai").strip().lower()
 LLM_MODEL_ID = os.getenv("LLM_MODEL_ID", "structured-model").strip()
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 OPENAI_MODEL_ID = os.getenv("OPENAI_MODEL_ID")
+# The conversational Assistant has its own model choice; classification defaults
+# remain independent. Credentials are validated only for an agent request.
+OPENAI_ASSISTANT_MODEL = os.getenv("OPENAI_ASSISTANT_MODEL", "gpt-5.6-sol").strip()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL_ID = os.getenv("GEMINI_MODEL_ID")
 MOONSHOT_API_KEY = os.getenv("MOONSHOT_API_KEY")

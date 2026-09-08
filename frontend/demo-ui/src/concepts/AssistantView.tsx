@@ -1,11 +1,6 @@
 /**
- * UI Concept C — "Assistant + Visible State".
- *
- * Mental model: a deterministic Assistant workspace that can search and
- * summarize the user's tracked Actions. There is no LLM persona or invented
- * answer: mock mode uses the pure `answerQuery` fallback, while API mode calls
- * the explicit read-only retrieval seam. The side panel makes the agent's
- * state visible at all times; clicking any item opens shared detail.
+ * Assistant workspace with visible durable state. API mode dispatches commands
+ * or GPT questions; mock mode offers local commands and literal fixture search.
  */
 import { useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
@@ -17,39 +12,13 @@ import './assistant.css'
 
 export type { AssistantQueryResult }
 
-const NEEDS_PATTERNS = [
-  'what needs me today',
-  'what needs me',
-  'needs me today',
-  'needs me',
-  'need my action',
-  'needs my attention',
-  'needs my action today',
-]
-const WAITING_PATTERNS = ['what am i waiting on', 'waiting on', 'am i waiting']
-const DUE_SOON_PATTERNS = ["what's due soon", 'whats due soon', 'due soon', "what's due", 'due']
-
-const NORMALIZE_ALLOWED = "abcdefghijklmnopqrstuvwxyz0123456789 '"
-
-function normalize(text: string): string {
-  // Regex-free on purpose: keeps this pure/deterministic across repeated calls
-  // (no shared RegExp object state).
-  const lowered = text.toLowerCase()
-  let spaced = ''
-  for (const ch of lowered) {
-    spaced += NORMALIZE_ALLOWED.includes(ch) ? ch : ' '
-  }
-  return spaced.split(' ').filter(Boolean).join(' ')
-}
-
 /** True when deadline is today or later and within the next 7 days. */
 function dueWithinSevenDays(action: ActionView): boolean {
   if (!action.deadline) return false
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const today = new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00Z')
   const end = new Date(today)
-  end.setDate(end.getDate() + 7)
-  const due = new Date(action.deadline + 'T00:00:00')
+  end.setUTCDate(end.getUTCDate() + 7)
+  const due = new Date(action.deadline + 'T00:00:00Z')
   return due >= today && due <= end
 }
 
@@ -63,20 +32,23 @@ function freeTextMatch(action: ActionView, query: string): boolean {
 }
 
 /**
- * Deterministic local query answering. Pure: same inputs -> same output,
- * no network, no model. Grammar:
- *   needs-today : "what needs me (today)?" / "needs my attention"
- *   waiting     : "what am I waiting on?" / "waiting on"
- *   due-soon    : "what's due soon?" / "due" -> deadline within 7 days
- *   free-text   : substring across goal + party + subject + excerpt
- *   no-match    : anything else -> empty matches
+ * Offline fixture commands and literal search. This does not interpret natural
+ * language. The UI labels this mode explicitly; no API/model is called.
  */
 export function answerQuery(actions: ActionView[], query: string): AssistantQueryResult {
-  const q = normalize(query)
+  const q = query.trim()
+  const command = q.split(/\s+/, 1)[0].toLowerCase()
+  const argument = q.slice(command.length).trim()
   const active = actions.filter(
     (a) => a.status === 'needs_user_action' || a.status === 'waiting_for_other_party',
   )
-  if (q && NEEDS_PATTERNS.some((p) => q.includes(p))) {
+  if (q.startsWith('/') && ((command !== '/search' && argument) ||
+      !['/today', '/waiting', '/due', '/completed', '/search'].includes(command) ||
+      (command === '/search' && !argument))) {
+    return { matches: [], kind: 'no-match', mode: 'mock', summary:
+      'Supported commands: /today, /waiting, /due, /completed, /search <query>.' }
+  }
+  if (command === '/today') {
     const matches = active.filter((a) => a.status === 'needs_user_action')
     return {
       matches,
@@ -84,7 +56,7 @@ export function answerQuery(actions: ActionView[], query: string): AssistantQuer
       summary: `Based on ${actions.length} tracked Actions, ${matches.length} currently need your action.`,
     }
   }
-  if (q && WAITING_PATTERNS.some((p) => q.includes(p))) {
+  if (command === '/waiting') {
     const matches = active.filter((a) => a.status === 'waiting_for_other_party')
     return {
       matches,
@@ -92,7 +64,7 @@ export function answerQuery(actions: ActionView[], query: string): AssistantQuer
       summary: `Based on ${actions.length} tracked Actions, you are waiting on ${matches.length}.`,
     }
   }
-  if (q && DUE_SOON_PATTERNS.some((p) => q.includes(p))) {
+  if (command === '/due') {
     const matches = active.filter(dueWithinSevenDays).sort(byDeadline)
     return {
       matches,
@@ -100,8 +72,12 @@ export function answerQuery(actions: ActionView[], query: string): AssistantQuer
       summary: `Based on ${actions.length} tracked Actions, ${matches.length} are due within 7 days.`,
     }
   }
+  if (command === '/completed') {
+    const matches = actions.filter((a) => a.status === 'completed')
+    return { matches, kind: 'free-text', summary: `${matches.length} completed fixture Actions.` }
+  }
   if (q) {
-    const matches = active.filter((a) => freeTextMatch(a, q))
+    const matches = actions.filter((a) => freeTextMatch(a, command === '/search' ? argument : q))
     return {
       matches,
       kind: matches.length > 0 ? 'free-text' : 'no-match',
@@ -130,31 +106,18 @@ interface Message {
 const INTRO_TEXT =
   'I can search and summarize your tracked Actions. Answers use the same Action state and recorded evidence shown in this workspace.'
 
-function localDateOffset(days: number): string {
-  const value = new Date()
-  value.setDate(value.getDate() + days)
-  const year = value.getFullYear()
-  const month = String(value.getMonth() + 1).padStart(2, '0')
-  const day = String(value.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
-}
-
 const SUGGESTED_QUERIES = [
   {
     label: 'What needs me today?',
-    request: { operation: 'list_actions', state: 'needs_user_action' } satisfies AssistantQueryRequest,
+    request: { query: '/today' } satisfies AssistantQueryRequest,
   },
   {
     label: 'What am I waiting on?',
-    request: { operation: 'list_actions', state: 'waiting_for_other_party' } satisfies AssistantQueryRequest,
+    request: { query: '/waiting' } satisfies AssistantQueryRequest,
   },
   {
     label: "What's due soon?",
-    request: {
-      operation: 'list_actions',
-      due_after: localDateOffset(0),
-      due_before: localDateOffset(7),
-    } satisfies AssistantQueryRequest,
+    request: { query: '/due' } satisfies AssistantQueryRequest,
   },
 ]
 
@@ -205,8 +168,9 @@ export function AssistantView({
     [actions],
   )
   const selected = useMemo(
-    () => actions.find((a) => a.id === selectedId) ?? null,
-    [actions, selectedId],
+    () => actions.find((a) => a.id === selectedId) ??
+      messages.flatMap((m) => m.result?.matches ?? []).find((a) => a.id === selectedId) ?? null,
+    [actions, selectedId, messages],
   )
 
   function ask(query: string, request?: AssistantQueryRequest) {
@@ -219,12 +183,15 @@ export function AssistantView({
     setDraft('')
     setQueryError(null)
     if (queryAssistant === undefined) {
-      const result = answerQuery(actions, trimmed)
+      const result = { ...answerQuery(actions, request?.query ?? trimmed), mode: 'mock' as const }
       setMessages((prev) => [...prev, { id: nextId.current++, role: 'system', result }])
       return
     }
     setQuerying(true)
-    const retrievalRequest = request ?? ({ operation: 'search_evidence', query: trimmed } satisfies AssistantQueryRequest)
+    const priorQuestions = messages.filter((m) => m.role === 'user' && m.text).slice(-6).map((m) => m.text!)
+    const retrievalRequest = request ?? ({ query: trimmed,
+      ...(priorQuestions.length ? { previous_queries: priorQuestions } : {}),
+    } satisfies AssistantQueryRequest)
     void queryAssistant(retrievalRequest)
       .then((result) => {
         setMessages((prev) => [...prev, { id: nextId.current++, role: 'system', result }])
@@ -273,11 +240,34 @@ export function AssistantView({
         <ol className="assistant-transcript">
           {messages.map((message) => (
             <li key={message.id} className={'assistant-message assistant-' + message.role}>
-              <span className="assistant-role">{message.role === 'user' ? 'You' : 'System'}</span>
+              <span className="assistant-role">{message.role === 'user' ? 'You' : message.id === 0 ? 'System' : 'Assistant'}</span>
               {message.text ? <p className="assistant-text">{message.text}</p> : null}
+              {message.id === 0 ? <p className="assistant-text">
+                {queryAssistant ? 'Questions use OpenAI with retrieved evidence. Slash commands run locally.' :
+                  'Mock demo: use the chips, slash commands, or literal search. No model is connected.'}
+              </p> : null}
               {message.result ? (
                 <div className="assistant-answer">
-                  <p className="assistant-summary">{message.result.summary}</p>
+                  {message.result.mode ? <small>{message.result.mode === 'mock' ? 'Mock data · local search' :
+                    message.result.mode === 'command' ? 'Command · no model call' : 'Assistant · retrieved evidence'}</small> : null}
+                  <p className="assistant-summary" style={{ whiteSpace: 'pre-wrap' }}>{message.result.summary}</p>
+                  {message.result.error ? <p role="status">{message.result.error.message}</p> : null}
+                  {(message.result.provenance?.length ?? 0) > 0 ? (
+                    <details className="assistant-sources">
+                      <summary>Sources ({message.result.provenance!.length})</summary>
+                      <p>Retrieved context; excerpts may be incomplete.</p>
+                      {message.result.provenance!.map((source) => (
+                        <blockquote className="assistant-quote" key={source.sourceType + ':' + source.sourceId}>
+                          <cite>{source.label ?? source.sourceType}{source.direction ? ` · ${source.direction}` : ''}
+                            {source.timestamp ? ` · ${formatTimestamp(source.timestamp)}` : ''}</cite>
+                          {source.excerpt ? <p>{source.excerpt}</p> : null}
+                          <small>{source.sourceType}: {source.sourceId}
+                            {source.actionId ? ` · Action: ${source.actionId}` : ''}
+                            {source.conversationId ? ` · Conversation: ${source.conversationId}` : ''}</small>
+                        </blockquote>
+                      ))}
+                    </details>
+                  ) : null}
                   {message.result.matches.length > 0 ? (
                     <div className="assistant-cards">
                       {message.result.matches.map(renderActionCard)}
@@ -393,6 +383,7 @@ export function AssistantView({
             aria-label="Search your tracked Actions"
             placeholder="Search your tracked Actions…"
             value={draft}
+            maxLength={2000}
             disabled={loading || querying}
             onChange={(event) => setDraft(event.target.value)}
           />

@@ -86,4 +86,16 @@ describe('ApiActionDataSource', () => {
     const source = new ApiActionDataSource()
     expect(source.persistedStatuses).toEqual(['completed', 'cancelled'])
   })
+
+  it('passes normal questions unchanged and preserves answer, mode, and sources', async () => {
+    const provenance = [{ sourceType: 'email', sourceId: 'email-1', excerpt: 'Thursday works.' }]
+    stubResponse(true, { answer: 'A matching outbound reply was found.', mode: 'agent', provenance, error: null })
+    const result = await new ApiActionDataSource().queryAssistant({ query: 'Did I reply to Professor Li?' })
+    expect(result.summary).toBe('A matching outbound reply was found.')
+    expect(result.mode).toBe('agent')
+    expect(result.provenance).toEqual(provenance)
+    expect(JSON.parse((globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls[0][1].body)).toEqual({
+      query: 'Did I reply to Professor Li?',
+    })
+  })
 })

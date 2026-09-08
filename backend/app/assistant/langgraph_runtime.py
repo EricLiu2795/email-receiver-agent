@@ -1,9 +1,8 @@
-"""Minimal LangGraph runtime spike for the Personal Action Assistant.
+"""Bounded LangGraph runtime for the Personal Action Assistant.
 
 This module owns orchestration only. The caller injects a chat model, while
 read-only tools are supplied by ``AssistantReadOnlyToolset``. No provider is
-constructed or called at import time, and no production UI path uses this
-runtime yet.
+constructed or called at import time.
 """
 
 from __future__ import annotations
@@ -11,13 +10,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Protocol, Sequence
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_core.tools import BaseTool
 from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 
 DEFAULT_MAX_MODEL_TURNS = 6
+MAX_TOOL_CALLS_PER_TURN = 4
 SAFETY_BOUND_MESSAGE = (
     "I stopped after the Assistant's safety limit. The available read-only "
     "context may be incomplete; please narrow the question and try again."
@@ -70,7 +70,8 @@ def build_assistant_graph(
         next_turn = turns + 1
         # Never leave the graph ending on an unexecuted tool call when the
         # safety budget is exhausted. Return a bounded user-facing response.
-        if next_turn >= max_model_turns and _has_tool_calls(response):
+        if ((next_turn >= max_model_turns and _has_tool_calls(response))
+                or len(getattr(response, "tool_calls", [])) > MAX_TOOL_CALLS_PER_TURN):
             response = AIMessage(content=SAFETY_BOUND_MESSAGE)
         return {"messages": [response], "model_turns": next_turn}
 
@@ -94,6 +95,7 @@ class AssistantLangGraphRuntime:
 
     graph: Any
     max_model_turns: int
+    system_instruction: str = ""
 
     @classmethod
     def create(
@@ -102,16 +104,27 @@ class AssistantLangGraphRuntime:
         tools: Sequence[BaseTool],
         *,
         max_model_turns: int = DEFAULT_MAX_MODEL_TURNS,
+        system_instruction: str = "",
     ) -> "AssistantLangGraphRuntime":
         bound = _validate_max_turns(max_model_turns)
-        return cls(build_assistant_graph(model, tools, max_model_turns=bound), bound)
+        return cls(build_assistant_graph(model, tools, max_model_turns=bound), bound, system_instruction)
 
-    def invoke(self, question: str) -> dict[str, Any]:
+    def invoke(self, question: str, *, previous_queries: Sequence[str] = ()) -> dict[str, Any]:
         if not isinstance(question, str) or not question.strip():
             raise ValueError("question must be non-empty text.")
+        if len(previous_queries) > 6 or any(
+            not isinstance(item, str) or not item.strip() or len(item) > 2000
+            for item in previous_queries
+        ):
+            raise ValueError("At most six prior questions of 2000 characters are supported.")
+        messages: list[BaseMessage] = []
+        if self.system_instruction:
+            messages.append(SystemMessage(content=self.system_instruction))
+        messages.extend(HumanMessage(content=item) for item in previous_queries)
+        messages.append(HumanMessage(content=question.strip()))
         return self.graph.invoke(
-            {"messages": [HumanMessage(content=question.strip())], "model_turns": 0},
-            config={"recursion_limit": self.max_model_turns * 2 + 2},
+            {"messages": messages, "model_turns": 0},
+            config={"recursion_limit": self.max_model_turns * 2 + 2, "callbacks": []},
         )
 
 

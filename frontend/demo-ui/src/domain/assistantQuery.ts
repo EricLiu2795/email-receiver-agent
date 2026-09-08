@@ -9,13 +9,14 @@ export type AssistantOperation =
   | 'get_conversation_timeline'
 
 export interface AssistantQueryRequest {
-  operation: AssistantOperation
+  operation?: AssistantOperation
   state?: ActionStatus
   due_before?: string
   due_after?: string
   action_id?: string
   conversation_id?: string
   query?: string
+  previous_queries?: string[]
   limit?: number
 }
 
@@ -26,11 +27,16 @@ export interface AssistantProvenanceReference {
   actionId?: string | null
   conversationId?: string | null
   actionEventId?: string | null
+  label?: string
+  excerpt?: string
+  direction?: 'inbound' | 'outbound' | null
 }
 
 export interface AssistantQueryResult {
   matches: ActionView[]
   summary: string
+  mode?: 'command' | 'agent' | 'mock'
+  error?: { code: string; message: string } | null
   kind: 'needs-today' | 'waiting' | 'due-soon' | 'free-text' | 'no-match'
   operation?: AssistantOperation
   provenance?: AssistantProvenanceReference[]

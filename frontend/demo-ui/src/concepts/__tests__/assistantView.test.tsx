@@ -173,19 +173,19 @@ const fixtures: ActionView[] = [
 
 describe('answerQuery — deterministic local filtering', () => {
   it('matches needs-today queries to needs_user_action actions only', () => {
-    const result = answerQuery(fixtures, 'What needs me today?')
+    const result = answerQuery(fixtures, '/today')
     expect(result.kind).toBe('needs-today')
     expect(result.matches.map((a) => a.id).sort()).toEqual(['a-due-soon-only', 'a-far-deadline', 'a-far-future', 'a-needs'])
   })
 
   it('matches waiting queries to waiting_for_other_party actions', () => {
-    const result = answerQuery(fixtures, 'What am I waiting on?')
+    const result = answerQuery(fixtures, '/waiting')
     expect(result.kind).toBe('waiting')
     expect(result.matches.map((a) => a.id)).toEqual(['a-waiting'])
   })
 
   it('matches due-soon queries to deadlines within 7 days only', () => {
-    const result = answerQuery(fixtures, "What's due soon?")
+    const result = answerQuery(fixtures, '/due')
     expect(result.kind).toBe('due-soon')
     expect(result.matches.map((a) => a.id)).toEqual(['a-needs', 'a-due-soon-only'])
   })
@@ -218,6 +218,62 @@ function baseProps() {
 }
 
 describe('AssistantView transcript', () => {
+  it('renders grounded prose and safe expandable sources without interpreting HTML', async () => {
+    const props = {
+      ...baseProps(),
+      queryAssistant: vi.fn(async () => ({
+        matches: [], kind: 'free-text' as const, mode: 'agent' as const,
+        summary: 'The retrieved outbound message confirms Thursday.',
+        provenance: [{ sourceType: 'email' as const, sourceId: 'reply-1',
+          conversationId: 'conv-1', timestamp: '2026-09-08T12:00:00Z',
+          label: 'Professor Li', direction: 'outbound' as const,
+          excerpt: '<script>bad()</script> Thursday works.' }],
+      })),
+    }
+    const { container, unmount } = render(<AssistantView {...props} />)
+    submitQuery(container, 'Did I reply to Professor Li?')
+    await act(async () => {})
+    expect(container.textContent).toContain('The retrieved outbound message confirms Thursday.')
+    const sources = container.querySelector('details.assistant-sources')
+    expect(sources?.textContent).toContain('Sources (1)')
+    expect(sources?.textContent).toContain('reply-1')
+    expect(sources?.textContent).toContain('conv-1')
+    expect(sources?.textContent).toContain('outbound')
+    expect(sources?.textContent).toContain('<script>bad()</script>')
+    expect(container.querySelector('script')).toBeNull()
+    submitQuery(container, 'What did I say?')
+    await act(async () => {})
+    expect(props.queryAssistant).toHaveBeenLastCalledWith({ query: 'What did I say?',
+      previous_queries: ['Did I reply to Professor Li?'] })
+    expect(container.querySelector('[aria-label="Visible state panel"]')).not.toBeNull()
+    unmount()
+  })
+
+  it('shows bounded API error information alongside an honest answer', async () => {
+    const props = { ...baseProps(), queryAssistant: vi.fn(async () => ({
+      matches: [], kind: 'no-match' as const, mode: 'agent' as const,
+      summary: 'I could not retrieve enough evidence.',
+      error: { code: 'incomplete_retrieval', message: 'Some evidence could not be retrieved.' },
+    })) }
+    const { container, unmount } = render(<AssistantView {...props} />)
+    submitQuery(container, 'Explain the missing reply')
+    await act(async () => {})
+    expect(container.querySelector('[role="status"]')?.textContent).toContain('Some evidence')
+    expect(container.textContent).toContain('I could not retrieve enough evidence.')
+    unmount()
+  })
+
+  it('mock chips work without a backend and plain text is only literal search', () => {
+    const { container, unmount } = render(<AssistantView {...baseProps()} />)
+    click(container.querySelectorAll('.assistant-chip-button')[1])
+    expect(container.textContent).toContain('Mock data · local search')
+    expect(container.querySelector('.assistant-answer')?.textContent).toContain('you are waiting on 1')
+    expect(answerQuery(fixtures, 'What am I waiting on?').matches).toEqual([])
+    expect(answerQuery(fixtures, '/search lease').matches[0].id).toBe('a-needs')
+    expect(answerQuery(fixtures, '/update').summary).toContain('Supported commands:')
+    unmount()
+  })
+
   it('uses the explicit retrieval seam when one is provided', async () => {
     const props = {
       ...baseProps(),
@@ -232,14 +288,13 @@ describe('AssistantView transcript', () => {
     submitQuery(container, 'What am I waiting on?')
     await act(async () => {})
     expect(props.queryAssistant).toHaveBeenCalledWith({
-      operation: 'search_evidence',
       query: 'What am I waiting on?',
     })
     expect(container.textContent).toContain('Found one waiting Action.')
     unmount()
   })
 
-  it('maps a suggestion chip to a typed retrieval operation', async () => {
+  it('maps suggestion chips to deterministic slash commands', async () => {
     const props = {
       ...baseProps(),
       queryAssistant: vi.fn(async () => ({
@@ -250,12 +305,12 @@ describe('AssistantView transcript', () => {
       })),
     }
     const { container, unmount } = render(<AssistantView {...props} />)
-    click(container.querySelector('.assistant-chip-button') as Element)
-    await act(async () => {})
-    expect(props.queryAssistant).toHaveBeenCalledWith({
-      operation: 'list_actions',
-      state: 'needs_user_action',
-    })
+    const chips = [...container.querySelectorAll('.assistant-chip-button')]
+    for (const [index, command] of ['/today', '/waiting', '/due'].entries()) {
+      click(chips[index])
+      await act(async () => {})
+      expect(props.queryAssistant).toHaveBeenLastCalledWith({ query: command })
+    }
     unmount()
   })
 
@@ -277,7 +332,7 @@ describe('AssistantView transcript', () => {
   it('asks and renders an answer with compact clickable cards stating basis', () => {
     const props = baseProps()
     const { container, unmount } = render(<AssistantView {...props} />)
-    submitQuery(container, 'What am I waiting on?')
+    submitQuery(container, '/waiting')
 
     const answers = [...container.querySelectorAll('.assistant-answer')]
     expect(answers.length).toBe(1)

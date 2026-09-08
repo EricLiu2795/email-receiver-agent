@@ -62,7 +62,9 @@ export class ApiActionDataSource implements ActionDataSource {
       const matches = data.matches ?? data.actions ?? []
       return {
         matches,
-        summary: data.summary ?? (matches.length > 0 ? `Found ${matches.length} matching Actions.` : 'No matching Actions found.'),
+        summary: data.answer ?? data.summary ?? (matches.length > 0 ? `Found ${matches.length} matching Actions.` : 'No matching Actions found.'),
+        mode: data.mode,
+        error: data.error,
         kind: queryRequest.operation === 'list_actions' && queryRequest.state === 'waiting_for_other_party'
           ? 'waiting'
           : queryRequest.operation === 'list_actions' && queryRequest.state === 'needs_user_action'
@@ -86,6 +88,9 @@ export class ApiActionDataSource implements ActionDataSource {
 }
 
 interface AssistantApiResponse {
+  answer?: string
+  mode?: 'command' | 'agent'
+  error?: { code: string; message: string } | null
   matches?: ActionView[]
   actions?: ActionView[]
   summary?: string

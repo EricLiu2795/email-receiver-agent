@@ -11,7 +11,7 @@ Endpoints:
     GET  /api/actions/{id}                one Action (detail + evidence)
     POST /api/actions/{id}/complete       mark Done (user override)
     POST /api/actions/{id}/cancel         cancel (user override)
-    POST /api/assistant/query             bounded deterministic retrieval
+    POST /api/assistant/query             slash commands or grounded GPT answers
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ from pathlib import Path
 import re
 
 from api.action_view import ActionViewMapper
+from assistant.service import AssistantService, create_assistant_model
 from assistant.retrieval import (
     AssistantRetrievalError,
     AssistantRetrievalService,
@@ -52,10 +53,11 @@ EXCERPT_CHARS = 300
 class PersonalActionApiApp:
     """Testable API application: reads via repository, mutations via the service."""
 
-    def __init__(self, db_path: str | Path):
+    def __init__(self, db_path: str | Path, *, assistant_model_factory=create_assistant_model):
         self.db_path = Path(db_path)
         self._service = PersonalActionService(self.db_path)
         self._retrieval = AssistantRetrievalService(self.db_path)
+        self._assistant = AssistantService(self._retrieval, model_factory=assistant_model_factory)
         self._mapper = ActionViewMapper(self._message_meta)
 
     # -- evidence enrichment (backend-internal; never exposes a raw full body) --
@@ -192,14 +194,16 @@ class PersonalActionApiApp:
         return payload
 
     def assistant_query(self, payload: dict) -> dict:
-        """Dispatch one explicit read-only retrieval operation.
-
-        This compatibility seam accepts operation names and typed fields rather
-        than classifying natural language. A future Assistant runtime can call
-        the same service methods directly.
-        """
+        """Dispatch commands/text; retain explicit operations for existing clients."""
         if not isinstance(payload, dict):
             raise AssistantRetrievalError("Assistant query must be a JSON object.")
+        if "operation" not in payload:
+            result = self._assistant.query(payload.get("query"), previous_queries=payload.get("previous_queries"))
+            result["matches"] = [
+                self._view(self._retrieval.get_action(action_id).action, MAX_HISTORY_EVENTS)
+                for action_id in result["metadata"].get("action_ids", [])
+            ]
+            return result
         operation = payload.get("operation")
         if not isinstance(operation, str):
             raise AssistantRetrievalError("Assistant operation is required.")

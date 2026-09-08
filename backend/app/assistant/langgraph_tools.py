@@ -110,7 +110,22 @@ def _message(message: RetrievedMessage) -> dict[str, Any]:
 
 
 def _encode(payload: dict[str, Any]) -> str:
-    return json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    # Bound descriptive fields as well as message bodies; preserve source IDs.
+    text_fields = {"goal", "resolution_description", "reason", "reason_code",
+                   "subject", "excerpt", "sender_name", "sender_email"}
+
+    def bound(value, field=""):
+        if isinstance(value, str) and field in text_fields:
+            return value[:300]
+        if isinstance(value, dict):
+            return {key: bound(item, key) for key, item in value.items()}
+        if isinstance(value, list):
+            if field in {"supporting_evidence", "recipients"}:
+                value = value[:20]
+            return [bound(item, field) for item in value]
+        return value
+
+    return json.dumps(bound(payload), ensure_ascii=False, sort_keys=True)
 
 
 def _error_code(error: AssistantRetrievalError) -> str:
@@ -165,7 +180,10 @@ class AssistantReadOnlyToolset:
             due_after: str | None = None,
             limit: int | None = None,
         ) -> str:
-            """List bounded durable Actions by lifecycle state and due-date bounds."""
+            """List durable Actions; states are needs_user_action,
+            waiting_for_other_party, completed, cancelled. ISO due bounds are
+            inclusive. Default 10, maximum 50. Lists may be incomplete.
+            """
             return _safe_call(
                 "list_actions",
                 lambda: {
@@ -175,7 +193,7 @@ class AssistantReadOnlyToolset:
                             state=state,
                             due_before=_parse_date_bound(due_before, "due_before"),
                             due_after=_parse_date_bound(due_after, "due_after"),
-                            limit=limit,
+                            limit=10 if limit is None else limit,
                         )
                     ]
                 },
@@ -188,24 +206,30 @@ class AssistantReadOnlyToolset:
 
         @tool("get_action_history")
         def get_action_history(action_id: str) -> str:
-            """Get bounded ordered ActionEvent history for one Action."""
+            """Get current Action and up to 20 ordered recorded events.
+            History may be incomplete; use recorded reasons, never invent them.
+            """
 
             def retrieve() -> dict[str, Any]:
                 result: RetrievedActionHistory = service.get_action_history(action_id)
                 return {
                     "action": _action(result.action),
-                    "events": [_event(event, reference) for event, reference in zip(result.events, result.provenance)],
-                    "provenance": [_provenance(item) for item in result.provenance],
+                    "events": [_event(event, reference) for event, reference in zip(result.events[:20], result.provenance[:20])],
+                    "provenance": [_provenance(item) for item in result.provenance[:20]],
+                    "history_may_be_incomplete": len(result.events) >= 20,
                 }
 
             return _safe_call("get_action_history", retrieve)
 
         @tool("search_evidence")
         def search_evidence(query: str, limit: int | None = None) -> str:
-            """Search bounded normalized communication evidence lexically."""
+            """Literal substring search of subject/body/sender/recipients/direction.
+            Use a short name or phrase, not a whole question. Default 5, max 50.
+            Empty results do not prove absence. Follow hits with a timeline.
+            """
 
             def retrieve() -> dict[str, Any]:
-                result: EvidenceSearchResult = service.search_evidence(query, limit=limit)
+                result: EvidenceSearchResult = service.search_evidence(query, limit=5 if limit is None else limit)
                 return {
                     "query": result.query,
                     "hits": [_message(item) for item in result.hits],
@@ -216,17 +240,21 @@ class AssistantReadOnlyToolset:
 
         @tool("get_conversation_timeline")
         def get_conversation_timeline(conversation_id: str, limit: int | None = None) -> str:
-            """Get a bounded chronological timeline of normalized messages."""
+            """Get chronological messages with inbound/outbound direction.
+            Default 20, maximum 100. The prefix and 300-character excerpts may
+            omit later replies. Never infer 'never replied' from missing data.
+            """
 
             def retrieve() -> dict[str, Any]:
                 result: ConversationTimelineResult = service.get_conversation_timeline(
                     conversation_id,
-                    limit=limit,
+                    limit=20 if limit is None else limit,
                 )
                 return {
                     "conversation_id": result.conversation_id,
                     "messages": [_message(item) for item in result.messages],
                     "provenance": [_provenance(item) for item in result.provenance],
+                    "timeline_may_be_incomplete": len(result.messages) >= (20 if limit is None else limit),
                 }
 
             return _safe_call("get_conversation_timeline", retrieve)
