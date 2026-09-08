@@ -6,3 +6,6 @@ msal
 requests
 google-genai
 openai
+langgraph==1.2.11
+langchain-core==1.6.2
+langchain-openai==1.6.1

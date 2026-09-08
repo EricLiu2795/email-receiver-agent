@@ -1,5 +1,16 @@
 """Application-layer Assistant capabilities."""
 
+from assistant.langgraph_runtime import (
+    AssistantGraphState,
+    AssistantLangGraphRuntime,
+    DEFAULT_MAX_MODEL_TURNS,
+    SAFETY_BOUND_MESSAGE,
+    ToolCallingChatModel,
+    build_assistant_graph,
+    create_openai_compatible_chat_model,
+)
+from assistant.langgraph_tools import AssistantReadOnlyToolset
+
 from assistant.retrieval import (
     AssistantRetrievalError,
     AssistantRetrievalService,
@@ -27,6 +38,9 @@ from assistant.retrieval import (
 __all__ = [
     "AssistantRetrievalError",
     "AssistantRetrievalService",
+    "AssistantGraphState",
+    "AssistantLangGraphRuntime",
+    "AssistantReadOnlyToolset",
     "ConversationTimelineResult",
     "EvidenceSearchHit",
     "EvidenceSearchResult",
@@ -39,11 +53,16 @@ __all__ = [
     "MAX_HISTORY_EVENTS",
     "MAX_SEARCH_RESULTS",
     "MAX_TIMELINE_MESSAGES",
+    "DEFAULT_MAX_MODEL_TURNS",
+    "SAFETY_BOUND_MESSAGE",
     "ProvenanceReference",
     "ProvenanceSourceType",
     "RetrievedAction",
     "RetrievedActionHistory",
     "RetrievedMessage",
+    "ToolCallingChatModel",
     "UnknownActionError",
     "UnknownConversationError",
+    "build_assistant_graph",
+    "create_openai_compatible_chat_model",
 ]
