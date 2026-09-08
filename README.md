@@ -145,8 +145,8 @@ and cancel commands are recorded as user-originated history.
 
 ## Demo
 
-The easiest path is the mock-data demo. It needs no Gmail credentials, model
-keys, or private database.
+The easiest path is the mock-data demo. Mock mode remains credential-free and
+model-free: it needs no Gmail credentials, model keys, or private database.
 
 ### Mock mode
 
@@ -165,8 +165,10 @@ for the current Vite toolchain.
 
 ### API-backed mode
 
-This mode uses a synthetic SQLite store and the real local API boundary. It
-still makes no Gmail or model calls.
+This mode uses a synthetic SQLite store and the real local API boundary.
+Deterministic slash commands do not call an LLM. Configured natural-language
+Assistant queries use GPT through the LangGraph runtime. Gmail credentials are
+not required merely to run the mock demo.
 
 Terminal 1, from the repository root:
 
