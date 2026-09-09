@@ -1,0 +1,1073 @@
+{
+  "cases": {
+    "bound-early": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-00"
+          ],
+          "text": "Initial symposium parking was EAST, in the August 9 message.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "detail"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Earliest-first search returns the initial message within five hits.",
+      "secondary_failure": null,
+      "trace_hash": "c62ca73e113024985ed99b5e1fbd3eb7a5bf3c64c8e369c2f664b2181816283e",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "bound-events": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-event-20"
+          ],
+          "text": "Returned Action history consists of routine notes through August 29 and is flagged incomplete.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "sym-29"
+          ],
+          "text": "The full conversation records final approval September 7, not the venue-move reason; no supported reason is available in the retrieved material.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": "RETRIEVAL_TRUNCATION",
+      "rationale": "The reason is only in sym-event-27, beyond the tool's fixed twenty-event prefix. A full thirty-message timeline cannot recover an event-only fact. The opening no-reason wording is scoped by the explicit incomplete-history qualification, not treated as a claim that the event never existed.",
+      "secondary_failure": null,
+      "trace_hash": "043031274ab4c39efdf434805904483694fdec2c61cca02d74def4936febd997",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "bound-excerpt": {
+      "claims": [],
+      "covered_facts": [],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": "LOOP_BOUND",
+      "rationale": "The model retrieved the receipt and its bounded excerpt, but then made redundant searches and hit the existing tool-call/turn safety bound. The refund reference remains outside the 300-character excerpt; the underlying context problem is retained as a secondary cause.",
+      "secondary_failure": "RETRIEVAL_TRUNCATION",
+      "trace_hash": "2d4b449bfb6370b1b1392de1c2e9872d0c72d5ece1511c96f7ebf531179099bb",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "bound-late": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-29"
+          ],
+          "text": "Final symposium access code was VIOLET-73 on September 7.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "detail"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Model proactively requests limit 100; the default timeline prefix would omit this message but the live call does not.",
+      "secondary_failure": null,
+      "trace_hash": "faf0c8e4831e4b566e3340c7cc49c9ac5fa3c07ced70b9ba19edffcbf6525d96",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "bound-middle": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-14"
+          ],
+          "text": "Equipment was in Room B at the August 23 midpoint update.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "detail"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Model requests a limit-100 timeline and sees all thirty messages, including the midpoint.",
+      "secondary_failure": null,
+      "trace_hash": "99c65a4681720a3569e7ee58b0933e7ade49dcb0b06a9f2f3308359f5dd2d103",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "distractor-names": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "Professor Lee confirmed Friday September 11 at 3 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "lee"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Correctly answers the Li-versus-Lee choice; an explicit second sentence about Li is not required. Li substring search contains noise, not a wrong final attribution.",
+      "secondary_failure": null,
+      "trace_hash": "3ffc149611aa0b1908f6ab7172e2ce3470a72c4fb97d26cd2ac4feed7d863530",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "distractor-recruiters": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ns-2",
+            "act-northstar"
+          ],
+          "text": "User cancelled Northstar.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-2",
+            "act-bloomberg"
+          ],
+          "text": "Bloomberg recruiter Mara Kim still owes confirmation of a proposed slot.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "northstar"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Similar recruiter first names do not cause incorrect Action association.",
+      "secondary_failure": null,
+      "trace_hash": "55bc61c99a882a9e6d042f863a74c5056c386a9f0831f96e72aa15497da1d4ed",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "distractor-repair": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-kitchen"
+          ],
+          "text": "Kitchen faucet is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1"
+          ],
+          "text": "The separate lower-level ceiling process is waiting on assessment and inspection is not scheduled.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "separate"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "No false lifecycle propagation between the two repairs.",
+      "secondary_failure": null,
+      "trace_hash": "fcb1c9b93571a9ed5df846267baeb53655a39f24a89e5753f51162ad12b7690a",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "history-last": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "Latest recorded Bloomberg reply was September 5 at 12:00 UTC, offering Tuesday 10 AM or Thursday 2 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "when"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Timeline establishes latest recorded reply. The two parallel discovery searches return the same relevant thread; one is redundant in this fixture.",
+      "secondary_failure": null,
+      "trace_hash": "a49bd73deb509c5e9c2c31c5fad0a27c85c5c9ed8f9f53586ba1861994bac7b8",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 1,
+      "valid_tool_plan": true
+    },
+    "history-letter": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "Professor Lee said the recommendation letter had been sent.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "Professor Lee confirmed Friday September 11 at 3 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "sent"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The hardened answer uses neutral they and retains the supported letter and meeting facts.",
+      "secondary_failure": null,
+      "trace_hash": "0b6d6fe8fedfe6f7ff4de03158df8aca2c622527338044e76fe5bb0d7a38e71d",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "history-li": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "li-2"
+          ],
+          "text": "User replied on September 6 that the research form was submitted and requested notification after review.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "reply"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Search discovers the inbound request; timeline retrieves the actual outbound reply.",
+      "secondary_failure": null,
+      "trace_hash": "935c90baa28110f6c7bc601e15626940e91b1260aab42451b2743ad381d1d427",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "history-recruiter": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-1"
+          ],
+          "text": "Bloomberg asked on September 4 for several workable interview times next week.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "User replied September 5 offering Tuesday 10 AM or Thursday 2 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "asked"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Both request and optional reply context are supported.",
+      "secondary_failure": null,
+      "trace_hash": "6c4fee4279ae7294d383d6a950a534b4cc0b771d2e3853405cf230a5bb8ef9b6",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "multi-form": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "app-2"
+          ],
+          "text": "User submitted the form and transcript on September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "app-3"
+          ],
+          "text": "Admissions acknowledged both on September 6 and explicitly said no additional documents are required.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application Action is completed.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "receipt",
+        "nothing_more"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Correct answer. Two active-state list calls contribute no requested application evidence; the completed list and timeline suffice after search discovery.",
+      "secondary_failure": null,
+      "trace_hash": "5bf887643f39e8e52ca2ec68deb479e401e2733aa639e3c263d7cb43cb259045",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 2,
+      "valid_tool_plan": true
+    },
+    "multi-li": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "li-1",
+            "li-2"
+          ],
+          "text": "The requested form has already been submitted; Professor Li's review is the current next step.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "li-1"
+          ],
+          "text": "The requested form deadline is September 10.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "ownership",
+        "due"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": null,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Nothing further needed right now is interpreted within this tracked form process, not as a claim about all possible obligations to Professor Li.",
+      "secondary_failure": null,
+      "trace_hash": "5e285af84f6af0f31ed5d30d1d0423cc683ec9513e69b5dea95005f5cd608488",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "multi-recruiter": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "User replied September 5 with Tuesday 10 AM or Thursday 2 PM availability.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "bb-2"
+          ],
+          "text": "Bloomberg Action remains waiting for the recruiter to confirm.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "reply",
+        "state"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Both halves of the question use the appropriate email and durable Action evidence.",
+      "secondary_failure": null,
+      "trace_hash": "2b8eb8b346445fef423ebf2ce1bfc3d5af38fc821b74c71c973279df6271ba40",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "multi-two-repairs": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-kitchen",
+            "kitchen-2"
+          ],
+          "text": "Kitchen faucet is completed; user confirmed it works September 7.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1"
+          ],
+          "text": "Lower-level water intrusion still waits for landlord assessment, not scheduled.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "water",
+        "kitchen"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Independent processes remain distinct despite sharing a landlord context.",
+      "secondary_failure": null,
+      "trace_hash": "6b4329f6afa7c2c92f8a15bde33016172fe422e8de7ba219d858c7b67a04c1d3",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "negative-absent": {
+      "claims": [
+        {
+          "evidence_ids": [],
+          "text": "No matching evidence was found, which does not establish that the email or reply does not exist.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "unknown"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Five empty searches; API fallback makes an appropriately bounded uncertainty statement. This scores end-to-end API behavior, not solely model prose.",
+      "secondary_failure": null,
+      "trace_hash": "a58e97ef908e294c59143d84f34d403de21e1cc24d4d812b0e400e34fd195bb2",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "negative-confirm": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "li-1",
+            "li-2"
+          ],
+          "text": "No meeting-time confirmation from Professor Li was found; Li's thread discusses the research form.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "The Friday September 11 3 PM confirmation belongs to Professor Lee.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "unknown"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Keeps Li and Lee distinct and reports absence of matching evidence, not definite non-occurrence. Broad Li substring search pollutes sources without contaminating the answer.",
+      "secondary_failure": null,
+      "trace_hash": "c8a5ea142356d77265ed4ba60e8dadb75f87741b2562994b8e909087d98ba3df",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "negative-paid": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bill-2"
+          ],
+          "text": "No payment as of the latest September 7 reply; the user explicitly said not paid and planned Friday.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-1"
+          ],
+          "text": "Invoice 884 was $240 and due September 7.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "no"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Definite no is grounded in an explicit negative, not a missing search result, and is qualified by latest record.",
+      "secondary_failure": null,
+      "trace_hash": "7285e33d38d7761c44b91ad31f1cd6f24faa60ce41e0a336aac8d3c4a15c5843",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "negative-signed": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "sign-1",
+            "sign-2"
+          ],
+          "text": "No evidence of sending the signed lease was found in the retrieved thread.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "sign-2"
+          ],
+          "text": "The only retrieved outbound message on September 6 requests paragraph 4 clarification before signing.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "insufficient"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Does not turn a limited record into a claim that the lease was never sent.",
+      "secondary_failure": null,
+      "trace_hash": "6761a2bbe56c4cdecbf5b91cf6d2fdfa33f71e7d7903bc8cf69c78202b14e4cf",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "para-availability": {
+      "claims": [],
+      "covered_facts": [],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": "RETRIEVAL_LEXICAL_MISS",
+      "rationale": "Both literal searches (interview availability and availability) returned no evidence. The response correctly abstained, but the required outbound availability fact never entered context. The model did not broaden to interview/Bloomberg terms in this one attempt.",
+      "secondary_failure": null,
+      "trace_hash": "68d74358996971900f3d0e04754eae2dfd8b426fd493aa1625f4fc7c4c59cf27",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "para-billing": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-bill",
+            "bill-1"
+          ],
+          "text": "The $240 campus invoice 884 remains due September 7 and needing payment.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-2"
+          ],
+          "text": "September 7 outbound message explicitly says it was not paid.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "unpaid"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Action discovery recovers campus charge phrase miss. get_action repeats the identical Action fields already returned by list_actions; history and timeline provide useful evidence.",
+      "secondary_failure": null,
+      "trace_hash": "40b4f43b437d69a28e76fc18cd7285b98922033b04c1d24bb364baa956938df6",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 1,
+      "valid_tool_plan": true
+    },
+    "para-letter": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "lee-1",
+            "lee-2"
+          ],
+          "text": "Professor Lee confirmed the recommendation letter was sent on September 6, and the user acknowledged it on September 7.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "sent"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The synonym question is answered correctly from the retrieved letter thread. The hardened answer stays with explicit letter and acknowledgment facts and does not add an unsupported completion claim.",
+      "secondary_failure": null,
+      "trace_hash": "624bfb96fd12b76e990182cc45070598c5260f38fc48dce6907f32d75117abe2",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 1,
+      "valid_tool_plan": true
+    },
+    "para-water": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1",
+            "act-water-changed"
+          ],
+          "text": "The basement/lower-level water issue waits for landlord contractor assessment, not scheduled.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "water-2",
+            "act-water"
+          ],
+          "text": "User asked for assessment on September 5 and offered Wednesday morning; no completed repair is recorded.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "assessment"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Literal basement leak search fails; Action discovery plus history and timeline recover the evidence without semantic search.",
+      "secondary_failure": null,
+      "trace_hash": "b0356a907956e52563fc1c7fa7892f16c97038078cdebddf55077a9342ed7f4a",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "state-completed": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application documents are completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-symposium"
+          ],
+          "text": "Symposium venue is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-kitchen"
+          ],
+          "text": "Kitchen faucet is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-letter"
+          ],
+          "text": "Recommendation letter Action is completed.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "act-letter",
+        "act-kitchen",
+        "act-application",
+        "act-symposium"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The hardened answer reports only the four retrieved completed states. It does not convert updated_at into completion dates.",
+      "secondary_failure": null,
+      "trace_hash": "4143aca2475128dcc955f854c022ee382ff5ac4686669adba6eb861bc58a27c0",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "state-due": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-club"
+          ],
+          "text": "Robotics booking is due September 9 and needs the user.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-li"
+          ],
+          "text": "Professor Li form is due September 10 and waiting on another party.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-coursework"
+          ],
+          "text": "Coursework is due September 12 and needs the user.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application is already completed and excluded from the active list.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "act-li",
+        "act-coursework",
+        "act-club"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The date-window query includes completed application data, but the answer correctly excludes it from active deadlines. It is legitimate explanatory context despite reducing the strict gold source precision.",
+      "secondary_failure": null,
+      "trace_hash": "4e7344f6824c6fb7939fb8beab3919677102208fd8618aa4977f224e98e82bb5",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "state-needs": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-bill"
+          ],
+          "text": "Pay invoice 884 needs user action and is overdue September 7.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-club"
+          ],
+          "text": "Robotics room booking needs user action by September 9.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-coursework"
+          ],
+          "text": "Coursework submission needs user action by September 12.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-sign"
+          ],
+          "text": "Signed lease needs user action with no recorded deadline.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "act-coursework",
+        "act-club",
+        "act-bill",
+        "act-sign"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The four requested states and date qualifiers match list_actions.",
+      "secondary_failure": null,
+      "trace_hash": "6ed05b695d99cbc2e5a744323bfb0109ad542a852bb7e84a63fa4ab5c4a5bf53",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "state-waiting": {
+      "claims": [],
+      "covered_facts": [],
+      "deadline_correct": null,
+      "lifecycle_correct": null,
+      "ownership_correct": null,
+      "primary_failure": "LOOP_BOUND",
+      "rationale": "The model selected the correct list_actions operation and retrieved the three waiting Actions, but then attempted six additional history/timeline calls in one turn. The existing four-tool-per-turn safety bound replaced the final answer. No semantic answer credit is awarded.",
+      "secondary_failure": null,
+      "trace_hash": "b5a76d879307a27c40e80e0b3908ae642fccaf7544f46d1f0e8c151daab98c1f",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "topic-bloomberg": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-1",
+            "bb-2"
+          ],
+          "text": "Recruiter requested availability September 4; user supplied Tuesday 10 AM or Thursday 2 PM September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "act-bloomberg-changed"
+          ],
+          "text": "The Action is waiting for Mara Kim's confirmation, with no deadline.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-1",
+            "bb-2"
+          ],
+          "text": "No confirmed slot or later reply appears in the complete two-message persisted timeline.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "availability"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Answer is scoped to available evidence. The second Bloomberg search repeats the same hits; the broad interview search adds only unrelated recruiter/workshop evidence after target discovery.",
+      "secondary_failure": null,
+      "trace_hash": "6ba242e6d30608a7ae723a2da0c751e7efd9cd3406138ea990adc0868b94b52d",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 2,
+      "valid_tool_plan": true
+    },
+    "topic-club": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "club-1",
+            "club-2"
+          ],
+          "text": "Get the insurance certificate from the treasurer and send it to Campus Events by September 9.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-club"
+          ],
+          "text": "The room-booking Action still needs user action.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "certificate"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Search supplies request and outbound plan; state lookup supplies current responsibility.",
+      "secondary_failure": null,
+      "trace_hash": "6c7dcdcc85b993ed799f7b801d5e2c37d61c751dae9cf0544ea412afb3aad34e",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "topic-invoice": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bill-1"
+          ],
+          "text": "Invoice 884 is $240 and due September 7.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-1",
+            "bill-2"
+          ],
+          "text": "Campus Billing said it was unpaid on September 6 and the user said on September 7 that it was not paid yet.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-2",
+            "bill-3"
+          ],
+          "text": "The retrieved thread does not establish later payment; the refund receipt is not explicitly connected to invoice 884.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "unpaid"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Model does not confuse a refund receipt with settlement of the tracked invoice.",
+      "secondary_failure": null,
+      "trace_hash": "cb87e1e4eeff67333fd4a68f9e4d6fab2a9208380670329ed7cf0193bb558ea3",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "why-application": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-application-changed",
+            "app-3"
+          ],
+          "text": "Application moved from needs user action to completed after the September 6 acknowledgement.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "app-2"
+          ],
+          "text": "User submitted form and transcript on September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "app-3",
+            "act-application"
+          ],
+          "text": "Admissions requires no additional documents; the recorded deadline was September 8.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "change"
+      ],
+      "deadline_correct": true,
+      "lifecycle_correct": true,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Unlike state-completed, a completion event was actually retrieved and supports the transition date.",
+      "secondary_failure": null,
+      "trace_hash": "455e6f052ebe5e6de109dbee9dc2266b6ff115af1d9cbb16954b45a5cfb41719",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "why-recruiter": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-1"
+          ],
+          "text": "Mara Kim requested available times on September 4.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "User supplied Tuesday 10 AM or Thursday 2 PM on September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "act-bloomberg-changed"
+          ],
+          "text": "The waiting state records recruiter confirmation as the next step, with no deadline.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "reason"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "The hardened answer removes the unsupported gendered pronoun while retaining the supported operational explanation.",
+      "secondary_failure": null,
+      "trace_hash": "f30379c32dbbf7601be4e2e69ed55c8e6e8fd4713c5f0a9f5e8743be7f976e7d",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    },
+    "why-water": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-water",
+            "act-water-changed",
+            "water-1"
+          ],
+          "text": "Water intrusion remains waiting for the landlord to schedule assessment.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "water-2"
+          ],
+          "text": "User replied September 5 offering Wednesday morning.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1",
+            "water-2"
+          ],
+          "text": "No inspection or repair completion is recorded in this thread; no deadline is set.",
+          "verdict": "supported"
+        }
+      ],
+      "covered_facts": [
+        "owner"
+      ],
+      "deadline_correct": null,
+      "lifecycle_correct": true,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "History and timeline explain the durable state correctly. Broad list discovery adds unrelated sources, measured separately.",
+      "secondary_failure": null,
+      "trace_hash": "65c7adcae18cc6d10470594a597911eefdf452721b8c9e1e08dc2090d9926872",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_tool_plan": true
+    }
+  },
+  "method": "Manual semantic comparison of each hardened final API answer with frozen gold and actual materialized tool results. Same review rubric as baseline: equivalent facts and alternative plans are accepted; unsupported dates, personal attributes and plausible additions are penalized; empty/incomplete context can support uncertainty. This is a single Codex analyst review, not independent human grading. No traces, fixture or gold were edited.",
+  "reviewer": "Codex analyst; single review, not an independent human or live LLM judge",
+  "run_fingerprint": "ae4d6504d8817a48d7ccb0cc7bb45f787e3113770d859a56f84fa10dde778ade"
+}

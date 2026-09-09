@@ -1,0 +1,158 @@
+{
+  "case_id": "para-availability",
+  "database_unchanged": true,
+  "latency_seconds": 5.95281,
+  "model_calls": [
+    {
+      "latency_seconds": 2.331289,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "interview availability"
+          },
+          "id": "call_ifR6MC58Nu6iGr1QNZObXDSn",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 753,
+        "output_token_details": {
+          "reasoning": 13
+        },
+        "output_tokens": 40,
+        "total_tokens": 793
+      }
+    },
+    {
+      "latency_seconds": 1.976996,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "availability"
+          },
+          "id": "call_6xH0JXYaQcuhwKqVudBebFhk",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_ifR6MC58Nu6iGr1QNZObXDSn"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 839,
+        "output_token_details": {
+          "reasoning": 8
+        },
+        "output_tokens": 33,
+        "total_tokens": 872
+      }
+    },
+    {
+      "latency_seconds": 1.634398,
+      "text": [
+        {
+          "text": "I couldn’t find a matching outbound message confirming that you sent your interview availability. The search results may be incomplete.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_ifR6MC58Nu6iGr1QNZObXDSn",
+        "call_6xH0JXYaQcuhwKqVudBebFhk"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 916,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 27,
+        "total_tokens": 943
+      }
+    }
+  ],
+  "query": "Did I send my interview availability?",
+  "response": {
+    "answer": "I couldn't find matching evidence in the retrieved data. This does not establish that an Action, email, or reply does not exist. Try a name, subject, or more specific question.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence"
+      ]
+    },
+    "mode": "agent",
+    "provenance": []
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "interview availability"
+      },
+      "executed": true,
+      "id": "call_ifR6MC58Nu6iGr1QNZObXDSn",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "interview availability"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "availability"
+      },
+      "executed": true,
+      "id": "call_6xH0JXYaQcuhwKqVudBebFhk",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "availability"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

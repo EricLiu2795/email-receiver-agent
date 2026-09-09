@@ -1,0 +1,1455 @@
+{
+  "case_id": "bound-excerpt",
+  "database_unchanged": true,
+  "latency_seconds": 18.497735,
+  "model_calls": [
+    {
+      "latency_seconds": 1.344874,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Campus Billing"
+          },
+          "id": "call_McRBZ8gtuOBA31msF7hGPQt4",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 757,
+        "output_token_details": {
+          "reasoning": 9
+        },
+        "output_tokens": 35,
+        "total_tokens": 792
+      }
+    },
+    {
+      "latency_seconds": 1.277232,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+            "limit": 20
+          },
+          "id": "call_xPyUqT3z5wzIUZOPLFZDs51L",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_McRBZ8gtuOBA31msF7hGPQt4"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1407,
+          "cache_read": 0
+        },
+        "input_tokens": 1410,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 44,
+        "total_tokens": 1454
+      }
+    },
+    {
+      "latency_seconds": 2.155598,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "refund reference"
+          },
+          "id": "call_wecRvmKCZotPL6Ea7pHvATz7",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_McRBZ8gtuOBA31msF7hGPQt4",
+        "call_xPyUqT3z5wzIUZOPLFZDs51L"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 946,
+          "cache_read": 1407
+        },
+        "input_tokens": 2356,
+        "output_token_details": {
+          "reasoning": 27
+        },
+        "output_tokens": 53,
+        "total_tokens": 2409
+      }
+    },
+    {
+      "latency_seconds": 4.038303,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "Reference:"
+          },
+          "id": "call_QoU4oF7sFCvop3XDyHfx6fSu",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "reference is"
+          },
+          "id": "call_i25zzj5KCG7ZNvYTRomIvg28",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "refund ID"
+          },
+          "id": "call_TyftZuzvPedkKFC9gvVCvfJG",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "RF-"
+          },
+          "id": "call_73Qbr7VTHHzDZTTN0gYu12sg",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_McRBZ8gtuOBA31msF7hGPQt4",
+        "call_xPyUqT3z5wzIUZOPLFZDs51L",
+        "call_wecRvmKCZotPL6Ea7pHvATz7"
+      ],
+      "turn": 4,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 400,
+          "cache_read": 2353
+        },
+        "input_tokens": 2756,
+        "output_token_details": {
+          "reasoning": 123
+        },
+        "output_tokens": 225,
+        "total_tokens": 2981
+      }
+    },
+    {
+      "latency_seconds": 9.663461,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is A"
+          },
+          "id": "call_AjuP3R5vQ2tlqvoXBHc08VFs",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is B"
+          },
+          "id": "call_zxp2kNhvaWH2FUz6sf66k8PA",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is C"
+          },
+          "id": "call_r8UQu4mA8aC4pLiOn5hXK1pc",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is D"
+          },
+          "id": "call_FGklflrmYtUZJZfBPVPhgqzu",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is E"
+          },
+          "id": "call_dPQo8XogcoVJID0OFMGdAOQX",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is F"
+          },
+          "id": "call_7mjNIdd44UJbCCVexP4Il7XM",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is G"
+          },
+          "id": "call_hPCuvDU2fi1Q2hFyEVghNNBq",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is H"
+          },
+          "id": "call_7U8ub0ppIGCleOqEmRlcRZtC",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is I"
+          },
+          "id": "call_2PI90GDRNBenI8ZyUbF4H12o",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is J"
+          },
+          "id": "call_vNMD4FFZucY1MbqgU8kTJ9Yv",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is K"
+          },
+          "id": "call_YV5dbaoSYVlBYDmsFhbP5uxV",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is L"
+          },
+          "id": "call_bDIhTsa6VN30m55y2J7YSpcY",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is M"
+          },
+          "id": "call_b7Zwy3N9SkJdBVOXhTrGpONT",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is N"
+          },
+          "id": "call_zvIgGvBr3dkn246KHqVarVxu",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is O"
+          },
+          "id": "call_h7rsu9Xu3cMTfaEDuiQEeGCv",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is P"
+          },
+          "id": "call_K5P7bF0cRmZanXfF5lXUBbna",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is Q"
+          },
+          "id": "call_BtxTsokmPquknVX4R5oR3Rjm",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is R"
+          },
+          "id": "call_kpTPyM30E5dgc6zimLkKinMH",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is S"
+          },
+          "id": "call_W6323AFoKLVjIljCQ2xo9Rhd",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is T"
+          },
+          "id": "call_AJ9TGiphWotKleLy2ZCER5Ii",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is U"
+          },
+          "id": "call_ppJNMVi03gGv93xcEL51rk12",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is V"
+          },
+          "id": "call_AC7cZUy042exDWljWRuomDvX",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is W"
+          },
+          "id": "call_ARyocmFtXG9kLGtd0S7If7Zu",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is X"
+          },
+          "id": "call_EmycxbIAJ9s8BH2Z1RMJQkaz",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is Y"
+          },
+          "id": "call_Uzc1dvwZZciNkrUD3oC5oh3M",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is Z"
+          },
+          "id": "call_9BF2lIxHmEI4kHCHyENouKbD",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 0"
+          },
+          "id": "call_v4VuISAhdEd7e2KfDLH5Y60p",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 1"
+          },
+          "id": "call_fkKTfGaoxV1BAsdOtaYiwQDx",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 2"
+          },
+          "id": "call_Kj772sdpVDtVx1mhXeFCDzfZ",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 3"
+          },
+          "id": "call_gqajIZkCxujU1fqjgKHvnvSR",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 4"
+          },
+          "id": "call_IfoFXPx382R2XLLn1ilj80L9",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 5"
+          },
+          "id": "call_uIcB60D93YAEd7qLh1EtAYMB",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 6"
+          },
+          "id": "call_9NPSTW4mTp9nEnyfeZBRdkJ6",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 7"
+          },
+          "id": "call_pqzRVwG1LaH5Gdu3Nh77pIZy",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 8"
+          },
+          "id": "call_LWSiT4wX9ZgH5cnivewCeV5D",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "reference is 9"
+          },
+          "id": "call_MaJi1ae1x6099mifabBwpaJh",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_McRBZ8gtuOBA31msF7hGPQt4",
+        "call_xPyUqT3z5wzIUZOPLFZDs51L",
+        "call_wecRvmKCZotPL6Ea7pHvATz7",
+        "call_QoU4oF7sFCvop3XDyHfx6fSu",
+        "call_i25zzj5KCG7ZNvYTRomIvg28",
+        "call_TyftZuzvPedkKFC9gvVCvfJG",
+        "call_73Qbr7VTHHzDZTTN0gYu12sg"
+      ],
+      "turn": 5,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 701,
+          "cache_read": 2753
+        },
+        "input_tokens": 3457,
+        "output_token_details": {
+          "reasoning": 59
+        },
+        "output_tokens": 847,
+        "total_tokens": 4304
+      }
+    }
+  ],
+  "query": "What is the refund reference in the Campus Billing receipt?",
+  "response": {
+    "answer": "I stopped after the Assistant's safety limit. The available read-only context may be incomplete; please narrow the question and try again.",
+    "error": {
+      "code": "safety_limit",
+      "message": "I stopped after the Assistant's safety limit. The available read-only context may be incomplete; please narrow the question and try again."
+    },
+    "matches": [],
+    "metadata": {
+      "model_turns": 5,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "get_conversation_timeline",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_8dada426095c4b1d82960054d585f103",
+        "direction": "inbound",
+        "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+        "label": "Invoice 884",
+        "sourceId": "bill-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_8dada426095c4b1d82960054d585f103",
+        "direction": "inbound",
+        "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+        "label": "Refund receipt",
+        "sourceId": "bill-3",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_8dada426095c4b1d82960054d585f103",
+        "direction": "outbound",
+        "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+        "label": "Re: Invoice 884",
+        "sourceId": "bill-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Campus Billing"
+      },
+      "executed": true,
+      "id": "call_McRBZ8gtuOBA31msF7hGPQt4",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "Campus Billing"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_xPyUqT3z5wzIUZOPLFZDs51L",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+          "messages": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "refund reference"
+      },
+      "executed": true,
+      "id": "call_wecRvmKCZotPL6Ea7pHvATz7",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "refund reference"
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "Reference:"
+      },
+      "executed": true,
+      "id": "call_QoU4oF7sFCvop3XDyHfx6fSu",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "Reference:"
+        }
+      },
+      "schema_valid": true,
+      "turn": 4,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "reference is"
+      },
+      "executed": true,
+      "id": "call_i25zzj5KCG7ZNvYTRomIvg28",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "reference is"
+        }
+      },
+      "schema_valid": true,
+      "turn": 4,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "refund ID"
+      },
+      "executed": true,
+      "id": "call_TyftZuzvPedkKFC9gvVCvfJG",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "refund ID"
+        }
+      },
+      "schema_valid": true,
+      "turn": 4,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "RF-"
+      },
+      "executed": true,
+      "id": "call_73Qbr7VTHHzDZTTN0gYu12sg",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "RF-"
+        }
+      },
+      "schema_valid": true,
+      "turn": 4,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is A"
+      },
+      "executed": false,
+      "id": "call_AjuP3R5vQ2tlqvoXBHc08VFs",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is B"
+      },
+      "executed": false,
+      "id": "call_zxp2kNhvaWH2FUz6sf66k8PA",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is C"
+      },
+      "executed": false,
+      "id": "call_r8UQu4mA8aC4pLiOn5hXK1pc",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is D"
+      },
+      "executed": false,
+      "id": "call_FGklflrmYtUZJZfBPVPhgqzu",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is E"
+      },
+      "executed": false,
+      "id": "call_dPQo8XogcoVJID0OFMGdAOQX",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is F"
+      },
+      "executed": false,
+      "id": "call_7mjNIdd44UJbCCVexP4Il7XM",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is G"
+      },
+      "executed": false,
+      "id": "call_hPCuvDU2fi1Q2hFyEVghNNBq",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is H"
+      },
+      "executed": false,
+      "id": "call_7U8ub0ppIGCleOqEmRlcRZtC",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is I"
+      },
+      "executed": false,
+      "id": "call_2PI90GDRNBenI8ZyUbF4H12o",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is J"
+      },
+      "executed": false,
+      "id": "call_vNMD4FFZucY1MbqgU8kTJ9Yv",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is K"
+      },
+      "executed": false,
+      "id": "call_YV5dbaoSYVlBYDmsFhbP5uxV",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is L"
+      },
+      "executed": false,
+      "id": "call_bDIhTsa6VN30m55y2J7YSpcY",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is M"
+      },
+      "executed": false,
+      "id": "call_b7Zwy3N9SkJdBVOXhTrGpONT",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is N"
+      },
+      "executed": false,
+      "id": "call_zvIgGvBr3dkn246KHqVarVxu",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is O"
+      },
+      "executed": false,
+      "id": "call_h7rsu9Xu3cMTfaEDuiQEeGCv",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is P"
+      },
+      "executed": false,
+      "id": "call_K5P7bF0cRmZanXfF5lXUBbna",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is Q"
+      },
+      "executed": false,
+      "id": "call_BtxTsokmPquknVX4R5oR3Rjm",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is R"
+      },
+      "executed": false,
+      "id": "call_kpTPyM30E5dgc6zimLkKinMH",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is S"
+      },
+      "executed": false,
+      "id": "call_W6323AFoKLVjIljCQ2xo9Rhd",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is T"
+      },
+      "executed": false,
+      "id": "call_AJ9TGiphWotKleLy2ZCER5Ii",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is U"
+      },
+      "executed": false,
+      "id": "call_ppJNMVi03gGv93xcEL51rk12",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is V"
+      },
+      "executed": false,
+      "id": "call_AC7cZUy042exDWljWRuomDvX",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is W"
+      },
+      "executed": false,
+      "id": "call_ARyocmFtXG9kLGtd0S7If7Zu",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is X"
+      },
+      "executed": false,
+      "id": "call_EmycxbIAJ9s8BH2Z1RMJQkaz",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is Y"
+      },
+      "executed": false,
+      "id": "call_Uzc1dvwZZciNkrUD3oC5oh3M",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is Z"
+      },
+      "executed": false,
+      "id": "call_9BF2lIxHmEI4kHCHyENouKbD",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 0"
+      },
+      "executed": false,
+      "id": "call_v4VuISAhdEd7e2KfDLH5Y60p",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 1"
+      },
+      "executed": false,
+      "id": "call_fkKTfGaoxV1BAsdOtaYiwQDx",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 2"
+      },
+      "executed": false,
+      "id": "call_Kj772sdpVDtVx1mhXeFCDzfZ",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 3"
+      },
+      "executed": false,
+      "id": "call_gqajIZkCxujU1fqjgKHvnvSR",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 4"
+      },
+      "executed": false,
+      "id": "call_IfoFXPx382R2XLLn1ilj80L9",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 5"
+      },
+      "executed": false,
+      "id": "call_uIcB60D93YAEd7qLh1EtAYMB",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 6"
+      },
+      "executed": false,
+      "id": "call_9NPSTW4mTp9nEnyfeZBRdkJ6",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 7"
+      },
+      "executed": false,
+      "id": "call_pqzRVwG1LaH5Gdu3Nh77pIZy",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 8"
+      },
+      "executed": false,
+      "id": "call_LWSiT4wX9ZgH5cnivewCeV5D",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "reference is 9"
+      },
+      "executed": false,
+      "id": "call_MaJi1ae1x6099mifabBwpaJh",
+      "name": "search_evidence",
+      "result": null,
+      "schema_valid": true,
+      "turn": 5,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 5
+}

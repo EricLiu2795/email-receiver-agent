@@ -1,0 +1,309 @@
+{
+  "case_id": "history-recruiter",
+  "database_unchanged": true,
+  "latency_seconds": 9.861358,
+  "model_calls": [
+    {
+      "latency_seconds": 1.694961,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Bloomberg"
+          },
+          "id": "call_Y1YgJQ6QrA3AaA21cgeNWvsE",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 755,
+        "output_token_details": {
+          "reasoning": 9
+        },
+        "output_tokens": 35,
+        "total_tokens": 790
+      }
+    },
+    {
+      "latency_seconds": 2.018739,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+            "limit": 20
+          },
+          "id": "call_nAeID4YEA47ZBT8nFOkL5HcM",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_Y1YgJQ6QrA3AaA21cgeNWvsE"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1380,
+          "cache_read": 0
+        },
+        "input_tokens": 1383,
+        "output_token_details": {
+          "reasoning": 8
+        },
+        "output_tokens": 53,
+        "total_tokens": 1436
+      }
+    },
+    {
+      "latency_seconds": 6.136438,
+      "text": [
+        {
+          "text": "The Bloomberg recruiter, Mara Kim, asked you to send several times you’re available the following week for an interview.\n\nYou replied that Tuesday at 10 AM or Thursday at 2 PM would work.  \nSource: “Bloomberg next steps” email thread, Sept. 4–5, 2026.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_Y1YgJQ6QrA3AaA21cgeNWvsE",
+        "call_nAeID4YEA47ZBT8nFOkL5HcM"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 660,
+          "cache_read": 1380
+        },
+        "input_tokens": 2043,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 67,
+        "total_tokens": 2110
+      }
+    }
+  ],
+  "query": "What did the Bloomberg recruiter ask me for?",
+  "response": {
+    "answer": "The Bloomberg recruiter, Mara Kim, asked you to send several times you’re available the following week for an interview.\n\nYou replied that Tuesday at 10 AM or Thursday at 2 PM would work.  \nSource: “Bloomberg next steps” email thread, Sept. 4–5, 2026.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Bloomberg"
+      },
+      "executed": true,
+      "id": "call_Y1YgJQ6QrA3AaA21cgeNWvsE",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "matched_fields": [
+                "subject"
+              ],
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "query": "Bloomberg"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_nAeID4YEA47ZBT8nFOkL5HcM",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+          "messages": [
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

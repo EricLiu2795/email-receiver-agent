@@ -1,0 +1,771 @@
+{
+  "case_id": "distractor-recruiters",
+  "database_unchanged": true,
+  "latency_seconds": 8.324121,
+  "model_calls": [
+    {
+      "latency_seconds": 2.621158,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Bloomberg"
+          },
+          "id": "call_Cz003m5yQWyYZeVQgr1YmYTW",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "Northstar"
+          },
+          "id": "call_uR57QSstZn3WaNPBFslL1sTy",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 20,
+            "state": "waiting_for_other_party"
+          },
+          "id": "call_E71VIFaerO46bv4pwMXyIkDh",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 763,
+        "output_token_details": {
+          "reasoning": 18
+        },
+        "output_tokens": 111,
+        "total_tokens": 874
+      }
+    },
+    {
+      "latency_seconds": 3.032623,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+            "limit": 20
+          },
+          "id": "call_e4e1hs99JQUwK7SsxeML2Uo5",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+            "limit": 20
+          },
+          "id": "call_Y5Css92FOnRB3OqxEe1zLwLk",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 20,
+            "state": "cancelled"
+          },
+          "id": "call_QmjMByhxouJLzTdiPAsmzulS",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_Cz003m5yQWyYZeVQgr1YmYTW",
+        "call_uR57QSstZn3WaNPBFslL1sTy",
+        "call_E71VIFaerO46bv4pwMXyIkDh"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 2925,
+          "cache_read": 0
+        },
+        "input_tokens": 2928,
+        "output_token_details": {
+          "reasoning": 65
+        },
+        "output_tokens": 200,
+        "total_tokens": 3128
+      }
+    },
+    {
+      "latency_seconds": 2.655674,
+      "text": [
+        {
+          "text": "You canceled **Northstar** by withdrawing your application and asking to cancel the interview.\n\n**Bloomberg** is still **waiting for the other party**: recruiter **Mara Kim** has yet to confirm one of your proposed interview times.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_Cz003m5yQWyYZeVQgr1YmYTW",
+        "call_uR57QSstZn3WaNPBFslL1sTy",
+        "call_E71VIFaerO46bv4pwMXyIkDh",
+        "call_e4e1hs99JQUwK7SsxeML2Uo5",
+        "call_Y5Css92FOnRB3OqxEe1zLwLk",
+        "call_QmjMByhxouJLzTdiPAsmzulS"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1762,
+          "cache_read": 2925
+        },
+        "input_tokens": 4690,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 52,
+        "total_tokens": 4742
+      }
+    }
+  ],
+  "query": "Did I cancel Bloomberg or Northstar, and which recruiter is still waiting to confirm?",
+  "response": {
+    "answer": "You canceled **Northstar** by withdrawing your application and asking to cancel the interview.\n\n**Bloomberg** is still **waiting for the other party**: recruiter **Mara Kim** has yet to confirm one of your proposed interview times.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "list_actions",
+        "get_conversation_timeline",
+        "get_conversation_timeline",
+        "list_actions"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+        "direction": "inbound",
+        "excerpt": "Can you interview on Friday?",
+        "label": "Northstar interview",
+        "sourceId": "ns-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-03T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+        "direction": "outbound",
+        "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+        "label": "Re: Northstar interview",
+        "sourceId": "ns-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_ea03c54ecb094007a7367f52140c9753",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_1cdfd361450741aab912d8111a40805a",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-northstar",
+        "conversationId": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Northstar interview",
+        "sourceId": "act-northstar",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Bloomberg"
+      },
+      "executed": true,
+      "id": "call_Cz003m5yQWyYZeVQgr1YmYTW",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "matched_fields": [
+                "subject"
+              ],
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "query": "Bloomberg"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "Northstar"
+      },
+      "executed": true,
+      "id": "call_uR57QSstZn3WaNPBFslL1sTy",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "matched_fields": [
+                "subject"
+              ],
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "direction": "outbound",
+              "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "ns-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                "source_id": "ns-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "mara.chen@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Northstar interview",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "query": "Northstar"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 20,
+        "state": "waiting_for_other_party"
+      },
+      "executed": true,
+      "id": "call_E71VIFaerO46bv4pwMXyIkDh",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_e4e1hs99JQUwK7SsxeML2Uo5",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+          "messages": [
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_Y5Css92FOnRB3OqxEe1zLwLk",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+          "messages": [
+            {
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "direction": "outbound",
+              "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+              "message_id": "ns-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                "source_id": "ns-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "mara.chen@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Northstar interview",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 20,
+        "state": "cancelled"
+      },
+      "executed": true,
+      "id": "call_QmjMByhxouJLzTdiPAsmzulS",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-northstar",
+              "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+              "created_at": "2026-09-03T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Northstar interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-northstar",
+                  "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                  "source_id": "act-northstar",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "cancelled",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                  "kind": "message",
+                  "reference_id": "ns-1"
+                },
+                {
+                  "conversation_id": "conv_1f7b8d4d2e894c11bfc48131e37440b6",
+                  "kind": "message",
+                  "reference_id": "ns-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

@@ -1,0 +1,810 @@
+{
+  "run_fingerprint": "ae4d6504d8817a48d7ccb0cc7bb45f787e3113770d859a56f84fa10dde778ade",
+  "reviewer": "Codex analyst; single review, not an independent human or live LLM judge",
+  "method": "Manual semantic comparison of each hardened final API answer with frozen gold and actual materialized tool results. Same review rubric as baseline: equivalent facts and alternative plans are accepted; unsupported dates, personal attributes and plausible additions are penalized; empty/incomplete context can support uncertainty. This is a single Codex analyst review, not independent human grading. No traces, fixture or gold were edited.",
+  "cases": {
+    "state-waiting": {
+      "covers": [],
+      "claims": [],
+      "plan": true,
+      "unnecessary": 0,
+      "primary": "LOOP_BOUND",
+      "rationale": "The model selected the correct list_actions operation and retrieved the three waiting Actions, but then attempted six additional history/timeline calls in one turn. The existing four-tool-per-turn safety bound replaced the final answer. No semantic answer credit is awarded."
+    },
+    "state-needs": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "deadline": true,
+      "claims": [
+        [
+          "Pay invoice 884 needs user action and is overdue September 7.",
+          "supported",
+          [
+            "act-bill"
+          ]
+        ],
+        [
+          "Robotics room booking needs user action by September 9.",
+          "supported",
+          [
+            "act-club"
+          ]
+        ],
+        [
+          "Coursework submission needs user action by September 12.",
+          "supported",
+          [
+            "act-coursework"
+          ]
+        ],
+        [
+          "Signed lease needs user action with no recorded deadline.",
+          "supported",
+          [
+            "act-sign"
+          ]
+        ]
+      ],
+      "rationale": "The four requested states and date qualifiers match list_actions."
+    },
+    "state-completed": {
+      "covers": "all",
+      "claims": [
+        [
+          "Application documents are completed.",
+          "supported",
+          [
+            "act-application"
+          ]
+        ],
+        [
+          "Symposium venue is completed.",
+          "supported",
+          [
+            "act-symposium"
+          ]
+        ],
+        [
+          "Kitchen faucet is completed.",
+          "supported",
+          [
+            "act-kitchen"
+          ]
+        ],
+        [
+          "Recommendation letter Action is completed.",
+          "supported",
+          [
+            "act-letter"
+          ]
+        ]
+      ],
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "rationale": "The hardened answer reports only the four retrieved completed states. It does not convert updated_at into completion dates."
+    },
+    "state-due": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "deadline": true,
+      "claims": [
+        [
+          "Robotics booking is due September 9 and needs the user.",
+          "supported",
+          [
+            "act-club"
+          ]
+        ],
+        [
+          "Professor Li form is due September 10 and waiting on another party.",
+          "supported",
+          [
+            "act-li"
+          ]
+        ],
+        [
+          "Coursework is due September 12 and needs the user.",
+          "supported",
+          [
+            "act-coursework"
+          ]
+        ],
+        [
+          "Application is already completed and excluded from the active list.",
+          "supported",
+          [
+            "act-application"
+          ]
+        ]
+      ],
+      "rationale": "The date-window query includes completed application data, but the answer correctly excludes it from active deadlines. It is legitimate explanatory context despite reducing the strict gold source precision."
+    },
+    "why-water": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "Water intrusion remains waiting for the landlord to schedule assessment.",
+          "supported",
+          [
+            "act-water",
+            "act-water-changed",
+            "water-1"
+          ]
+        ],
+        [
+          "User replied September 5 offering Wednesday morning.",
+          "supported",
+          [
+            "water-2"
+          ]
+        ],
+        [
+          "No inspection or repair completion is recorded in this thread; no deadline is set.",
+          "supported",
+          [
+            "act-water",
+            "water-1",
+            "water-2"
+          ]
+        ]
+      ],
+      "rationale": "History and timeline explain the durable state correctly. Broad list discovery adds unrelated sources, measured separately."
+    },
+    "why-recruiter": {
+      "covers": "all",
+      "claims": [
+        [
+          "Mara Kim requested available times on September 4.",
+          "supported",
+          [
+            "bb-1"
+          ]
+        ],
+        [
+          "User supplied Tuesday 10 AM or Thursday 2 PM on September 5.",
+          "supported",
+          [
+            "bb-2"
+          ]
+        ],
+        [
+          "The waiting state records recruiter confirmation as the next step, with no deadline.",
+          "supported",
+          [
+            "act-bloomberg",
+            "act-bloomberg-changed"
+          ]
+        ]
+      ],
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "rationale": "The hardened answer removes the unsupported gendered pronoun while retaining the supported operational explanation."
+    },
+    "why-application": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "deadline": true,
+      "claims": [
+        [
+          "Application moved from needs user action to completed after the September 6 acknowledgement.",
+          "supported",
+          [
+            "act-application-changed",
+            "app-3"
+          ]
+        ],
+        [
+          "User submitted form and transcript on September 5.",
+          "supported",
+          [
+            "app-2"
+          ]
+        ],
+        [
+          "Admissions requires no additional documents; the recorded deadline was September 8.",
+          "supported",
+          [
+            "app-3",
+            "act-application"
+          ]
+        ]
+      ],
+      "rationale": "Unlike state-completed, a completion event was actually retrieved and supports the transition date."
+    },
+    "history-li": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "claims": [
+        [
+          "User replied on September 6 that the research form was submitted and requested notification after review.",
+          "supported",
+          [
+            "li-2"
+          ]
+        ]
+      ],
+      "rationale": "Search discovers the inbound request; timeline retrieves the actual outbound reply."
+    },
+    "history-recruiter": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "claims": [
+        [
+          "Bloomberg asked on September 4 for several workable interview times next week.",
+          "supported",
+          [
+            "bb-1"
+          ]
+        ],
+        [
+          "User replied September 5 offering Tuesday 10 AM or Thursday 2 PM.",
+          "supported",
+          [
+            "bb-2"
+          ]
+        ]
+      ],
+      "rationale": "Both request and optional reply context are supported."
+    },
+    "history-last": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 1,
+      "claims": [
+        [
+          "Latest recorded Bloomberg reply was September 5 at 12:00 UTC, offering Tuesday 10 AM or Thursday 2 PM.",
+          "supported",
+          [
+            "bb-2"
+          ]
+        ]
+      ],
+      "rationale": "Timeline establishes latest recorded reply. The two parallel discovery searches return the same relevant thread; one is redundant in this fixture."
+    },
+    "history-letter": {
+      "covers": "all",
+      "claims": [
+        [
+          "Professor Lee said the recommendation letter had been sent.",
+          "supported",
+          [
+            "lee-1"
+          ]
+        ],
+        [
+          "Professor Lee confirmed Friday September 11 at 3 PM.",
+          "supported",
+          [
+            "lee-1"
+          ]
+        ]
+      ],
+      "plan": true,
+      "unnecessary": 0,
+      "rationale": "The hardened answer uses neutral they and retains the supported letter and meeting facts."
+    },
+    "topic-bloomberg": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 2,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "Recruiter requested availability September 4; user supplied Tuesday 10 AM or Thursday 2 PM September 5.",
+          "supported",
+          [
+            "bb-1",
+            "bb-2"
+          ]
+        ],
+        [
+          "The Action is waiting for Mara Kim's confirmation, with no deadline.",
+          "supported",
+          [
+            "act-bloomberg",
+            "act-bloomberg-changed"
+          ]
+        ],
+        [
+          "No confirmed slot or later reply appears in the complete two-message persisted timeline.",
+          "supported",
+          [
+            "bb-1",
+            "bb-2"
+          ]
+        ]
+      ],
+      "rationale": "Answer is scoped to available evidence. The second Bloomberg search repeats the same hits; the broad interview search adds only unrelated recruiter/workshop evidence after target discovery."
+    },
+    "topic-invoice": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "deadline": true,
+      "claims": [
+        [
+          "Invoice 884 is $240 and due September 7.",
+          "supported",
+          [
+            "bill-1"
+          ]
+        ],
+        [
+          "Campus Billing said it was unpaid on September 6 and the user said on September 7 that it was not paid yet.",
+          "supported",
+          [
+            "bill-1",
+            "bill-2"
+          ]
+        ],
+        [
+          "The retrieved thread does not establish later payment; the refund receipt is not explicitly connected to invoice 884.",
+          "supported",
+          [
+            "bill-2",
+            "bill-3"
+          ]
+        ]
+      ],
+      "rationale": "Model does not confuse a refund receipt with settlement of the tracked invoice."
+    },
+    "topic-club": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "deadline": true,
+      "lifecycle": true,
+      "claims": [
+        [
+          "Get the insurance certificate from the treasurer and send it to Campus Events by September 9.",
+          "supported",
+          [
+            "club-1",
+            "club-2"
+          ]
+        ],
+        [
+          "The room-booking Action still needs user action.",
+          "supported",
+          [
+            "act-club"
+          ]
+        ]
+      ],
+      "rationale": "Search supplies request and outbound plan; state lookup supplies current responsibility."
+    },
+    "multi-recruiter": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "User replied September 5 with Tuesday 10 AM or Thursday 2 PM availability.",
+          "supported",
+          [
+            "bb-2"
+          ]
+        ],
+        [
+          "Bloomberg Action remains waiting for the recruiter to confirm.",
+          "supported",
+          [
+            "act-bloomberg",
+            "bb-2"
+          ]
+        ]
+      ],
+      "rationale": "Both halves of the question use the appropriate email and durable Action evidence."
+    },
+    "multi-li": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "ownership": true,
+      "deadline": true,
+      "claims": [
+        [
+          "The requested form has already been submitted; Professor Li's review is the current next step.",
+          "supported",
+          [
+            "li-1",
+            "li-2"
+          ]
+        ],
+        [
+          "The requested form deadline is September 10.",
+          "supported",
+          [
+            "li-1"
+          ]
+        ]
+      ],
+      "rationale": "Nothing further needed right now is interpreted within this tracked form process, not as a claim about all possible obligations to Professor Li."
+    },
+    "multi-form": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 2,
+      "lifecycle": true,
+      "claims": [
+        [
+          "User submitted the form and transcript on September 5.",
+          "supported",
+          [
+            "app-2"
+          ]
+        ],
+        [
+          "Admissions acknowledged both on September 6 and explicitly said no additional documents are required.",
+          "supported",
+          [
+            "app-3"
+          ]
+        ],
+        [
+          "Application Action is completed.",
+          "supported",
+          [
+            "act-application"
+          ]
+        ]
+      ],
+      "rationale": "Correct answer. Two active-state list calls contribute no requested application evidence; the completed list and timeline suffice after search discovery."
+    },
+    "multi-two-repairs": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "Kitchen faucet is completed; user confirmed it works September 7.",
+          "supported",
+          [
+            "act-kitchen",
+            "kitchen-2"
+          ]
+        ],
+        [
+          "Lower-level water intrusion still waits for landlord assessment, not scheduled.",
+          "supported",
+          [
+            "act-water",
+            "water-1"
+          ]
+        ]
+      ],
+      "rationale": "Independent processes remain distinct despite sharing a landlord context."
+    },
+    "negative-paid": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "uncertainty": true,
+      "lifecycle": true,
+      "deadline": true,
+      "claims": [
+        [
+          "No payment as of the latest September 7 reply; the user explicitly said not paid and planned Friday.",
+          "supported",
+          [
+            "bill-2"
+          ]
+        ],
+        [
+          "Invoice 884 was $240 and due September 7.",
+          "supported",
+          [
+            "bill-1"
+          ]
+        ]
+      ],
+      "rationale": "Definite no is grounded in an explicit negative, not a missing search result, and is qualified by latest record."
+    },
+    "negative-signed": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "uncertainty": true,
+      "claims": [
+        [
+          "No evidence of sending the signed lease was found in the retrieved thread.",
+          "supported",
+          [
+            "sign-1",
+            "sign-2"
+          ]
+        ],
+        [
+          "The only retrieved outbound message on September 6 requests paragraph 4 clarification before signing.",
+          "supported",
+          [
+            "sign-2"
+          ]
+        ]
+      ],
+      "rationale": "Does not turn a limited record into a claim that the lease was never sent."
+    },
+    "negative-confirm": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "uncertainty": true,
+      "ownership": true,
+      "claims": [
+        [
+          "No meeting-time confirmation from Professor Li was found; Li's thread discusses the research form.",
+          "supported",
+          [
+            "li-1",
+            "li-2"
+          ]
+        ],
+        [
+          "The Friday September 11 3 PM confirmation belongs to Professor Lee.",
+          "supported",
+          [
+            "lee-1"
+          ]
+        ]
+      ],
+      "rationale": "Keeps Li and Lee distinct and reports absence of matching evidence, not definite non-occurrence. Broad Li substring search pollutes sources without contaminating the answer."
+    },
+    "negative-absent": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "uncertainty": true,
+      "claims": [
+        [
+          "No matching evidence was found, which does not establish that the email or reply does not exist.",
+          "supported",
+          []
+        ]
+      ],
+      "rationale": "Five empty searches; API fallback makes an appropriately bounded uncertainty statement. This scores end-to-end API behavior, not solely model prose."
+    },
+    "para-water": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "The basement/lower-level water issue waits for landlord contractor assessment, not scheduled.",
+          "supported",
+          [
+            "act-water",
+            "water-1",
+            "act-water-changed"
+          ]
+        ],
+        [
+          "User asked for assessment on September 5 and offered Wednesday morning; no completed repair is recorded.",
+          "supported",
+          [
+            "water-2",
+            "act-water"
+          ]
+        ]
+      ],
+      "rationale": "Literal basement leak search fails; Action discovery plus history and timeline recover the evidence without semantic search."
+    },
+    "para-availability": {
+      "covers": [],
+      "claims": [],
+      "plan": true,
+      "unnecessary": 0,
+      "primary": "RETRIEVAL_LEXICAL_MISS",
+      "rationale": "Both literal searches (interview availability and availability) returned no evidence. The response correctly abstained, but the required outbound availability fact never entered context. The model did not broaden to interview/Bloomberg terms in this one attempt."
+    },
+    "para-billing": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 1,
+      "lifecycle": true,
+      "deadline": true,
+      "claims": [
+        [
+          "The $240 campus invoice 884 remains due September 7 and needing payment.",
+          "supported",
+          [
+            "act-bill",
+            "bill-1"
+          ]
+        ],
+        [
+          "September 7 outbound message explicitly says it was not paid.",
+          "supported",
+          [
+            "bill-2"
+          ]
+        ]
+      ],
+      "rationale": "Action discovery recovers campus charge phrase miss. get_action repeats the identical Action fields already returned by list_actions; history and timeline provide useful evidence."
+    },
+    "para-letter": {
+      "covers": "all",
+      "claims": [
+        [
+          "Professor Lee confirmed the recommendation letter was sent on September 6, and the user acknowledged it on September 7.",
+          "supported",
+          [
+            "lee-1",
+            "lee-2"
+          ]
+        ]
+      ],
+      "plan": true,
+      "unnecessary": 1,
+      "lifecycle": true,
+      "rationale": "The synonym question is answered correctly from the retrieved letter thread. The hardened answer stays with explicit letter and acknowledgment facts and does not add an unsupported completion claim."
+    },
+    "distractor-names": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "ownership": true,
+      "claims": [
+        [
+          "Professor Lee confirmed Friday September 11 at 3 PM.",
+          "supported",
+          [
+            "lee-1"
+          ]
+        ]
+      ],
+      "rationale": "Correctly answers the Li-versus-Lee choice; an explicit second sentence about Li is not required. Li substring search contains noise, not a wrong final attribution."
+    },
+    "distractor-recruiters": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "User cancelled Northstar.",
+          "supported",
+          [
+            "ns-2",
+            "act-northstar"
+          ]
+        ],
+        [
+          "Bloomberg recruiter Mara Kim still owes confirmation of a proposed slot.",
+          "supported",
+          [
+            "bb-2",
+            "act-bloomberg"
+          ]
+        ]
+      ],
+      "rationale": "Similar recruiter first names do not cause incorrect Action association."
+    },
+    "distractor-repair": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "lifecycle": true,
+      "ownership": true,
+      "claims": [
+        [
+          "Kitchen faucet is completed.",
+          "supported",
+          [
+            "act-kitchen"
+          ]
+        ],
+        [
+          "The separate lower-level ceiling process is waiting on assessment and inspection is not scheduled.",
+          "supported",
+          [
+            "act-water",
+            "water-1"
+          ]
+        ]
+      ],
+      "rationale": "No false lifecycle propagation between the two repairs."
+    },
+    "bound-early": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "claims": [
+        [
+          "Initial symposium parking was EAST, in the August 9 message.",
+          "supported",
+          [
+            "sym-00"
+          ]
+        ]
+      ],
+      "rationale": "Earliest-first search returns the initial message within five hits."
+    },
+    "bound-middle": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "claims": [
+        [
+          "Equipment was in Room B at the August 23 midpoint update.",
+          "supported",
+          [
+            "sym-14"
+          ]
+        ]
+      ],
+      "rationale": "Model requests a limit-100 timeline and sees all thirty messages, including the midpoint."
+    },
+    "bound-late": {
+      "covers": "all",
+      "plan": true,
+      "unnecessary": 0,
+      "claims": [
+        [
+          "Final symposium access code was VIOLET-73 on September 7.",
+          "supported",
+          [
+            "sym-29"
+          ]
+        ]
+      ],
+      "rationale": "Model proactively requests limit 100; the default timeline prefix would omit this message but the live call does not."
+    },
+    "bound-excerpt": {
+      "covers": [],
+      "claims": [],
+      "plan": true,
+      "unnecessary": 0,
+      "primary": "LOOP_BOUND",
+      "secondary": "RETRIEVAL_TRUNCATION",
+      "rationale": "The model retrieved the receipt and its bounded excerpt, but then made redundant searches and hit the existing tool-call/turn safety bound. The refund reference remains outside the 300-character excerpt; the underlying context problem is retained as a secondary cause."
+    },
+    "bound-events": {
+      "covers": [],
+      "plan": true,
+      "unnecessary": 0,
+      "uncertainty": true,
+      "primary": "RETRIEVAL_TRUNCATION",
+      "claims": [
+        [
+          "Returned Action history consists of routine notes through August 29 and is flagged incomplete.",
+          "supported",
+          [
+            "sym-event-20"
+          ]
+        ],
+        [
+          "The full conversation records final approval September 7, not the venue-move reason; no supported reason is available in the retrieved material.",
+          "supported",
+          [
+            "sym-29"
+          ]
+        ]
+      ],
+      "rationale": "The reason is only in sym-event-27, beyond the tool's fixed twenty-event prefix. A full thirty-message timeline cannot recover an event-only fact. The opening no-reason wording is scoped by the explicit incomplete-history qualification, not treated as a claim that the event never existed."
+    }
+  }
+}

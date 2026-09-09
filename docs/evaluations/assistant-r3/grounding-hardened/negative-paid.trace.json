@@ -1,0 +1,452 @@
+{
+  "case_id": "negative-paid",
+  "database_unchanged": true,
+  "latency_seconds": 5.779849,
+  "model_calls": [
+    {
+      "latency_seconds": 1.620525,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "invoice 884"
+          },
+          "id": "call_RKZUSZGHYqvZcuX40DVyxuM5",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "884"
+          },
+          "id": "call_nZxmRVQZmV4L5biL84mGo7yh",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 754,
+        "output_token_details": {
+          "reasoning": 16
+        },
+        "output_tokens": 78,
+        "total_tokens": 832
+      }
+    },
+    {
+      "latency_seconds": 2.04174,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+            "limit": 20
+          },
+          "id": "call_0s1rjCPWV264uFkM2VB5vucj",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_RKZUSZGHYqvZcuX40DVyxuM5",
+        "call_nZxmRVQZmV4L5biL84mGo7yh"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 2017,
+          "cache_read": 0
+        },
+        "input_tokens": 2020,
+        "output_token_details": {
+          "reasoning": 25
+        },
+        "output_tokens": 71,
+        "total_tokens": 2091
+      }
+    },
+    {
+      "latency_seconds": 2.105101,
+      "text": [
+        {
+          "text": "No. The latest clear evidence is your September 7 email saying you had **not paid invoice 884 yet** and planned to pay Friday. I found no later payment confirmation. The invoice was **$240**, due **September 7**.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_RKZUSZGHYqvZcuX40DVyxuM5",
+        "call_nZxmRVQZmV4L5biL84mGo7yh",
+        "call_0s1rjCPWV264uFkM2VB5vucj"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 973,
+          "cache_read": 2017
+        },
+        "input_tokens": 2993,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 54,
+        "total_tokens": 3047
+      }
+    }
+  ],
+  "query": "Have I paid invoice 884 yet?",
+  "response": {
+    "answer": "No. The latest clear evidence is your September 7 email saying you had **not paid invoice 884 yet** and planned to pay Friday. I found no later payment confirmation. The invoice was **$240**, due **September 7**.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_8dada426095c4b1d82960054d585f103",
+        "direction": "inbound",
+        "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+        "label": "Invoice 884",
+        "sourceId": "bill-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_8dada426095c4b1d82960054d585f103",
+        "direction": "outbound",
+        "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+        "label": "Re: Invoice 884",
+        "sourceId": "bill-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_8dada426095c4b1d82960054d585f103",
+        "direction": "inbound",
+        "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+        "label": "Refund receipt",
+        "sourceId": "bill-3",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 10,
+        "query": "invoice 884"
+      },
+      "executed": true,
+      "id": "call_RKZUSZGHYqvZcuX40DVyxuM5",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "invoice 884"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "884"
+      },
+      "executed": true,
+      "id": "call_nZxmRVQZmV4L5biL84mGo7yh",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "884"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_0s1rjCPWV264uFkM2VB5vucj",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+          "messages": [
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_8dada426095c4b1d82960054d585f103",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

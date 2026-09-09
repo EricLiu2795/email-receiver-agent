@@ -1,0 +1,41 @@
+[
+  {
+    "literal_hits": [],
+    "oracle_hits": [
+      "water-1"
+    ],
+    "oracle_terms": "water intrusion",
+    "target": "water-1",
+    "user_terms": "basement leak"
+  },
+  {
+    "literal_hits": [],
+    "oracle_hits": [
+      "bb-1",
+      "bb-2"
+    ],
+    "oracle_terms": "Bloomberg",
+    "target": "bb-2",
+    "user_terms": "interview availability"
+  },
+  {
+    "literal_hits": [],
+    "oracle_hits": [
+      "bill-1",
+      "bill-2"
+    ],
+    "oracle_terms": "invoice 884",
+    "target": "bill-2",
+    "user_terms": "outstanding campus charge"
+  },
+  {
+    "literal_hits": [],
+    "oracle_hits": [
+      "lee-1",
+      "lee-2"
+    ],
+    "oracle_terms": "recommendation letter",
+    "target": "lee-1",
+    "user_terms": "academic endorsement"
+  }
+]

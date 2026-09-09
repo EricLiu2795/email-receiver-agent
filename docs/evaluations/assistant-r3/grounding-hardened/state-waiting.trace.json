@@ -1,0 +1,367 @@
+{
+  "case_id": "state-waiting",
+  "database_unchanged": true,
+  "latency_seconds": 7.175231,
+  "model_calls": [
+    {
+      "latency_seconds": 3.540077,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 50,
+            "state": "waiting_for_other_party"
+          },
+          "id": "call_8pDK4zxhum42sJA6zo2IuH5V",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 752,
+        "output_token_details": {
+          "reasoning": 13
+        },
+        "output_tokens": 50,
+        "total_tokens": 802
+      }
+    },
+    {
+      "latency_seconds": 3.623383,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "action_id": "act-li"
+          },
+          "id": "call_4g0QCrA6u0Rw8NOADE2Eqppy",
+          "name": "get_action_history",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "action_id": "act-bloomberg"
+          },
+          "id": "call_YWxxkv9TchvkKigvlB3x5AsB",
+          "name": "get_action_history",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "action_id": "act-water"
+          },
+          "id": "call_OlKlhUTxdF5dynESSjqZVrl8",
+          "name": "get_action_history",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+            "limit": 20
+          },
+          "id": "call_aszG8DKuZU7eIAqi5hDBL5ez",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+            "limit": 20
+          },
+          "id": "call_h9ceJLmcNE1nUKZm03hsIdgp",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+            "limit": 20
+          },
+          "id": "call_Zu6EiAgN9IDXGWedi4QA6sKU",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_8pDK4zxhum42sJA6zo2IuH5V"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1652,
+          "cache_read": 0
+        },
+        "input_tokens": 1655,
+        "output_token_details": {
+          "reasoning": 23
+        },
+        "output_tokens": 216,
+        "total_tokens": 1871
+      }
+    }
+  ],
+  "query": "What am I waiting on?",
+  "response": {
+    "answer": "I stopped after the Assistant's safety limit. The available read-only context may be incomplete; please narrow the question and try again.",
+    "error": {
+      "code": "safety_limit",
+      "message": "I stopped after the Assistant's safety limit. The available read-only context may be incomplete; please narrow the question and try again."
+    },
+    "matches": [],
+    "metadata": {
+      "model_turns": 2,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "list_actions"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_ea03c54ecb094007a7367f52140c9753",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_1cdfd361450741aab912d8111a40805a",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 50,
+        "state": "waiting_for_other_party"
+      },
+      "executed": true,
+      "id": "call_8pDK4zxhum42sJA6zo2IuH5V",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "action_id": "act-li"
+      },
+      "executed": false,
+      "id": "call_4g0QCrA6u0Rw8NOADE2Eqppy",
+      "name": "get_action_history",
+      "result": null,
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "action_id": "act-bloomberg"
+      },
+      "executed": false,
+      "id": "call_YWxxkv9TchvkKigvlB3x5AsB",
+      "name": "get_action_history",
+      "result": null,
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "action_id": "act-water"
+      },
+      "executed": false,
+      "id": "call_OlKlhUTxdF5dynESSjqZVrl8",
+      "name": "get_action_history",
+      "result": null,
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_ea03c54ecb094007a7367f52140c9753",
+        "limit": 20
+      },
+      "executed": false,
+      "id": "call_aszG8DKuZU7eIAqi5hDBL5ez",
+      "name": "get_conversation_timeline",
+      "result": null,
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_45ddcecb33f449cb855f67f16340ed02",
+        "limit": 20
+      },
+      "executed": false,
+      "id": "call_h9ceJLmcNE1nUKZm03hsIdgp",
+      "name": "get_conversation_timeline",
+      "result": null,
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_1cdfd361450741aab912d8111a40805a",
+        "limit": 20
+      },
+      "executed": false,
+      "id": "call_Zu6EiAgN9IDXGWedi4QA6sKU",
+      "name": "get_conversation_timeline",
+      "result": null,
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 2
+}

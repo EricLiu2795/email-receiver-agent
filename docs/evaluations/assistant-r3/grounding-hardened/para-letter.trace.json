@@ -1,0 +1,490 @@
+{
+  "case_id": "para-letter",
+  "database_unchanged": true,
+  "latency_seconds": 9.646291,
+  "model_calls": [
+    {
+      "latency_seconds": 2.732355,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "academic endorsement"
+          },
+          "id": "call_UwU5OxQLLB1wEoHtF0nmRsBO",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 752,
+        "output_token_details": {
+          "reasoning": 13
+        },
+        "output_tokens": 39,
+        "total_tokens": 791
+      }
+    },
+    {
+      "latency_seconds": 2.178747,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "endorsement"
+          },
+          "id": "call_6une3UGXErLcXCmXpXV3QmIk",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_UwU5OxQLLB1wEoHtF0nmRsBO"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 836,
+        "output_token_details": {
+          "reasoning": 7
+        },
+        "output_tokens": 33,
+        "total_tokens": 869
+      }
+    },
+    {
+      "latency_seconds": 1.907989,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "recommendation"
+          },
+          "id": "call_34Z9SqPvXtU78LqfQAdFvt3g",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "academic"
+          },
+          "id": "call_WQ2kBTQPmI8iyQhqdTy6BXaz",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "reference letter"
+          },
+          "id": "call_NfQIV3mxMmWSAUrfbBlSGf9E",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_UwU5OxQLLB1wEoHtF0nmRsBO",
+        "call_6une3UGXErLcXCmXpXV3QmIk"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 914,
+        "output_token_details": {
+          "reasoning": 11
+        },
+        "output_tokens": 92,
+        "total_tokens": 1006
+      }
+    },
+    {
+      "latency_seconds": 1.292396,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+            "limit": 20
+          },
+          "id": "call_NiHZlP6oO4lyQg0EZsATbt5L",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_UwU5OxQLLB1wEoHtF0nmRsBO",
+        "call_6une3UGXErLcXCmXpXV3QmIk",
+        "call_34Z9SqPvXtU78LqfQAdFvt3g",
+        "call_WQ2kBTQPmI8iyQhqdTy6BXaz",
+        "call_NfQIV3mxMmWSAUrfbBlSGf9E"
+      ],
+      "turn": 4,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1676,
+          "cache_read": 0
+        },
+        "input_tokens": 1679,
+        "output_token_details": {
+          "reasoning": 9
+        },
+        "output_tokens": 55,
+        "total_tokens": 1734
+      }
+    },
+    {
+      "latency_seconds": 1.517849,
+      "text": [
+        {
+          "text": "Yes. Professor Lee emailed on September 6, 2026, confirming that your recommendation letter had been sent. You acknowledged this on September 7.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_UwU5OxQLLB1wEoHtF0nmRsBO",
+        "call_6une3UGXErLcXCmXpXV3QmIk",
+        "call_34Z9SqPvXtU78LqfQAdFvt3g",
+        "call_WQ2kBTQPmI8iyQhqdTy6BXaz",
+        "call_NfQIV3mxMmWSAUrfbBlSGf9E",
+        "call_NiHZlP6oO4lyQg0EZsATbt5L"
+      ],
+      "turn": 5,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 658,
+          "cache_read": 1676
+        },
+        "input_tokens": 2337,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 35,
+        "total_tokens": 2372
+      }
+    }
+  ],
+  "query": "Was my academic endorsement dispatched?",
+  "response": {
+    "answer": "Yes. Professor Lee emailed on September 6, 2026, confirming that your recommendation letter had been sent. You acknowledged this on September 7.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 5,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a2c92341b05342f991427d16eaa850a9",
+        "direction": "inbound",
+        "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+        "label": "Recommendation letter",
+        "sourceId": "lee-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a2c92341b05342f991427d16eaa850a9",
+        "direction": "outbound",
+        "excerpt": "Thank you for sending the letter.",
+        "label": "Re: Recommendation letter",
+        "sourceId": "lee-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "academic endorsement"
+      },
+      "executed": true,
+      "id": "call_UwU5OxQLLB1wEoHtF0nmRsBO",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "academic endorsement"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "endorsement"
+      },
+      "executed": true,
+      "id": "call_6une3UGXErLcXCmXpXV3QmIk",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "endorsement"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "recommendation"
+      },
+      "executed": true,
+      "id": "call_34Z9SqPvXtU78LqfQAdFvt3g",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "direction": "inbound",
+              "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "lee-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+                "source_id": "lee-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.lee@example.test",
+              "sender_name": "Professor Lee",
+              "subject": "Recommendation letter",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "direction": "outbound",
+              "excerpt": "Thank you for sending the letter.",
+              "matched_fields": [
+                "subject"
+              ],
+              "message_id": "lee-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+                "source_id": "lee-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "professor.lee@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Recommendation letter",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "source_id": "lee-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "source_id": "lee-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "recommendation"
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "academic"
+      },
+      "executed": true,
+      "id": "call_WQ2kBTQPmI8iyQhqdTy6BXaz",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "academic"
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "reference letter"
+      },
+      "executed": true,
+      "id": "call_NfQIV3mxMmWSAUrfbBlSGf9E",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "reference letter"
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_NiHZlP6oO4lyQg0EZsATbt5L",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+          "messages": [
+            {
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "direction": "inbound",
+              "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+              "message_id": "lee-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+                "source_id": "lee-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.lee@example.test",
+              "sender_name": "Professor Lee",
+              "subject": "Recommendation letter",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "direction": "outbound",
+              "excerpt": "Thank you for sending the letter.",
+              "message_id": "lee-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+                "source_id": "lee-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "professor.lee@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Recommendation letter",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "source_id": "lee-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a2c92341b05342f991427d16eaa850a9",
+              "source_id": "lee-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 4,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 5
+}
