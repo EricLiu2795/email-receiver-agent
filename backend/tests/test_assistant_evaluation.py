@@ -1,6 +1,7 @@
 """Offline tests for the evaluation harness, not an agent quality benchmark."""
 
 from copy import deepcopy
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -10,8 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 
 from langchain_core.messages import AIMessage
 from evaluation.assistant_eval.dataset import cases, seed, validate_dataset
-from evaluation.assistant_eval.runner import run_case, digest, OfflineModel, lexical_probes
-from evaluation.assistant_eval.metrics import mechanical, context_records, validate_review
+from evaluation.assistant_eval.runner import run_case, digest, OfflineModel, lexical_probes, write_json
+from evaluation.assistant_eval.metrics import mechanical, context_records, validate_review, summarize
+from evaluation.assistant_eval.review import bind, fingerprint
 from assistant.retrieval import AssistantRetrievalService
 from assistant.langgraph_tools import AssistantReadOnlyToolset
 
@@ -138,6 +140,88 @@ class AssistantEvaluationTests(unittest.TestCase):
         self.assertEqual(trace["total_turns"], 6)
         self.assertFalse(trace["tool_calls"][-1]["executed"])
         self.assertTrue(mechanical(self.cases["state-waiting"], trace, self.catalog)["loop_bound_hit"])
+
+    def artifact(self):
+        directory = Path(self.temp.name) / "artifact"
+        directory.mkdir()
+        case = self.cases["history-li"]
+        trace = run_case(self.path, case, OfflineModel)
+        dataset = {"fixtures": {}, "cases": [case]}
+        write_json(directory / "dataset.json", dataset)
+        write_json(directory / "manifest.json", {"dataset_hash": digest(dataset), "live": False})
+        write_json(directory / "catalog.json", self.catalog)
+        write_json(directory / "history-li.trace.json", trace)
+        return directory, trace
+
+    def test_unreviewed_answers_are_not_automatically_awarded_semantic_credit(self):
+        directory, _ = self.artifact()
+        score = summarize(directory)
+        self.assertIsNone(score["agent_metrics"]["answer_fact_coverage"])
+        self.assertIsNone(score["agent_metrics"]["unsupported_claim_rate"])
+        self.assertEqual(score["dataset"]["reviewed_agent_cases"], 0)
+
+    def test_notes_binding_preserves_judgments_and_rejects_stale_run(self):
+        directory, trace = self.artifact()
+        notes = {"run_fingerprint": fingerprint(directory), "reviewer": "offline test",
+                 "method": "explicit fake-trace review", "cases": {"history-li": {
+                     "covers": [], "claims": [], "plan": False, "unnecessary": 0,
+                     "primary": "TOOL_SELECTION", "rationale": "No tool was selected."}}}
+        reviews = bind(directory, notes)
+        self.assertEqual(reviews["cases"]["history-li"]["trace_hash"], digest(trace))
+        write_json(directory / "reviews.json", reviews)
+        score = summarize(directory, directory / "reviews.json")
+        self.assertEqual(score["failure_counts"], {"TOOL_SELECTION": 1})
+        self.assertEqual(score["agent_metrics"]["answer_fact_coverage"], 0)
+        notes["run_fingerprint"] = "different-run"
+        with self.assertRaises(ValueError):
+            bind(directory, notes)
+
+    def test_failed_review_requires_a_primary_diagnosis(self):
+        directory, trace = self.artifact()
+        reviews = {"cases": {"history-li": {
+            "trace_hash": digest(trace), "covered_facts": [], "claims": [],
+            "primary_failure": None, "valid_tool_plan": False, "rationale": "Missing context."}}}
+        write_json(directory / "reviews.json", reviews)
+        with self.assertRaisesRegex(ValueError, "primary cause"):
+            summarize(directory, directory / "reviews.json")
+
+    def test_known_source_with_fabricated_excerpt_fails_integrity(self):
+        fake = Fake([call("search_evidence", {"query": "Professor Li"}), AIMessage(content="Found.")])
+        trace = run_case(self.path, self.cases["history-li"], lambda: fake)
+        self.assertTrue(trace["response"]["provenance"])
+        trace["response"]["provenance"][0]["excerpt"] = "Professor Li cancelled all projects."
+        self.assertFalse(mechanical(self.cases["history-li"], trace, self.catalog)["source_integrity"])
+
+    def test_committed_baseline_scores_reproduce_without_network(self):
+        directory = Path(__file__).resolve().parents[2] / "docs/evaluations/assistant-r3/baseline"
+        expected = json.loads((directory / "metrics-final.json").read_text(encoding="utf-8"))
+        self.assertEqual(summarize(directory, directory / "reviews-final.json"), expected)
+        self.assertEqual(expected["dataset"]["reviewed_agent_cases"], 34)
+
+    def test_committed_live_context_obeys_actual_tool_and_api_bounds(self):
+        directory = Path(__file__).resolve().parents[2] / "docs/evaluations/assistant-r3/baseline"
+        text_fields = {"goal", "resolution_description", "reason", "reason_code",
+                       "subject", "excerpt", "sender_name", "sender_email"}
+        def check(value, key=""):
+            if isinstance(value, str) and key in text_fields:
+                self.assertLessEqual(len(value), 300)
+            elif isinstance(value, list):
+                for item in value:
+                    check(item)
+            elif isinstance(value, dict):
+                for field, item in value.items():
+                    check(item, field)
+        for path in directory.glob("*.trace.json"):
+            trace = json.loads(path.read_text(encoding="utf-8"))
+            self.assertTrue(trace["database_unchanged"])
+            self.assertLessEqual(len(trace["response"]["answer"]), 4000)
+            self.assertLessEqual(len(trace["response"]["provenance"]), 40)
+            for tool_call in trace["tool_calls"]:
+                if tool_call["executed"] and tool_call["result"].get("ok"):
+                    result = tool_call["result"]["result"]
+                    check(result)
+                    for field, limit in (("actions", 50), ("hits", 50), ("events", 20), ("messages", 100)):
+                        self.assertLessEqual(len(result.get(field, [])), limit)
 
 
 if __name__ == "__main__":

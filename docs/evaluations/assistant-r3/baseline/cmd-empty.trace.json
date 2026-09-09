@@ -1,0 +1,22 @@
+{
+  "case_id": "cmd-empty",
+  "database_unchanged": true,
+  "latency_seconds": 0.001391,
+  "model_calls": [],
+  "query": "/search nonexistent-quasar",
+  "response": {
+    "answer": "I couldn't find matching evidence in the retrieved data. This does not establish that an Action, email, or reply does not exist. Try a name, subject, or more specific question.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "action_ids": [],
+      "command": "/search",
+      "model_turns": 0
+    },
+    "mode": "command",
+    "provenance": []
+  },
+  "retries": 0,
+  "tool_calls": [],
+  "total_turns": 0
+}

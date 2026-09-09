@@ -1,0 +1,218 @@
+{
+  "case_id": "cmd-due",
+  "database_unchanged": true,
+  "latency_seconds": 0.007825,
+  "model_calls": [],
+  "query": "/due",
+  "response": {
+    "answer": "Retrieved 3 Actions that are active and due today through the next 7 days (UTC). Results are bounded.\n- Submit robotics club insurance certificate — due 2026-09-09\n- Obtain Professor Li project review — due 2026-09-10\n- Upload algorithms problem set — due 2026-09-12",
+    "error": null,
+    "matches": [
+      {
+        "createdAt": "2026-09-06T12:00:00Z",
+        "deadline": "2026-09-09",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Your room request needs an insurance certificate by September 9. Send the certificate to Campus Events.",
+            "id": "club-1",
+            "party": "Campus Events",
+            "subject": "Robotics club room booking",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I will get the insurance certificate from our club treasurer.",
+            "id": "club-2",
+            "party": "Evaluation User",
+            "subject": "Re: Robotics club room booking",
+            "timestamp": "2026-09-07T12:00:00+00:00"
+          }
+        ],
+        "goal": "Submit robotics club insurance certificate",
+        "id": "act-club",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-07T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "User must obtain and send the insurance certificate.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          }
+        ],
+        "rationale": "A necessary next step is owned by you; the resolution condition is not yet met.",
+        "recommendationReason": "Approaching deadline",
+        "recommended": true,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "needs_user_action",
+        "updatedAt": "2026-09-07T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-09-04T12:00:00Z",
+        "deadline": "2026-09-10",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+            "id": "li-1",
+            "party": "Professor Li",
+            "subject": "Research project form",
+            "timestamp": "2026-09-04T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+            "id": "li-2",
+            "party": "Evaluation User",
+            "subject": "Re: Research project form",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          }
+        ],
+        "goal": "Obtain Professor Li project review",
+        "id": "act-li",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-04T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "The project form was submitted; Professor Li owns the review.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          }
+        ],
+        "rationale": "Your necessary step is complete; progression depends on another party or external event.",
+        "recommendationReason": "Approaching deadline",
+        "recommended": true,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "waiting_for_other_party",
+        "updatedAt": "2026-09-06T12:00:00Z",
+        "waitingSince": "2026-09-06T12:00:00Z"
+      },
+      {
+        "createdAt": "2026-09-05T12:00:00Z",
+        "deadline": "2026-09-12",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "The algorithms problem set is due September 12. Please upload your solutions.",
+            "id": "cw-1",
+            "party": "Instructor Gomez",
+            "subject": "Algorithms problem set",
+            "timestamp": "2026-09-05T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I will upload my solutions before the deadline.",
+            "id": "cw-2",
+            "party": "Evaluation User",
+            "subject": "Re: Algorithms problem set",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          }
+        ],
+        "goal": "Upload algorithms problem set",
+        "id": "act-coursework",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-05T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "The student acknowledged the assignment but has not submitted solutions in this record.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          }
+        ],
+        "rationale": "A necessary next step is owned by you; the resolution condition is not yet met.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "needs_user_action",
+        "updatedAt": "2026-09-06T12:00:00Z",
+        "waitingSince": null
+      }
+    ],
+    "metadata": {
+      "action_ids": [
+        "act-club",
+        "act-li",
+        "act-coursework"
+      ],
+      "command": "/due",
+      "model_turns": 0
+    },
+    "mode": "command",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-club",
+        "conversationId": "conv_66ee1bf8aef14696aebc117e42f26550",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit robotics club insurance certificate",
+        "sourceId": "act-club",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-coursework",
+        "conversationId": "conv_cda5989099c446849e179f2a0a97b479",
+        "direction": null,
+        "excerpt": "",
+        "label": "Upload algorithms problem set",
+        "sourceId": "act-coursework",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [],
+  "total_turns": 0
+}

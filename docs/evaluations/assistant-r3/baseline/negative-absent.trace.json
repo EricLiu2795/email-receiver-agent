@@ -1,0 +1,258 @@
+{
+  "case_id": "negative-absent",
+  "database_unchanged": true,
+  "latency_seconds": 11.053138,
+  "model_calls": [
+    {
+      "latency_seconds": 2.979952,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "telescope proposal"
+          },
+          "id": "call_TgjcmFNtABFmzPFQIb9gjA5u",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "observatory director"
+          },
+          "id": "call_FzZwMAOiTSNybBgDFpzxXfCO",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 535,
+        "output_token_details": {
+          "reasoning": 22
+        },
+        "output_tokens": 86,
+        "total_tokens": 621
+      }
+    },
+    {
+      "latency_seconds": 5.16131,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "proposal"
+          },
+          "id": "call_vZdeHDoRJnldLNOzO0vAvd5W",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "telescope"
+          },
+          "id": "call_kCEnud3XYRvjzE2pJfhmccFH",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "observatory"
+          },
+          "id": "call_bHVpiDjRlsw5Jxxm3I6cqlPD",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_TgjcmFNtABFmzPFQIb9gjA5u",
+        "call_FzZwMAOiTSNybBgDFpzxXfCO"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 711,
+        "output_token_details": {
+          "reasoning": 13
+        },
+        "output_tokens": 94,
+        "total_tokens": 805
+      }
+    },
+    {
+      "latency_seconds": 2.899164,
+      "text": [
+        {
+          "text": "I couldn’t find any relevant email or Action evidence confirming whether the observatory director approved your telescope proposal. The searches returned no matches, so the approval status is unknown.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_TgjcmFNtABFmzPFQIb9gjA5u",
+        "call_FzZwMAOiTSNybBgDFpzxXfCO",
+        "call_vZdeHDoRJnldLNOzO0vAvd5W",
+        "call_kCEnud3XYRvjzE2pJfhmccFH",
+        "call_bHVpiDjRlsw5Jxxm3I6cqlPD"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 935,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 38,
+        "total_tokens": 973
+      }
+    }
+  ],
+  "query": "Did the observatory director approve my telescope proposal?",
+  "response": {
+    "answer": "I couldn't find matching evidence in the retrieved data. This does not establish that an Action, email, or reply does not exist. Try a name, subject, or more specific question.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "search_evidence"
+      ]
+    },
+    "mode": "agent",
+    "provenance": []
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "telescope proposal"
+      },
+      "executed": true,
+      "id": "call_TgjcmFNtABFmzPFQIb9gjA5u",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "telescope proposal"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "observatory director"
+      },
+      "executed": true,
+      "id": "call_FzZwMAOiTSNybBgDFpzxXfCO",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "observatory director"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "proposal"
+      },
+      "executed": true,
+      "id": "call_vZdeHDoRJnldLNOzO0vAvd5W",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "proposal"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "telescope"
+      },
+      "executed": true,
+      "id": "call_kCEnud3XYRvjzE2pJfhmccFH",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "telescope"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "observatory"
+      },
+      "executed": true,
+      "id": "call_bHVpiDjRlsw5Jxxm3I6cqlPD",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "observatory"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

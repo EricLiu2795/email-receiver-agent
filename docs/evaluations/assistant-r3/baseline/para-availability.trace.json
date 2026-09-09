@@ -1,0 +1,591 @@
+{
+  "case_id": "para-availability",
+  "database_unchanged": true,
+  "latency_seconds": 11.534259,
+  "model_calls": [
+    {
+      "latency_seconds": 2.502094,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "interview availability"
+          },
+          "id": "call_Ai6zCDbYpHWVnzXI1CcA6B2E",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 532,
+        "output_token_details": {
+          "reasoning": 12
+        },
+        "output_tokens": 39,
+        "total_tokens": 571
+      }
+    },
+    {
+      "latency_seconds": 2.780963,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "interview"
+          },
+          "id": "call_JDDJa64CX9RSNufFMmbKse2G",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "availability"
+          },
+          "id": "call_SGqW75n1rLhzZUwRkKtNTOvm",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_Ai6zCDbYpHWVnzXI1CcA6B2E"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 617,
+        "output_token_details": {
+          "reasoning": 8
+        },
+        "output_tokens": 69,
+        "total_tokens": 686
+      }
+    },
+    {
+      "latency_seconds": 3.437102,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+            "limit": 20
+          },
+          "id": "call_cYhIfjPSrPyHABlWdaoJuU0j",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+            "limit": 20
+          },
+          "id": "call_oBGUHx2SrYQxbBmHH3zdf9vR",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_Ai6zCDbYpHWVnzXI1CcA6B2E",
+        "call_JDDJa64CX9RSNufFMmbKse2G",
+        "call_SGqW75n1rLhzZUwRkKtNTOvm"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1857,
+          "cache_read": 0
+        },
+        "input_tokens": 1860,
+        "output_token_details": {
+          "reasoning": 32
+        },
+        "output_tokens": 135,
+        "total_tokens": 1995
+      }
+    },
+    {
+      "latency_seconds": 2.799066,
+      "text": [
+        {
+          "text": "Yes—for the Bloomberg interview, you emailed availability on September 5: Tuesday at 10 AM or Thursday at 2 PM.\n\nFor Northstar, you withdrew instead of providing availability.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_Ai6zCDbYpHWVnzXI1CcA6B2E",
+        "call_JDDJa64CX9RSNufFMmbKse2G",
+        "call_SGqW75n1rLhzZUwRkKtNTOvm",
+        "call_cYhIfjPSrPyHABlWdaoJuU0j",
+        "call_oBGUHx2SrYQxbBmHH3zdf9vR"
+      ],
+      "turn": 4,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1351,
+          "cache_read": 1857
+        },
+        "input_tokens": 3211,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 41,
+        "total_tokens": 3252
+      }
+    }
+  ],
+  "query": "Did I send my interview availability?",
+  "response": {
+    "answer": "Yes—for the Bloomberg interview, you emailed availability on September 5: Tuesday at 10 AM or Thursday at 2 PM.\n\nFor Northstar, you withdrew instead of providing availability.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 4,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "get_conversation_timeline",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b2aa270493f747678b470bd6d716b5c5",
+        "direction": "inbound",
+        "excerpt": "Can you interview on Friday?",
+        "label": "Northstar interview",
+        "sourceId": "ns-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-03T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b2aa270493f747678b470bd6d716b5c5",
+        "direction": "outbound",
+        "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+        "label": "Re: Northstar interview",
+        "sourceId": "ns-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_3ed2aa4445e74ffc9c10c40a98732fcd",
+        "direction": "inbound",
+        "excerpt": "The interview skills workshop and wet-weather picnic are optional.",
+        "label": "Weekly digest",
+        "sourceId": "noise-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "interview availability"
+      },
+      "executed": true,
+      "id": "call_Ai6zCDbYpHWVnzXI1CcA6B2E",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "interview availability"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "interview"
+      },
+      "executed": true,
+      "id": "call_JDDJa64CX9RSNufFMmbKse2G",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "direction": "outbound",
+              "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "ns-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                "source_id": "ns-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "mara.chen@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Northstar interview",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_3ed2aa4445e74ffc9c10c40a98732fcd",
+              "direction": "inbound",
+              "excerpt": "The interview skills workshop and wet-weather picnic are optional.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "noise-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_3ed2aa4445e74ffc9c10c40a98732fcd",
+                "source_id": "noise-1",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.news@example.test",
+              "sender_name": "Campus News",
+              "subject": "Weekly digest",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_3ed2aa4445e74ffc9c10c40a98732fcd",
+              "source_id": "noise-1",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "interview"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "availability"
+      },
+      "executed": true,
+      "id": "call_SGqW75n1rLhzZUwRkKtNTOvm",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "availability"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_cYhIfjPSrPyHABlWdaoJuU0j",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+          "messages": [
+            {
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_oBGUHx2SrYQxbBmHH3zdf9vR",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+          "messages": [
+            {
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "direction": "outbound",
+              "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+              "message_id": "ns-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                "source_id": "ns-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "mara.chen@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Northstar interview",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 4
+}

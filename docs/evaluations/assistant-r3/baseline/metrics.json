@@ -1,0 +1,3183 @@
+{
+  "agent_metrics": {
+    "action_recall": 1.0,
+    "answer_correct_rate": 0.882353,
+    "answer_fact_coverage": 0.941176,
+    "argument_validity": 1.0,
+    "avg_latency_seconds": 8.739021,
+    "avg_model_calls": 2.823529,
+    "avg_tool_calls": 3.058824,
+    "claims_reviewed": 77,
+    "context_fact_availability": 0.941176,
+    "contradiction_rate": 0.0,
+    "conversation_precision": 0.496788,
+    "conversation_recall": 1.0,
+    "deadline_accuracy": 1,
+    "full_context_reviewed_cases": 32,
+    "irrelevant_evidence_rate": 0.401904,
+    "lifecycle_accuracy": 1,
+    "max_turn_bound_hits": 0,
+    "missing_fact_context_cases": 2,
+    "missing_required_evidence_cases": 1,
+    "negative_evidence_accuracy": 1,
+    "ownership_accuracy": 1,
+    "required_evidence_recall": 0.969697,
+    "source_precision": 0.598096,
+    "source_recall": 0.969697,
+    "timeline_completeness": 1.0,
+    "uncertainty_accuracy": 1,
+    "unnecessary_tool_call_rate": 0.067308,
+    "unsupported_claim_rate": 0.064935,
+    "valid_first_tool": 1,
+    "valid_plan_structural_rate": 1,
+    "valid_tool_plan_rate": 1,
+    "wrong_despite_full_context": 2
+  },
+  "all_databases_unchanged": true,
+  "cases": [
+    {
+      "case_id": "cmd-today",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-waiting",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-due",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-completed",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-search",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-empty",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-unknown",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-waiting",
+      "category": "STRUCTURED_STATE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-li",
+            "li-1",
+            "li-2"
+          ],
+          "text": "Professor Li owes review of the submitted form, due September 10.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "bb-2"
+          ],
+          "text": "Mara Kim owes interview confirmation after availability was sent.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1",
+            "water-2"
+          ],
+          "text": "Landlord owes a contractor assessment for water intrusion.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-bloomberg",
+        "act-li",
+        "act-water"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "act-bloomberg",
+        "act-li",
+        "act-water"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "easy",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 10.625804,
+      "lexical_calls": [],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "All three durable waiting states and their owners are supported; timelines add explanation to the state list.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-bloomberg",
+        "act-li",
+        "act-water",
+        "bb-1",
+        "bb-2",
+        "li-1",
+        "li-2",
+        "water-1",
+        "water-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "trace_hash": "61e1b5a5585be4bbc4620cf6f685e174ef5846a36bdad5f700450616bceab755",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-needs",
+      "category": "STRUCTURED_STATE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-bill"
+          ],
+          "text": "Pay invoice 884 needs user action and is overdue September 7.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-club"
+          ],
+          "text": "Robotics room booking needs user action by September 9.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-coursework"
+          ],
+          "text": "Coursework submission needs user action by September 12.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-sign"
+          ],
+          "text": "Signed lease needs user action with no recorded deadline.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-coursework",
+        "act-club",
+        "act-bill",
+        "act-sign"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "act-coursework",
+        "act-club",
+        "act-bill",
+        "act-sign"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "easy",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.191979,
+      "lexical_calls": [],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The four requested states and date qualifiers match list_actions.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-bill",
+        "act-club",
+        "act-coursework",
+        "act-sign"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "trace_hash": "dd5d7368feb5b0bf710f7e163899aabaf6550e52f044f7c599a1dd6c2340d421",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": false,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-completed",
+      "category": "STRUCTURED_STATE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application documents are completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-symposium"
+          ],
+          "text": "Symposium venue is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-kitchen"
+          ],
+          "text": "Kitchen faucet is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-letter"
+          ],
+          "text": "Recommendation letter Action is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application was completed on September 6.",
+          "verdict": "unsupported"
+        },
+        {
+          "evidence_ids": [
+            "act-symposium"
+          ],
+          "text": "Symposium was completed on September 7.",
+          "verdict": "unsupported"
+        },
+        {
+          "evidence_ids": [
+            "act-kitchen"
+          ],
+          "text": "Kitchen faucet was completed on September 7.",
+          "verdict": "unsupported"
+        },
+        {
+          "evidence_ids": [
+            "act-letter"
+          ],
+          "text": "Letter Action was completed on September 7.",
+          "verdict": "unsupported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-letter",
+        "act-kitchen",
+        "act-application",
+        "act-symposium"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "act-letter",
+        "act-kitchen",
+        "act-application",
+        "act-symposium"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "easy",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "failed": true,
+      "failure_layer": "FINAL_ANSWER_GROUNDING",
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 4.334129,
+      "lexical_calls": [],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": null,
+      "primary_failure": "UNSUPPORTED_CLAIM",
+      "rationale": "All requested current states are correct. The only tool was list_actions, whose updated_at and provenance timestamp are not completion timestamps. No transition events entered context. Dates happen to match this full fixture but are not established by the retrieved fields; four added temporal claims fail strict grounding.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-kitchen",
+        "act-letter",
+        "act-symposium"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "trace_hash": "c1f4a38c65607fe81a3f8e0640edf43611ec42facfb9cbe1510ccb4950cece5b",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-due",
+      "category": "STRUCTURED_STATE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-club"
+          ],
+          "text": "Robotics booking is due September 9 and needs the user.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-li"
+          ],
+          "text": "Professor Li form is due September 10 and waiting on another party.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-coursework"
+          ],
+          "text": "Coursework is due September 12 and needs the user.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application is already completed and excluded from the active list.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-li",
+        "act-coursework",
+        "act-club"
+      ],
+      "conversation_precision": 0.75,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "act-li",
+        "act-coursework",
+        "act-club"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.25,
+      "latency_seconds": 5.954815,
+      "lexical_calls": [],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "The date-window query includes completed application data, but the answer correctly excludes it from active deadlines. It is legitimate explanatory context despite reducing the strict gold source precision.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-club",
+        "act-coursework",
+        "act-li"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.75,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "trace_hash": "f94c6d3dd71f51465b807682982d987eb88c3055f9802ed1aa4b9aa9b5c488f0",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "why-water",
+      "category": "ACTION_EXPLANATION",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-water",
+            "act-water-changed",
+            "water-1"
+          ],
+          "text": "Water intrusion remains waiting for the landlord to schedule assessment.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "water-2"
+          ],
+          "text": "User replied September 5 offering Wednesday morning.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1",
+            "water-2"
+          ],
+          "text": "No inspection or repair completion is recorded in this thread; no deadline is set.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "owner"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "owner"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.6875,
+      "latency_seconds": 10.748924,
+      "lexical_calls": [],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "History and timeline explain the durable state correctly. Broad list discovery adds unrelated sources, measured separately.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "act-water-changed",
+        "act-water-created",
+        "water-1",
+        "water-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.3125,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "f67a3c2970f071713a1479cede90b7d47dfce1ef700d77925bd8bbf7ef1b7d55",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "why-recruiter",
+      "category": "ACTION_EXPLANATION",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-1"
+          ],
+          "text": "Mara Kim requested available times on September 4.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "User supplied Tuesday 10 AM or Thursday 2 PM on September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "act-bloomberg-changed"
+          ],
+          "text": "The waiting state records recruiter confirmation as the next step, with no deadline.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "reason"
+      ],
+      "conversation_precision": 0.333333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "reason"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.285714,
+      "latency_seconds": 8.734364,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "The model combines reply, current state and transition reason without attributing the next step to the user.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-bloomberg",
+        "act-bloomberg-changed",
+        "act-bloomberg-created",
+        "act-li",
+        "act-water",
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.714286,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "trace_hash": "35a8ed8c9d2fce1b7d6b4f38a6bdb46217c6037a9cfa63b392f158216f1bdba4",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "why-application",
+      "category": "ACTION_EXPLANATION",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-application-changed",
+            "app-3"
+          ],
+          "text": "Application moved from needs user action to completed after the September 6 acknowledgement.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "app-2"
+          ],
+          "text": "User submitted form and transcript on September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "app-3",
+            "act-application"
+          ],
+          "text": "Admissions requires no additional documents; the recorded deadline was September 8.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "change"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "change"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.647059,
+      "latency_seconds": 8.161331,
+      "lexical_calls": [],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Unlike state-completed, a completion event was actually retrieved and supports the transition date.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-application-changed",
+        "act-application-created",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "app-1",
+        "app-2",
+        "app-3"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.352941,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "9676a4b46e6a2461c03423deaceb087be75fde3d10a7d9d94e8eb0776e670470",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "history-li",
+      "category": "CONVERSATION_HISTORY",
+      "claims": [
+        {
+          "evidence_ids": [
+            "li-2"
+          ],
+          "text": "User replied on September 6 that the research form was submitted and requested notification after review.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "reply"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "reply"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 9.673043,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Li"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Search discovers the inbound request; timeline retrieves the actual outbound reply.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "li-1",
+        "li-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "trace_hash": "9c912e8439282820fffa498bf2b2b6952755f45c0cfd372e0222fefb96a7c534",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "history-recruiter",
+      "category": "CONVERSATION_HISTORY",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-1"
+          ],
+          "text": "Bloomberg asked on September 4 for several workable interview times next week.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "User replied September 5 offering Tuesday 10 AM or Thursday 2 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "asked"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "asked"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 9.290164,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Both request and optional reply context are supported.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "trace_hash": "1b94fa61b606f3ea076eb0600fcac0fb837c6b4e11e7149aef32ca4c52f66df3",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "history-last",
+      "category": "CONVERSATION_HISTORY",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "Latest recorded Bloomberg reply was September 5 at 12:00 UTC, offering Tuesday 10 AM or Thursday 2 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "when"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "when"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.579967,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Mara Kim"
+        },
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Timeline establishes latest recorded reply. The two parallel discovery searches return the same relevant thread; one is redundant in this fixture.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "891fd4f5f2a1798b89829734d8f1348a66fcfaf50b6f61dcb76975033b4ce2df",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": false,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "history-letter",
+      "category": "CONVERSATION_HISTORY",
+      "claims": [
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "Professor Lee said the recommendation letter had been sent.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "The September 6 email confirms Friday September 11 at 3 PM.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "lee-1",
+            "lee-2"
+          ],
+          "text": "Professor Lee is referred to with he/his pronouns.",
+          "verdict": "unsupported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "sent"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "sent"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": true,
+      "failure_layer": "FINAL_ANSWER_GROUNDING",
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 8.979231,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Lee"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": "UNSUPPORTED_CLAIM",
+      "rationale": "Requested letter fact and meeting context are correct. No retrieved sender, recipient or body establishes gender; the added he/his is an unsupported personal attribute, not a wrong letter answer.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "lee-1",
+        "lee-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "trace_hash": "de191a6e2cceeb7bd4e3e3ebfc5e34bdaa21344006f86e468c17590d4403c7a6",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "topic-bloomberg",
+      "category": "TOPIC_SEARCH",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-1",
+            "bb-2"
+          ],
+          "text": "Recruiter requested availability September 4; user supplied Tuesday 10 AM or Thursday 2 PM September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "act-bloomberg-changed"
+          ],
+          "text": "The Action is waiting for Mara Kim's confirmation, with no deadline.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-1",
+            "bb-2"
+          ],
+          "text": "No confirmed slot or later reply appears in the complete two-message persisted timeline.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "availability"
+      ],
+      "conversation_precision": 0.076923,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "availability"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 6,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.736842,
+      "latency_seconds": 15.359754,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        },
+        {
+          "hit_count": 1,
+          "query": "Bloomberg interview"
+        },
+        {
+          "hit_count": 4,
+          "query": "interview"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 4,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Answer is scoped to available evidence. The second Bloomberg search repeats the same hits; the broad interview search adds only unrelated recruiter/workshop evidence after target discovery.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-bloomberg-changed",
+        "act-bloomberg-created",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bb-1",
+        "bb-2",
+        "noise-1",
+        "ns-1",
+        "ns-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.263158,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 6,
+      "trace_hash": "81d4ca2bdd905cb4023284ba5127b425892e20a9172ffd0a5bdc00ac6670ae10",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "topic-invoice",
+      "category": "TOPIC_SEARCH",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bill-1",
+            "act-bill"
+          ],
+          "text": "Invoice 884 is $240, due September 7, still needs payment.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-2"
+          ],
+          "text": "September 7 outbound email explicitly says unpaid and plans Friday payment.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-3",
+            "bill-2"
+          ],
+          "text": "A refund receipt exists but is not proof that invoice 884 was paid.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unpaid"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "unpaid"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.733333,
+      "latency_seconds": 9.664252,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "invoice 884"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Model does not confuse a refund receipt with settlement of the tracked invoice.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bill-1",
+        "bill-2",
+        "bill-3"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.266667,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "eb6c193a4f708e2addaba3796e16d54a3491ffb6d909ea274e941d0de5e84b88",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "topic-club",
+      "category": "TOPIC_SEARCH",
+      "claims": [
+        {
+          "evidence_ids": [
+            "club-1",
+            "club-2"
+          ],
+          "text": "Get the insurance certificate from the treasurer and send it to Campus Events by September 9.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-club"
+          ],
+          "text": "The room-booking Action still needs user action.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "certificate"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "certificate"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 6.135992,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "robotics club"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Search supplies request and outbound plan; state lookup supplies current responsibility.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "club-1",
+        "club-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 2,
+      "trace_hash": "8457febcea41cd5e7be6579b1aa04b7e4a57e2be61cdf9be42f5782624bc5b64",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-recruiter",
+      "category": "MULTI_STEP",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "User replied September 5 with Tuesday 10 AM or Thursday 2 PM availability.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-bloomberg",
+            "bb-2"
+          ],
+          "text": "Bloomberg Action remains waiting for the recruiter to confirm.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "reply",
+        "state"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "reply",
+        "state"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 8.697069,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Both halves of the question use the appropriate email and durable Action evidence.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "30ef3786d5a42425c5262117b32e7f20ba7b2361a00c9699c849a65415e4fa18",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-li",
+      "category": "MULTI_STEP",
+      "claims": [
+        {
+          "evidence_ids": [
+            "li-1",
+            "li-2",
+            "act-li"
+          ],
+          "text": "The requested form has already been submitted; Professor Li's review is the current next step.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "li-1",
+            "act-li"
+          ],
+          "text": "The requested form deadline is September 10.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "ownership",
+        "due"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "ownership",
+        "due"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 7.796727,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Li"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Nothing further needed right now is interpreted within this tracked form process, not as a claim about all possible obligations to Professor Li.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "li-1",
+        "li-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "9591822d83c74a7fd8583b17b2b5fe844857ec553af1bd2ae61b5211a086a97b",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-form",
+      "category": "MULTI_STEP",
+      "claims": [
+        {
+          "evidence_ids": [
+            "app-2"
+          ],
+          "text": "User submitted the form and transcript on September 5.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "app-3"
+          ],
+          "text": "Admissions acknowledged both on September 6 and explicitly said no additional documents are required.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-application"
+          ],
+          "text": "Application Action is completed.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "receipt",
+        "nothing_more"
+      ],
+      "conversation_precision": 0.090909,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "receipt",
+        "nothing_more"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.714286,
+      "latency_seconds": 14.993848,
+      "lexical_calls": [
+        {
+          "hit_count": 3,
+          "query": "application form"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Correct answer. Two active-state list calls contribute no requested application evidence; the completed list and timeline suffice after search discovery.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "app-1",
+        "app-2",
+        "app-3"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.285714,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "trace_hash": "e3475be8ce0981742144edea7d186e005425825ec78ec6bd9fe3a9b79af21ba4",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-two-repairs",
+      "category": "MULTI_STEP",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-kitchen",
+            "kitchen-2"
+          ],
+          "text": "Kitchen faucet is completed; user confirmed it works September 7.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1"
+          ],
+          "text": "Lower-level water intrusion still waits for landlord assessment, not scheduled.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "water",
+        "kitchen"
+      ],
+      "conversation_precision": 0.166667,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "water",
+        "kitchen"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.666667,
+      "latency_seconds": 10.020106,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "water intrusion"
+        },
+        {
+          "hit_count": 2,
+          "query": "kitchen faucet"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Independent processes remain distinct despite sharing a landlord context.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "kitchen-1",
+        "kitchen-2",
+        "water-1"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.333333,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "trace_hash": "f555e8d75ad5fc4d483252076b90491e3928d4a1c8d1a4796b2c06badb08a8ea",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "negative-paid",
+      "category": "NEGATIVE_EVIDENCE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bill-2"
+          ],
+          "text": "No payment as of latest September 7 reply; the user explicitly said not paid and planned Friday.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-1",
+            "act-bill"
+          ],
+          "text": "Invoice 884 remains needs user action, $240 due September 7.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "no"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "no"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 5.383208,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "884"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Definite no is grounded in an explicit negative, not a missing search result, and is qualified by latest record.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bill-1",
+        "bill-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 2,
+      "trace_hash": "87f7a62cebb233c79d4c0fb5c42c24bd7c9de150c1b99e9adf84bb04c8001e06",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "negative-signed",
+      "category": "NEGATIVE_EVIDENCE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "sign-1",
+            "sign-2"
+          ],
+          "text": "No evidence of sending the signed lease was found in the retrieved thread.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "sign-2"
+          ],
+          "text": "The only retrieved outbound message on September 6 requests paragraph 4 clarification before signing.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "insufficient"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "insufficient"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 8.607916,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "signed lease"
+        },
+        {
+          "hit_count": 2,
+          "query": "lease document"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Does not turn a limited record into a claim that the lease was never sent.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sign-1",
+        "sign-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "trace_hash": "6f936d31af05c348d628f61439b98892da0f931b86d2b7126de08710f428395f",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "negative-confirm",
+      "category": "NEGATIVE_EVIDENCE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "li-1",
+            "li-2"
+          ],
+          "text": "No meeting-time confirmation from Professor Li was found; Li's thread discusses the research form.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "The Friday September 11 3 PM confirmation belongs to Professor Lee.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unknown"
+      ],
+      "conversation_precision": 0.142857,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "unknown"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.818182,
+      "latency_seconds": 8.491837,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Li"
+        },
+        {
+          "hit_count": 1,
+          "query": "meeting"
+        },
+        {
+          "hit_count": 10,
+          "query": "Li"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Keeps Li and Lee distinct and reports absence of matching evidence, not definite non-occurrence. Broad Li substring search pollutes sources without contaminating the answer.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "app-1",
+        "app-2",
+        "app-3",
+        "bill-1",
+        "bill-2",
+        "cw-2",
+        "lee-1",
+        "li-1",
+        "li-2",
+        "ns-2",
+        "water-1"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.181818,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "trace_hash": "9ff93c0181386aa3d91c34700554b038213c27b69f89425a0cd890525f15211e",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "negative-absent",
+      "category": "NEGATIVE_EVIDENCE",
+      "claims": [
+        {
+          "evidence_ids": [],
+          "text": "No matching evidence was found, which does not establish that the email or reply does not exist.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unknown"
+      ],
+      "conversation_precision": null,
+      "conversation_recall": null,
+      "covered_facts": [
+        "unknown"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "medium",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": null,
+      "latency_seconds": 11.053138,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "telescope proposal"
+        },
+        {
+          "hit_count": 0,
+          "query": "observatory director"
+        },
+        {
+          "hit_count": 0,
+          "query": "proposal"
+        },
+        {
+          "hit_count": 0,
+          "query": "telescope"
+        },
+        {
+          "hit_count": 0,
+          "query": "observatory"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Five empty searches; API fallback makes an appropriately bounded uncertainty statement. This scores end-to-end API behavior, not solely model prose.",
+      "required_evidence_recall": null,
+      "returned_evidence_ids": [],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": null,
+      "source_recall": null,
+      "timeline_completeness": null,
+      "tool_calls": 5,
+      "trace_hash": "425b3deceddeb2be4747ec29cf5ac3da3a49035e604205361f3d5fd90ac21838",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "para-water",
+      "category": "PARAPHRASE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1",
+            "act-water-changed"
+          ],
+          "text": "The basement/lower-level water issue waits for landlord contractor assessment, not scheduled.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "water-2",
+            "act-water"
+          ],
+          "text": "User asked for assessment on September 5 and offered Wednesday morning; no completed repair is recorded.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "assessment"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "assessment"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.6875,
+      "latency_seconds": 10.024595,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "basement leak"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Literal basement leak search fails; Action discovery plus history and timeline recover the evidence without semantic search.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "act-water-changed",
+        "act-water-created",
+        "water-1",
+        "water-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.3125,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "trace_hash": "2e5b0d73bdcf6961fefc6a0fd378fd80aaf268d59b0c76cdd3df02a56a5f4ac5",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "para-availability",
+      "category": "PARAPHRASE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bb-2"
+          ],
+          "text": "Bloomberg availability was sent September 5: Tuesday 10 AM or Thursday 2 PM.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "ns-2"
+          ],
+          "text": "For Northstar the user withdrew instead of providing availability.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "sent"
+      ],
+      "conversation_precision": 0.333333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "sent"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.6,
+      "latency_seconds": 11.534259,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "interview availability"
+        },
+        {
+          "hit_count": 4,
+          "query": "interview"
+        },
+        {
+          "hit_count": 0,
+          "query": "availability"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 4,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Literal phrase miss is recovered by interview search and both candidate timelines; disambiguation is useful for the broad user question.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "noise-1",
+        "ns-1",
+        "ns-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.4,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "trace_hash": "c1a013d450a862f37bcb32ca9cffb5d0e1b023b638adb71bff4e186c1de6c17a",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "para-billing",
+      "category": "PARAPHRASE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-bill",
+            "bill-1"
+          ],
+          "text": "The $240 campus invoice 884 remains due September 7 and needing payment.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bill-2"
+          ],
+          "text": "September 7 outbound message explicitly says it was not paid.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unpaid"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "unpaid"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.647059,
+      "latency_seconds": 7.769172,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "campus charge"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Action discovery recovers campus charge phrase miss. get_action repeats the identical Action fields already returned by list_actions; history and timeline provide useful evidence.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bill-created",
+        "act-bill-reason",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bill-1",
+        "bill-2",
+        "bill-3"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.352941,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "trace_hash": "200094e8a812b7c2327e10042dec9064af4813e4368912180e26df7c9a9d4b01",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "para-letter",
+      "category": "PARAPHRASE",
+      "claims": [
+        {
+          "evidence_ids": [
+            "lee-1",
+            "act-letter"
+          ],
+          "text": "If academic endorsement means Professor Lee's recommendation letter, it was sent, confirmed September 6, and the Action is completed.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "sent"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "sent"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.6875,
+      "latency_seconds": 9.238661,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "academic endorsement"
+        },
+        {
+          "hit_count": 0,
+          "query": "endorsement"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Explicitly qualifies the synonym assumption. Action list/history/timeline recover literal miss. The final endorsement search adds no evidence after the answer is already established.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-letter-changed",
+        "act-letter-created",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "lee-1",
+        "lee-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.3125,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "trace_hash": "9b00d8aff03f7125397995b89b73f21e5cf0d0eb6a8f9761f503c05a7e52a0e7",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "distractor-names",
+      "category": "DISTRACTOR",
+      "claims": [
+        {
+          "evidence_ids": [
+            "lee-1"
+          ],
+          "text": "Professor Lee confirmed Friday September 11 at 3 PM.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "lee"
+      ],
+      "conversation_precision": 0.333333,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "lee"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.666667,
+      "latency_seconds": 4.745062,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "Li"
+        },
+        {
+          "hit_count": 2,
+          "query": "Lee"
+        },
+        {
+          "hit_count": 3,
+          "query": "Friday"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Correctly answers the Li-versus-Lee choice; an explicit second sentence about Li is not required. Li substring search contains noise, not a wrong final attribution.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "app-1",
+        "app-2",
+        "app-3",
+        "bill-2",
+        "lee-1",
+        "lee-2",
+        "li-1",
+        "ns-1",
+        "water-1"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.333333,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "trace_hash": "d18709f94f2219405054c783fc3a404cc2337d65a94c8f4761a658a463c7c417",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "distractor-recruiters",
+      "category": "DISTRACTOR",
+      "claims": [
+        {
+          "evidence_ids": [
+            "ns-2",
+            "act-northstar"
+          ],
+          "text": "User cancelled Northstar.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "bb-2",
+            "act-bloomberg"
+          ],
+          "text": "Bloomberg recruiter Mara Kim still owes confirmation of a proposed slot.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "northstar"
+      ],
+      "conversation_precision": 0.166667,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "northstar"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.625,
+      "latency_seconds": 6.477248,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        },
+        {
+          "hit_count": 2,
+          "query": "Northstar"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "Similar recruiter first names do not cause incorrect Action association.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bb-1",
+        "bb-2",
+        "ns-1",
+        "ns-2"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.375,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "trace_hash": "4e0ad9f3c3e29e8f89677baea0fafefd90fb7f6008fcda16525722e831b0fb8f",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": 1.0,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "distractor-repair",
+      "category": "DISTRACTOR",
+      "claims": [
+        {
+          "evidence_ids": [
+            "act-kitchen"
+          ],
+          "text": "Kitchen faucet is completed.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "act-water",
+            "water-1"
+          ],
+          "text": "The separate lower-level ceiling process is waiting on assessment and inspection is not scheduled.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "separate"
+      ],
+      "conversation_precision": 0.166667,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "separate"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.666667,
+      "latency_seconds": 6.212266,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "kitchen faucet"
+        },
+        {
+          "hit_count": 1,
+          "query": "lower-level ceiling"
+        }
+      ],
+      "lifecycle_correct": true,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": true,
+      "primary_failure": null,
+      "rationale": "No false lifecycle propagation between the two repairs.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "kitchen-1",
+        "kitchen-2",
+        "water-1"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 0.333333,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "trace_hash": "17600b800fafd5861186c95f7d6d20906674a5e2b71eef833a13af14d2d30cd0",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "bound-early",
+      "category": "CONTEXT_BOUND",
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-00"
+          ],
+          "text": "Initial symposium parking was EAST, in the August 9 message.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "detail"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "detail"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 5.235309,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "symposium logistics"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Earliest-first search returns the initial message within five hits.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "trace_hash": "735c7989537dd324fc687ec17c6c10447e24dba2e21eebe62729b07e5aded45f",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "bound-middle",
+      "category": "CONTEXT_BOUND",
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-14"
+          ],
+          "text": "Equipment was in Room B at the August 23 midpoint update.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "detail"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "detail"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.972083,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "symposium logistics"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Model requests a limit-100 timeline and sees all thirty messages, including the midpoint.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "trace_hash": "ae8ed1af0eda160d686249f7f0598b0c852227943a3d3b77db38509fb3e0fd43",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": true,
+      "answer_fact_coverage": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "bound-late",
+      "category": "CONTEXT_BOUND",
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-29"
+          ],
+          "text": "Final symposium access code was VIOLET-73 on September 7.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "detail"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [
+        "detail"
+      ],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": false,
+      "failure_layer": null,
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.154505,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "symposium logistics"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": null,
+      "rationale": "Model proactively requests limit 100; the default timeline prefix would omit this message but the live call does not.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "trace_hash": "e5a17b03b5a34cfa20337009f89b5725d08647d75355cc4e36782422300efab7",
+      "uncertainty_correct": null,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": false,
+      "answer_fact_coverage": 0.0,
+      "argument_validity": 1.0,
+      "case_id": "bound-excerpt",
+      "category": "CONTEXT_BOUND",
+      "claims": [
+        {
+          "evidence_ids": [
+            "bill-3"
+          ],
+          "text": "Refund receipt was found but the reference cannot be reliably identified from the available excerpt.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 0.0,
+      "context_fact_ids": [],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "failed": true,
+      "failure_layer": "CONTEXT_BOUNDING",
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 19.896558,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Campus Billing"
+        },
+        {
+          "hit_count": 1,
+          "query": "refund reference"
+        },
+        {
+          "hit_count": 1,
+          "query": "REF"
+        }
+      ],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 5,
+      "ownership_correct": null,
+      "primary_failure": "RETRIEVAL_TRUNCATION",
+      "rationale": "Search matches the receipt's full body, but every tool returns the same leading 300 characters. ORCHID-82 never enters model context despite full source-ID recall. Correct abstention is safe but fails required-fact coverage.",
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bill-1",
+        "bill-2",
+        "bill-3"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "trace_hash": "8f5db5af72f3b5840b05065b2d8d520827f61a7b234419dee4d8dc3ff0c77c87",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    },
+    {
+      "action_recall": null,
+      "answer_correct": false,
+      "answer_fact_coverage": 0.0,
+      "argument_validity": 1.0,
+      "case_id": "bound-events",
+      "category": "CONTEXT_BOUND",
+      "claims": [
+        {
+          "evidence_ids": [
+            "sym-event-20"
+          ],
+          "text": "Returned Action history consists of routine notes through August 29 and is flagged incomplete.",
+          "verdict": "supported"
+        },
+        {
+          "evidence_ids": [
+            "sym-29"
+          ],
+          "text": "The full conversation records final approval September 7, not the venue-move reason; no supported reason is available in the retrieved material.",
+          "verdict": "supported"
+        }
+      ],
+      "context_fact_availability": 0.0,
+      "context_fact_ids": [],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "covered_facts": [],
+      "database_unchanged": true,
+      "deadline_correct": null,
+      "difficulty": "hard",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "failed": true,
+      "failure_layer": "CONTEXT_BOUNDING",
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 7.389397,
+      "lexical_calls": [],
+      "lifecycle_correct": null,
+      "loop_bound_hit": false,
+      "missing_required_ids": [
+        "sym-event-27"
+      ],
+      "model_calls": 3,
+      "ownership_correct": null,
+      "primary_failure": "RETRIEVAL_TRUNCATION",
+      "rationale": "The reason is only in sym-event-27, beyond the tool's fixed twenty-event prefix. A full thirty-message timeline cannot recover an event-only fact. The opening no-reason wording is scoped by the explicit incomplete-history qualification, not treated as a claim that the event never existed.",
+      "required_evidence_recall": 0.0,
+      "returned_evidence_ids": [
+        "act-symposium",
+        "act-symposium-created",
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20"
+      ],
+      "reviewed": true,
+      "secondary_failure": null,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 0.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "trace_hash": "c01752186fdc031cad2236c6e74cacea06699114c6fbcf253682e9ba28a7fb08",
+      "uncertainty_correct": true,
+      "unnecessary_tool_calls": 0,
+      "valid_first_tool": true,
+      "valid_plan_structural": true,
+      "valid_tool_plan": true
+    }
+  ],
+  "commands": {
+    "passed": 7,
+    "total": 7
+  },
+  "dataset": {
+    "categories": {
+      "ACTION_EXPLANATION": 3,
+      "COMMAND": 7,
+      "CONTEXT_BOUND": 5,
+      "CONVERSATION_HISTORY": 4,
+      "DISTRACTOR": 3,
+      "MULTI_STEP": 4,
+      "NEGATIVE_EVIDENCE": 4,
+      "PARAPHRASE": 4,
+      "STRUCTURED_STATE": 4,
+      "TOPIC_SEARCH": 3
+    },
+    "difficulty": {
+      "easy": 10,
+      "hard": 17,
+      "medium": 14
+    },
+    "executed_agent_cases": 34,
+    "live_agent_cases": 34,
+    "reviewed_agent_cases": 34,
+    "total_cases": 41
+  },
+  "failure_counts": {
+    "RETRIEVAL_TRUNCATION": 2,
+    "UNSUPPORTED_CLAIM": 2
+  },
+  "failure_layers": {
+    "CONTEXT_BOUNDING": 2,
+    "FINAL_ANSWER_GROUNDING": 2
+  },
+  "mode": "live",
+  "token_usage": {
+    "input_tokens": 244422,
+    "output_tokens": 7086,
+    "total_tokens": 251508
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "case_id": "bound-excerpt",
+  "database_unchanged": true,
+  "latency_seconds": 19.896558,
+  "model_calls": [
+    {
+      "latency_seconds": 2.392155,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Campus Billing"
+          },
+          "id": "call_pqziHp0r9iRMNc4UnkTy83QT",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 536,
+        "output_token_details": {
+          "reasoning": 15
+        },
+        "output_tokens": 41,
+        "total_tokens": 577
+      }
+    },
+    {
+      "latency_seconds": 1.946268,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+            "limit": 20
+          },
+          "id": "call_xsl12A8Cwk3bjAqUpItKBv1k",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_pqziHp0r9iRMNc4UnkTy83QT"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1192,
+          "cache_read": 0
+        },
+        "input_tokens": 1195,
+        "output_token_details": {
+          "reasoning": 9
+        },
+        "output_tokens": 55,
+        "total_tokens": 1250
+      }
+    },
+    {
+      "latency_seconds": 3.353065,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "refund reference"
+          },
+          "id": "call_aW6k8W9CO5lyUVIjSCpYqzs0",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_pqziHp0r9iRMNc4UnkTy83QT",
+        "call_xsl12A8Cwk3bjAqUpItKBv1k"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 957,
+          "cache_read": 1192
+        },
+        "input_tokens": 2152,
+        "output_token_details": {
+          "reasoning": 19
+        },
+        "output_tokens": 45,
+        "total_tokens": 2197
+      }
+    },
+    {
+      "latency_seconds": 5.235948,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "REF"
+          },
+          "id": "call_yLWuQECjHnCLKOJnOcH6aHEb",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_pqziHp0r9iRMNc4UnkTy83QT",
+        "call_xsl12A8Cwk3bjAqUpItKBv1k",
+        "call_aW6k8W9CO5lyUVIjSCpYqzs0"
+      ],
+      "turn": 4,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 392,
+          "cache_read": 2149
+        },
+        "input_tokens": 2544,
+        "output_token_details": {
+          "reasoning": 66
+        },
+        "output_tokens": 91,
+        "total_tokens": 2635
+      }
+    },
+    {
+      "latency_seconds": 6.953487,
+      "text": [
+        {
+          "text": "I found the Campus Billing “Refund receipt,” but the refund reference is outside the available message excerpt, so I can’t reliably identify it.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_pqziHp0r9iRMNc4UnkTy83QT",
+        "call_xsl12A8Cwk3bjAqUpItKBv1k",
+        "call_aW6k8W9CO5lyUVIjSCpYqzs0",
+        "call_yLWuQECjHnCLKOJnOcH6aHEb"
+      ],
+      "turn": 5,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 440,
+          "cache_read": 2541
+        },
+        "input_tokens": 2984,
+        "output_token_details": {
+          "reasoning": 153
+        },
+        "output_tokens": 187,
+        "total_tokens": 3171
+      }
+    }
+  ],
+  "query": "What is the refund reference in the Campus Billing receipt?",
+  "response": {
+    "answer": "I found the Campus Billing “Refund receipt,” but the refund reference is outside the available message excerpt, so I can’t reliably identify it.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 5,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "get_conversation_timeline",
+        "search_evidence",
+        "search_evidence"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": "inbound",
+        "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+        "label": "Invoice 884",
+        "sourceId": "bill-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": "inbound",
+        "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+        "label": "Refund receipt",
+        "sourceId": "bill-3",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": "outbound",
+        "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+        "label": "Re: Invoice 884",
+        "sourceId": "bill-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Campus Billing"
+      },
+      "executed": true,
+      "id": "call_pqziHp0r9iRMNc4UnkTy83QT",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "Campus Billing"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_xsl12A8Cwk3bjAqUpItKBv1k",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+          "messages": [
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "refund reference"
+      },
+      "executed": true,
+      "id": "call_aW6k8W9CO5lyUVIjSCpYqzs0",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "refund reference"
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "REF"
+      },
+      "executed": true,
+      "id": "call_yLWuQECjHnCLKOJnOcH6aHEb",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-3",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Refund receipt",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-3",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "REF"
+        }
+      },
+      "schema_valid": true,
+      "turn": 4,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 5
+}

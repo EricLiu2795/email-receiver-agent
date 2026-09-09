@@ -1,0 +1,325 @@
+{
+  "case_id": "bound-early",
+  "database_unchanged": true,
+  "latency_seconds": 5.235309,
+  "model_calls": [
+    {
+      "latency_seconds": 3.31665,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "symposium logistics"
+          },
+          "id": "call_kWivCrytBEbPtyUsiE4ZfPlU",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 536,
+        "output_token_details": {
+          "reasoning": 14
+        },
+        "output_tokens": 41,
+        "total_tokens": 577
+      }
+    },
+    {
+      "latency_seconds": 1.907893,
+      "text": [
+        {
+          "text": "The initial symposium logistics specified the EAST parking lot. (Symposium Office email, Aug. 9, 2026.)",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_kWivCrytBEbPtyUsiE4ZfPlU"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 2050,
+          "cache_read": 0
+        },
+        "input_tokens": 2053,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 29,
+        "total_tokens": 2082
+      }
+    }
+  ],
+  "query": "Which parking lot was specified in the initial symposium logistics?",
+  "response": {
+    "answer": "The initial symposium logistics specified the EAST parking lot. (Symposium Office email, Aug. 9, 2026.)",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 2,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": "inbound",
+        "excerpt": "Initial logistics: use the EAST parking lot.",
+        "label": "Symposium logistics",
+        "sourceId": "sym-00",
+        "sourceType": "email",
+        "timestamp": "2026-08-09T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": "outbound",
+        "excerpt": "Symposium logistics progress update 01. No decision in this message.",
+        "label": "Symposium logistics",
+        "sourceId": "sym-01",
+        "sourceType": "email",
+        "timestamp": "2026-08-10T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": "inbound",
+        "excerpt": "Symposium logistics progress update 02. No decision in this message.",
+        "label": "Symposium logistics",
+        "sourceId": "sym-02",
+        "sourceType": "email",
+        "timestamp": "2026-08-11T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": "outbound",
+        "excerpt": "Symposium logistics progress update 03. No decision in this message.",
+        "label": "Symposium logistics",
+        "sourceId": "sym-03",
+        "sourceType": "email",
+        "timestamp": "2026-08-12T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": "inbound",
+        "excerpt": "Symposium logistics progress update 04. No decision in this message.",
+        "label": "Symposium logistics",
+        "sourceId": "sym-04",
+        "sourceType": "email",
+        "timestamp": "2026-08-13T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "symposium logistics"
+      },
+      "executed": true,
+      "id": "call_kWivCrytBEbPtyUsiE4ZfPlU",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "direction": "inbound",
+              "excerpt": "Initial logistics: use the EAST parking lot.",
+              "matched_fields": [
+                "subject"
+              ],
+              "message_id": "sym-00",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                "source_id": "sym-00",
+                "source_type": "email",
+                "timestamp": "2026-08-09T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "symposium.office@example.test",
+              "sender_name": "Symposium Office",
+              "subject": "Symposium logistics",
+              "timestamp": "2026-08-09T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "direction": "outbound",
+              "excerpt": "Symposium logistics progress update 01. No decision in this message.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "sym-01",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                "source_id": "sym-01",
+                "source_type": "email",
+                "timestamp": "2026-08-10T12:00:00Z"
+              },
+              "recipients": [
+                "symposium.office@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Symposium logistics",
+              "timestamp": "2026-08-10T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "direction": "inbound",
+              "excerpt": "Symposium logistics progress update 02. No decision in this message.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "sym-02",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                "source_id": "sym-02",
+                "source_type": "email",
+                "timestamp": "2026-08-11T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "symposium.office@example.test",
+              "sender_name": "Symposium Office",
+              "subject": "Symposium logistics",
+              "timestamp": "2026-08-11T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "direction": "outbound",
+              "excerpt": "Symposium logistics progress update 03. No decision in this message.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "sym-03",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                "source_id": "sym-03",
+                "source_type": "email",
+                "timestamp": "2026-08-12T12:00:00Z"
+              },
+              "recipients": [
+                "symposium.office@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Symposium logistics",
+              "timestamp": "2026-08-12T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "direction": "inbound",
+              "excerpt": "Symposium logistics progress update 04. No decision in this message.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "sym-04",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                "source_id": "sym-04",
+                "source_type": "email",
+                "timestamp": "2026-08-13T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "symposium.office@example.test",
+              "sender_name": "Symposium Office",
+              "subject": "Symposium logistics",
+              "timestamp": "2026-08-13T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "source_id": "sym-00",
+              "source_type": "email",
+              "timestamp": "2026-08-09T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "source_id": "sym-01",
+              "source_type": "email",
+              "timestamp": "2026-08-10T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "source_id": "sym-02",
+              "source_type": "email",
+              "timestamp": "2026-08-11T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "source_id": "sym-03",
+              "source_type": "email",
+              "timestamp": "2026-08-12T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "source_id": "sym-04",
+              "source_type": "email",
+              "timestamp": "2026-08-13T12:00:00Z"
+            }
+          ],
+          "query": "symposium logistics"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 2
+}

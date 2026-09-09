@@ -1,0 +1,276 @@
+{
+  "case_id": "history-letter",
+  "database_unchanged": true,
+  "latency_seconds": 8.979231,
+  "model_calls": [
+    {
+      "latency_seconds": 3.332085,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Professor Lee"
+          },
+          "id": "call_FMGwNVDYUGJuASD7db0eHX7a",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 535,
+        "output_token_details": {
+          "reasoning": 16
+        },
+        "output_tokens": 42,
+        "total_tokens": 577
+      }
+    },
+    {
+      "latency_seconds": 2.91573,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+            "limit": 20
+          },
+          "id": "call_eLoRK4gYTSubBCKZfbKsauju",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_FMGwNVDYUGJuASD7db0eHX7a"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 889,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 41,
+        "total_tokens": 930
+      }
+    },
+    {
+      "latency_seconds": 2.721148,
+      "text": [
+        {
+          "text": "Professor Lee said your recommendation letter had been sent. He also confirmed your meeting for Friday, September 11 at 3:00 PM.\n\nSource: his email dated September 6, 2026.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_FMGwNVDYUGJuASD7db0eHX7a",
+        "call_eLoRK4gYTSubBCKZfbKsauju"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1509,
+          "cache_read": 0
+        },
+        "input_tokens": 1512,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 45,
+        "total_tokens": 1557
+      }
+    }
+  ],
+  "query": "What did Professor Lee say about the recommendation letter?",
+  "response": {
+    "answer": "Professor Lee said your recommendation letter had been sent. He also confirmed your meeting for Friday, September 11 at 3:00 PM.\n\nSource: his email dated September 6, 2026.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_1142334de684480fa487442fefa36fb1",
+        "direction": "inbound",
+        "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+        "label": "Recommendation letter",
+        "sourceId": "lee-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_1142334de684480fa487442fefa36fb1",
+        "direction": "outbound",
+        "excerpt": "Thank you for sending the letter.",
+        "label": "Re: Recommendation letter",
+        "sourceId": "lee-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Professor Lee"
+      },
+      "executed": true,
+      "id": "call_FMGwNVDYUGJuASD7db0eHX7a",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "direction": "inbound",
+              "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "lee-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                "source_id": "lee-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.lee@example.test",
+              "sender_name": "Professor Lee",
+              "subject": "Recommendation letter",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "source_id": "lee-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "query": "Professor Lee"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_eLoRK4gYTSubBCKZfbKsauju",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+          "messages": [
+            {
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "direction": "inbound",
+              "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+              "message_id": "lee-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                "source_id": "lee-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.lee@example.test",
+              "sender_name": "Professor Lee",
+              "subject": "Recommendation letter",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "direction": "outbound",
+              "excerpt": "Thank you for sending the letter.",
+              "message_id": "lee-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                "source_id": "lee-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "professor.lee@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Recommendation letter",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "source_id": "lee-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "source_id": "lee-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

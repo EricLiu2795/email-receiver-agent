@@ -1,0 +1,741 @@
+{
+  "case_id": "negative-paid",
+  "database_unchanged": true,
+  "latency_seconds": 5.383208,
+  "model_calls": [
+    {
+      "latency_seconds": 3.013683,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "884"
+          },
+          "id": "call_CWtrSNghZn0JhwZbrxo0s6z8",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 50,
+            "state": null
+          },
+          "id": "call_oaP703CROY8JHc1l7ijdBHNV",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 533,
+        "output_token_details": {
+          "reasoning": 16
+        },
+        "output_tokens": 85,
+        "total_tokens": 618
+      }
+    },
+    {
+      "latency_seconds": 2.360135,
+      "text": [
+        {
+          "text": "No. The “Pay invoice 884” action is still marked **needs user action**. Your latest message on September 7 said you had not paid it yet and planned to pay Friday. The $240 payment was due September 7.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_CWtrSNghZn0JhwZbrxo0s6z8",
+        "call_oaP703CROY8JHc1l7ijdBHNV"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 4554,
+          "cache_read": 0
+        },
+        "input_tokens": 4557,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 53,
+        "total_tokens": 4610
+      }
+    }
+  ],
+  "query": "Have I paid invoice 884 yet?",
+  "response": {
+    "answer": "No. The “Pay invoice 884” action is still marked **needs user action**. Your latest message on September 7 said you had not paid it yet and planned to pay Friday. The $240 payment was due September 7.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 2,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "list_actions"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": "inbound",
+        "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+        "label": "Invoice 884",
+        "sourceId": "bill-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": "outbound",
+        "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+        "label": "Re: Invoice 884",
+        "sourceId": "bill-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bill",
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": null,
+        "excerpt": "",
+        "label": "Pay invoice 884",
+        "sourceId": "act-bill",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-application",
+        "conversationId": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit application documents",
+        "sourceId": "act-application",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-club",
+        "conversationId": "conv_66ee1bf8aef14696aebc117e42f26550",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit robotics club insurance certificate",
+        "sourceId": "act-club",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-coursework",
+        "conversationId": "conv_cda5989099c446849e179f2a0a97b479",
+        "direction": null,
+        "excerpt": "",
+        "label": "Upload algorithms problem set",
+        "sourceId": "act-coursework",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-symposium",
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": null,
+        "excerpt": "",
+        "label": "Finalize symposium venue",
+        "sourceId": "act-symposium",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-northstar",
+        "conversationId": "conv_b2aa270493f747678b470bd6d716b5c5",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Northstar interview",
+        "sourceId": "act-northstar",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_2b9daf0063fa43a48687fe767f452567",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-sign",
+        "conversationId": "conv_6fa01f37531b45838f90a3e6bc5855b8",
+        "direction": null,
+        "excerpt": "",
+        "label": "Send signed lease document",
+        "sourceId": "act-sign",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-kitchen",
+        "conversationId": "conv_a34f0fb4385246b0bc9cac96a8e905f4",
+        "direction": null,
+        "excerpt": "",
+        "label": "Replace kitchen faucet",
+        "sourceId": "act-kitchen",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-letter",
+        "conversationId": "conv_1142334de684480fa487442fefa36fb1",
+        "direction": null,
+        "excerpt": "",
+        "label": "Receive recommendation letter from Professor Lee",
+        "sourceId": "act-letter",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 10,
+        "query": "884"
+      },
+      "executed": true,
+      "id": "call_CWtrSNghZn0JhwZbrxo0s6z8",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "inbound",
+              "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.billing@example.test",
+              "sender_name": "Campus Billing",
+              "subject": "Invoice 884",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "884"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 50,
+        "state": null
+      },
+      "executed": true,
+      "id": "call_oaP703CROY8JHc1l7ijdBHNV",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-bill",
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-07",
+              "goal": "Pay invoice 884",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bill",
+                  "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                  "source_id": "act-bill",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                  "kind": "message",
+                  "reference_id": "bill-1"
+                },
+                {
+                  "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                  "kind": "message",
+                  "reference_id": "bill-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-application",
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "created_at": "2026-09-03T12:00:00Z",
+              "due_at": "2026-09-08",
+              "goal": "Submit application documents",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-application",
+                  "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+                  "source_id": "act-application",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+                  "kind": "message",
+                  "reference_id": "app-2"
+                },
+                {
+                  "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+                  "kind": "message",
+                  "reference_id": "app-3"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-club",
+              "conversation_id": "conv_66ee1bf8aef14696aebc117e42f26550",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-09",
+              "goal": "Submit robotics club insurance certificate",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-club",
+                  "conversation_id": "conv_66ee1bf8aef14696aebc117e42f26550",
+                  "source_id": "act-club",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_66ee1bf8aef14696aebc117e42f26550",
+                  "kind": "message",
+                  "reference_id": "club-1"
+                },
+                {
+                  "conversation_id": "conv_66ee1bf8aef14696aebc117e42f26550",
+                  "kind": "message",
+                  "reference_id": "club-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-coursework",
+              "conversation_id": "conv_cda5989099c446849e179f2a0a97b479",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": "2026-09-12",
+              "goal": "Upload algorithms problem set",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-coursework",
+                  "conversation_id": "conv_cda5989099c446849e179f2a0a97b479",
+                  "source_id": "act-coursework",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_cda5989099c446849e179f2a0a97b479",
+                  "kind": "message",
+                  "reference_id": "cw-1"
+                },
+                {
+                  "conversation_id": "conv_cda5989099c446849e179f2a0a97b479",
+                  "kind": "message",
+                  "reference_id": "cw-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-symposium",
+              "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+              "created_at": "2026-08-09T12:00:00Z",
+              "due_at": null,
+              "goal": "Finalize symposium venue",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-symposium",
+                  "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                  "source_id": "act-symposium",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+                  "kind": "message",
+                  "reference_id": "sym-29"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-northstar",
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "created_at": "2026-09-03T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Northstar interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-northstar",
+                  "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                  "source_id": "act-northstar",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "cancelled",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                  "kind": "message",
+                  "reference_id": "ns-1"
+                },
+                {
+                  "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                  "kind": "message",
+                  "reference_id": "ns-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-sign",
+              "conversation_id": "conv_6fa01f37531b45838f90a3e6bc5855b8",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": null,
+              "goal": "Send signed lease document",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-sign",
+                  "conversation_id": "conv_6fa01f37531b45838f90a3e6bc5855b8",
+                  "source_id": "act-sign",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_6fa01f37531b45838f90a3e6bc5855b8",
+                  "kind": "message",
+                  "reference_id": "sign-1"
+                },
+                {
+                  "conversation_id": "conv_6fa01f37531b45838f90a3e6bc5855b8",
+                  "kind": "message",
+                  "reference_id": "sign-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-kitchen",
+              "conversation_id": "conv_a34f0fb4385246b0bc9cac96a8e905f4",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": null,
+              "goal": "Replace kitchen faucet",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-kitchen",
+                  "conversation_id": "conv_a34f0fb4385246b0bc9cac96a8e905f4",
+                  "source_id": "act-kitchen",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_a34f0fb4385246b0bc9cac96a8e905f4",
+                  "kind": "message",
+                  "reference_id": "kitchen-1"
+                },
+                {
+                  "conversation_id": "conv_a34f0fb4385246b0bc9cac96a8e905f4",
+                  "kind": "message",
+                  "reference_id": "kitchen-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-letter",
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": null,
+              "goal": "Receive recommendation letter from Professor Lee",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-letter",
+                  "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                  "source_id": "act-letter",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                  "kind": "message",
+                  "reference_id": "lee-1"
+                },
+                {
+                  "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                  "kind": "message",
+                  "reference_id": "lee-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 2
+}

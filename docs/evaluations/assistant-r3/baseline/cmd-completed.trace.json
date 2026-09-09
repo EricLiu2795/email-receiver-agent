@@ -1,0 +1,520 @@
+{
+  "case_id": "cmd-completed",
+  "database_unchanged": true,
+  "latency_seconds": 0.00791,
+  "model_calls": [],
+  "query": "/completed",
+  "response": {
+    "answer": "Retrieved 4 Actions that are completed. Results are bounded.\n- Submit application documents — due 2026-09-08\n- Replace kitchen faucet\n- Receive recommendation letter from Professor Lee\n- Finalize symposium venue",
+    "error": null,
+    "matches": [
+      {
+        "createdAt": "2026-09-03T12:00:00Z",
+        "deadline": "2026-09-08",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "outbound",
+            "excerpt": "I submitted the application form and transcript.",
+            "id": "app-2",
+            "party": "Evaluation User",
+            "subject": "Re: Application form",
+            "timestamp": "2026-09-05T12:00:00+00:00"
+          },
+          {
+            "direction": "inbound",
+            "excerpt": "Your application form and transcript have been received. No additional documents are required.",
+            "id": "app-3",
+            "party": "Admissions",
+            "subject": "Application receipt",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          }
+        ],
+        "goal": "Submit application documents",
+        "id": "act-application",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-03T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "Admissions acknowledged the form and transcript; no additional documents are required.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "completed"
+          }
+        ],
+        "rationale": "The resolution condition has been satisfied.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "completed",
+        "updatedAt": "2026-09-06T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-09-06T12:00:00Z",
+        "deadline": null,
+        "dueAtPrecision": null,
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "The kitchen faucet has been replaced and tested.",
+            "id": "kitchen-1",
+            "party": "Landlord Ortiz",
+            "subject": "Kitchen faucet",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "The kitchen faucet now works. Thank you.",
+            "id": "kitchen-2",
+            "party": "Evaluation User",
+            "subject": "Re: Kitchen faucet",
+            "timestamp": "2026-09-07T12:00:00+00:00"
+          }
+        ],
+        "goal": "Replace kitchen faucet",
+        "id": "act-kitchen",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-07T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "User confirmed the kitchen faucet works.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "completed"
+          }
+        ],
+        "rationale": "The resolution condition has been satisfied.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "completed",
+        "updatedAt": "2026-09-07T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-09-06T12:00:00Z",
+        "deadline": null,
+        "dueAtPrecision": null,
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+            "id": "lee-1",
+            "party": "Professor Lee",
+            "subject": "Recommendation letter",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "Thank you for sending the letter.",
+            "id": "lee-2",
+            "party": "Evaluation User",
+            "subject": "Re: Recommendation letter",
+            "timestamp": "2026-09-07T12:00:00+00:00"
+          }
+        ],
+        "goal": "Receive recommendation letter from Professor Lee",
+        "id": "act-letter",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-07T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "Professor Lee confirmed the recommendation letter was sent.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "completed"
+          }
+        ],
+        "rationale": "The resolution condition has been satisfied.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "completed",
+        "updatedAt": "2026-09-07T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-08-09T12:00:00Z",
+        "deadline": null,
+        "dueAtPrecision": null,
+        "evidence": [
+          {
+            "direction": "outbound",
+            "excerpt": "Final update: the access code is VIOLET-73. The symposium venue contract is approved.",
+            "id": "sym-29",
+            "party": "Evaluation User",
+            "subject": "Symposium logistics",
+            "timestamp": "2026-09-07T12:00:00+00:00"
+          }
+        ],
+        "goal": "Finalize symposium venue",
+        "id": "act-symposium",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-08-09T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-11T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 2.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-12T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 3.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-13T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 4.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-14T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 5.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-15T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 6.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-16T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 7.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-17T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 8.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-18T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 9.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-19T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 10.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-20T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 11.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-21T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 12.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-22T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 13.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-23T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 14.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-24T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 15.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-25T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 16.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-26T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 17.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-27T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 18.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-28T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 19.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-29T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 20.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-30T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 21.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-08-31T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 22.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-09-01T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 23.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-09-02T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 24.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-09-03T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 25.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-09-04T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 26.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-09-05T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Venue moved because the electrical inspection failed.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 0,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Routine venue progress note 28.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-07T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "waiting_for_other_party",
+            "reason": "The symposium venue contract is approved.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "completed"
+          }
+        ],
+        "rationale": "The resolution condition has been satisfied.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "completed",
+        "updatedAt": "2026-09-07T12:00:00Z",
+        "waitingSince": null
+      }
+    ],
+    "metadata": {
+      "action_ids": [
+        "act-application",
+        "act-kitchen",
+        "act-letter",
+        "act-symposium"
+      ],
+      "command": "/completed",
+      "model_turns": 0
+    },
+    "mode": "command",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-application",
+        "conversationId": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit application documents",
+        "sourceId": "act-application",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-symposium",
+        "conversationId": "conv_5f6d8aae7f6f4122b79701d8ac0aa1be",
+        "direction": null,
+        "excerpt": "",
+        "label": "Finalize symposium venue",
+        "sourceId": "act-symposium",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-kitchen",
+        "conversationId": "conv_a34f0fb4385246b0bc9cac96a8e905f4",
+        "direction": null,
+        "excerpt": "",
+        "label": "Replace kitchen faucet",
+        "sourceId": "act-kitchen",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-letter",
+        "conversationId": "conv_1142334de684480fa487442fefa36fb1",
+        "direction": null,
+        "excerpt": "",
+        "label": "Receive recommendation letter from Professor Lee",
+        "sourceId": "act-letter",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [],
+  "total_turns": 0
+}

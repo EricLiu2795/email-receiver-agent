@@ -1,0 +1,598 @@
+{
+  "case_id": "distractor-names",
+  "database_unchanged": true,
+  "latency_seconds": 4.745062,
+  "model_calls": [
+    {
+      "latency_seconds": 2.91459,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Li"
+          },
+          "id": "call_N9HMK1x3I80Wa66X7OL85Y9Q",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 5,
+            "query": "Lee"
+          },
+          "id": "call_SfEjmpF4TuTbKKjOTdSggyut",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "Friday"
+          },
+          "id": "call_mESwRMrHY6V1x8n3bcTQPiyb",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 536,
+        "output_token_details": {
+          "reasoning": 11
+        },
+        "output_tokens": 90,
+        "total_tokens": 626
+      }
+    },
+    {
+      "latency_seconds": 1.820271,
+      "text": [
+        {
+          "text": "Professor Lee confirmed the meeting for Friday, September 11 at 3 PM.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_N9HMK1x3I80Wa66X7OL85Y9Q",
+        "call_SfEjmpF4TuTbKKjOTdSggyut",
+        "call_mESwRMrHY6V1x8n3bcTQPiyb"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 3454,
+          "cache_read": 0
+        },
+        "input_tokens": 3457,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 20,
+        "total_tokens": 3477
+      }
+    }
+  ],
+  "query": "Which professor confirmed a Friday meeting: Li or Lee?",
+  "response": {
+    "answer": "Professor Lee confirmed the meeting for Friday, September 11 at 3 PM.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 2,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "search_evidence"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+        "direction": "inbound",
+        "excerpt": "Submit the application form and transcript by September 8.",
+        "label": "Application form",
+        "sourceId": "app-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-03T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "direction": "inbound",
+        "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+        "label": "Research project form",
+        "sourceId": "li-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_2b9daf0063fa43a48687fe767f452567",
+        "direction": "inbound",
+        "excerpt": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet.",
+        "label": "Property inspection",
+        "sourceId": "water-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+        "direction": "outbound",
+        "excerpt": "I submitted the application form and transcript.",
+        "label": "Re: Application form",
+        "sourceId": "app-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+        "direction": "inbound",
+        "excerpt": "Your application form and transcript have been received. No additional documents are required.",
+        "label": "Application receipt",
+        "sourceId": "app-3",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_1142334de684480fa487442fefa36fb1",
+        "direction": "inbound",
+        "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+        "label": "Recommendation letter",
+        "sourceId": "lee-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_1142334de684480fa487442fefa36fb1",
+        "direction": "outbound",
+        "excerpt": "Thank you for sending the letter.",
+        "label": "Re: Recommendation letter",
+        "sourceId": "lee-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b2aa270493f747678b470bd6d716b5c5",
+        "direction": "inbound",
+        "excerpt": "Can you interview on Friday?",
+        "label": "Northstar interview",
+        "sourceId": "ns-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-03T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+        "direction": "outbound",
+        "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+        "label": "Re: Invoice 884",
+        "sourceId": "bill-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Li"
+      },
+      "executed": true,
+      "id": "call_N9HMK1x3I80Wa66X7OL85Y9Q",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "direction": "inbound",
+              "excerpt": "Submit the application form and transcript by September 8.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "app-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+                "source_id": "app-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "admissions@example.test",
+              "sender_name": "Admissions",
+              "subject": "Application form",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "direction": "inbound",
+              "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "li-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                "source_id": "li-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.li@example.test",
+              "sender_name": "Professor Li",
+              "subject": "Research project form",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "direction": "inbound",
+              "excerpt": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "water-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                "source_id": "water-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "landlord.ortiz@example.test",
+              "sender_name": "Landlord Ortiz",
+              "subject": "Property inspection",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "direction": "outbound",
+              "excerpt": "I submitted the application form and transcript.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "app-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+                "source_id": "app-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "admissions@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Application form",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "direction": "inbound",
+              "excerpt": "Your application form and transcript have been received. No additional documents are required.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "app-3",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+                "source_id": "app-3",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "admissions@example.test",
+              "sender_name": "Admissions",
+              "subject": "Application receipt",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "source_id": "app-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "source_id": "water-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "source_id": "app-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0f0bc9df63c74e14aae2909f7f460da3",
+              "source_id": "app-3",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "query": "Li"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 5,
+        "query": "Lee"
+      },
+      "executed": true,
+      "id": "call_SfEjmpF4TuTbKKjOTdSggyut",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "direction": "inbound",
+              "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "lee-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                "source_id": "lee-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.lee@example.test",
+              "sender_name": "Professor Lee",
+              "subject": "Recommendation letter",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "direction": "outbound",
+              "excerpt": "Thank you for sending the letter.",
+              "matched_fields": [
+                "recipients"
+              ],
+              "message_id": "lee-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                "source_id": "lee-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "professor.lee@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Recommendation letter",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "source_id": "lee-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "source_id": "lee-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "Lee"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "Friday"
+      },
+      "executed": true,
+      "id": "call_mESwRMrHY6V1x8n3bcTQPiyb",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "direction": "inbound",
+              "excerpt": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "lee-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+                "source_id": "lee-1",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.lee@example.test",
+              "sender_name": "Professor Lee",
+              "subject": "Recommendation letter",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "direction": "outbound",
+              "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "bill-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+                "source_id": "bill-2",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "campus.billing@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Invoice 884",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b2aa270493f747678b470bd6d716b5c5",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_1142334de684480fa487442fefa36fb1",
+              "source_id": "lee-1",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_a412bd1ed3d347ee96e9c5cab330450d",
+              "source_id": "bill-2",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "Friday"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 2
+}

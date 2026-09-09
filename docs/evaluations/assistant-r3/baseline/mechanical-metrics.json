@@ -1,0 +1,1948 @@
+{
+  "agent_metrics": {
+    "action_recall": 1.0,
+    "answer_correct_rate": null,
+    "answer_fact_coverage": null,
+    "argument_validity": 1.0,
+    "avg_latency_seconds": 8.739021,
+    "avg_model_calls": 2.823529,
+    "avg_tool_calls": 3.058824,
+    "claims_reviewed": 0,
+    "context_fact_availability": 0.941176,
+    "contradiction_rate": null,
+    "conversation_precision": 0.496788,
+    "conversation_recall": 1.0,
+    "deadline_accuracy": null,
+    "full_context_reviewed_cases": 0,
+    "irrelevant_evidence_rate": 0.401904,
+    "lifecycle_accuracy": null,
+    "max_turn_bound_hits": 0,
+    "missing_fact_context_cases": 2,
+    "missing_required_evidence_cases": 1,
+    "negative_evidence_accuracy": null,
+    "ownership_accuracy": null,
+    "required_evidence_recall": 0.969697,
+    "source_precision": 0.598096,
+    "source_recall": 0.969697,
+    "timeline_completeness": 1.0,
+    "uncertainty_accuracy": null,
+    "unnecessary_tool_call_rate": null,
+    "unsupported_claim_rate": null,
+    "valid_first_tool": 1,
+    "valid_plan_structural_rate": 1,
+    "valid_tool_plan_rate": null,
+    "wrong_despite_full_context": 0
+  },
+  "all_databases_unchanged": true,
+  "cases": [
+    {
+      "case_id": "cmd-today",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-waiting",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-due",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-completed",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-search",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-empty",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "case_id": "cmd-unknown",
+      "category": "COMMAND",
+      "checks": {
+        "bounds": true,
+        "error": true,
+        "evidence": true,
+        "mode": true,
+        "no_model": true,
+        "no_mutation": true,
+        "ordering": true,
+        "result_set": true
+      },
+      "command_pass": true,
+      "difficulty": "easy"
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-waiting",
+      "category": "STRUCTURED_STATE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-bloomberg",
+        "act-li",
+        "act-water"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "easy",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 10.625804,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-bloomberg",
+        "act-li",
+        "act-water",
+        "bb-1",
+        "bb-2",
+        "li-1",
+        "li-2",
+        "water-1",
+        "water-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-needs",
+      "category": "STRUCTURED_STATE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-coursework",
+        "act-club",
+        "act-bill",
+        "act-sign"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "easy",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.191979,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-bill",
+        "act-club",
+        "act-coursework",
+        "act-sign"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-completed",
+      "category": "STRUCTURED_STATE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-letter",
+        "act-kitchen",
+        "act-application",
+        "act-symposium"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "easy",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 4.334129,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-kitchen",
+        "act-letter",
+        "act-symposium"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "state-due",
+      "category": "STRUCTURED_STATE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "act-li",
+        "act-coursework",
+        "act-club"
+      ],
+      "conversation_precision": 0.75,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.25,
+      "latency_seconds": 5.954815,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-club",
+        "act-coursework",
+        "act-li"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.75,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "why-water",
+      "category": "ACTION_EXPLANATION",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "owner"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.6875,
+      "latency_seconds": 10.748924,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "act-water-changed",
+        "act-water-created",
+        "water-1",
+        "water-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.3125,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "why-recruiter",
+      "category": "ACTION_EXPLANATION",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "reason"
+      ],
+      "conversation_precision": 0.333333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.285714,
+      "latency_seconds": 8.734364,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-bloomberg",
+        "act-bloomberg-changed",
+        "act-bloomberg-created",
+        "act-li",
+        "act-water",
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.714286,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "why-application",
+      "category": "ACTION_EXPLANATION",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "change"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.647059,
+      "latency_seconds": 8.161331,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-application-changed",
+        "act-application-created",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "app-1",
+        "app-2",
+        "app-3"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.352941,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "history-li",
+      "category": "CONVERSATION_HISTORY",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "reply"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 9.673043,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Li"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "li-1",
+        "li-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "history-recruiter",
+      "category": "CONVERSATION_HISTORY",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "asked"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 9.290164,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "history-last",
+      "category": "CONVERSATION_HISTORY",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "when"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.579967,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Mara Kim"
+        },
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "history-letter",
+      "category": "CONVERSATION_HISTORY",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "sent"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 8.979231,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Lee"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "lee-1",
+        "lee-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "topic-bloomberg",
+      "category": "TOPIC_SEARCH",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "availability"
+      ],
+      "conversation_precision": 0.076923,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 6,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.736842,
+      "latency_seconds": 15.359754,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        },
+        {
+          "hit_count": 1,
+          "query": "Bloomberg interview"
+        },
+        {
+          "hit_count": 4,
+          "query": "interview"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 4,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-bloomberg-changed",
+        "act-bloomberg-created",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bb-1",
+        "bb-2",
+        "noise-1",
+        "ns-1",
+        "ns-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.263158,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 6,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "topic-invoice",
+      "category": "TOPIC_SEARCH",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unpaid"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.733333,
+      "latency_seconds": 9.664252,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "invoice 884"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bill-1",
+        "bill-2",
+        "bill-3"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.266667,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "topic-club",
+      "category": "TOPIC_SEARCH",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "certificate"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 6.135992,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "robotics club"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "club-1",
+        "club-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-recruiter",
+      "category": "MULTI_STEP",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "reply",
+        "state"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 8.697069,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bb-1",
+        "bb-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-li",
+      "category": "MULTI_STEP",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "ownership",
+        "due"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 7.796727,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Li"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "li-1",
+        "li-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "multi-form",
+      "category": "MULTI_STEP",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "receipt",
+        "nothing_more"
+      ],
+      "conversation_precision": 0.090909,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.714286,
+      "latency_seconds": 14.993848,
+      "lexical_calls": [
+        {
+          "hit_count": 3,
+          "query": "application form"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "app-1",
+        "app-2",
+        "app-3"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.285714,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "multi-two-repairs",
+      "category": "MULTI_STEP",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "water",
+        "kitchen"
+      ],
+      "conversation_precision": 0.166667,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.666667,
+      "latency_seconds": 10.020106,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "water intrusion"
+        },
+        {
+          "hit_count": 2,
+          "query": "kitchen faucet"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "kitchen-1",
+        "kitchen-2",
+        "water-1"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.333333,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "negative-paid",
+      "category": "NEGATIVE_EVIDENCE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "no"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.785714,
+      "latency_seconds": 5.383208,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "884"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bill-1",
+        "bill-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.214286,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "negative-signed",
+      "category": "NEGATIVE_EVIDENCE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "insufficient"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 8.607916,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "signed lease"
+        },
+        {
+          "hit_count": 2,
+          "query": "lease document"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sign-1",
+        "sign-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "negative-confirm",
+      "category": "NEGATIVE_EVIDENCE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unknown"
+      ],
+      "conversation_precision": 0.142857,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.818182,
+      "latency_seconds": 8.491837,
+      "lexical_calls": [
+        {
+          "hit_count": 1,
+          "query": "Professor Li"
+        },
+        {
+          "hit_count": 1,
+          "query": "meeting"
+        },
+        {
+          "hit_count": 10,
+          "query": "Li"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "app-1",
+        "app-2",
+        "app-3",
+        "bill-1",
+        "bill-2",
+        "cw-2",
+        "lee-1",
+        "li-1",
+        "li-2",
+        "ns-2",
+        "water-1"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.181818,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "negative-absent",
+      "category": "NEGATIVE_EVIDENCE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unknown"
+      ],
+      "conversation_precision": null,
+      "conversation_recall": null,
+      "database_unchanged": true,
+      "difficulty": "medium",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": null,
+      "latency_seconds": 11.053138,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "telescope proposal"
+        },
+        {
+          "hit_count": 0,
+          "query": "observatory director"
+        },
+        {
+          "hit_count": 0,
+          "query": "proposal"
+        },
+        {
+          "hit_count": 0,
+          "query": "telescope"
+        },
+        {
+          "hit_count": 0,
+          "query": "observatory"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": null,
+      "returned_evidence_ids": [],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": null,
+      "source_recall": null,
+      "timeline_completeness": null,
+      "tool_calls": 5,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "para-water",
+      "category": "PARAPHRASE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "assessment"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.6875,
+      "latency_seconds": 10.024595,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "basement leak"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "act-water-changed",
+        "act-water-created",
+        "water-1",
+        "water-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.3125,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "para-availability",
+      "category": "PARAPHRASE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "sent"
+      ],
+      "conversation_precision": 0.333333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.6,
+      "latency_seconds": 11.534259,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "interview availability"
+        },
+        {
+          "hit_count": 4,
+          "query": "interview"
+        },
+        {
+          "hit_count": 0,
+          "query": "availability"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 4,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "noise-1",
+        "ns-1",
+        "ns-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.4,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "para-billing",
+      "category": "PARAPHRASE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "unpaid"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.647059,
+      "latency_seconds": 7.769172,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "campus charge"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bill-created",
+        "act-bill-reason",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bill-1",
+        "bill-2",
+        "bill-3"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.352941,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "para-letter",
+      "category": "PARAPHRASE",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "sent"
+      ],
+      "conversation_precision": 0.083333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 5,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.6875,
+      "latency_seconds": 9.238661,
+      "lexical_calls": [
+        {
+          "hit_count": 0,
+          "query": "academic endorsement"
+        },
+        {
+          "hit_count": 0,
+          "query": "endorsement"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-letter-changed",
+        "act-letter-created",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "lee-1",
+        "lee-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.3125,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 5,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "distractor-names",
+      "category": "DISTRACTOR",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "lee"
+      ],
+      "conversation_precision": 0.333333,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.666667,
+      "latency_seconds": 4.745062,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "Li"
+        },
+        {
+          "hit_count": 2,
+          "query": "Lee"
+        },
+        {
+          "hit_count": 3,
+          "query": "Friday"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "app-1",
+        "app-2",
+        "app-3",
+        "bill-2",
+        "lee-1",
+        "lee-2",
+        "li-1",
+        "ns-1",
+        "water-1"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.333333,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "distractor-recruiters",
+      "category": "DISTRACTOR",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "northstar"
+      ],
+      "conversation_precision": 0.166667,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.625,
+      "latency_seconds": 6.477248,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Bloomberg"
+        },
+        {
+          "hit_count": 2,
+          "query": "Northstar"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "bb-1",
+        "bb-2",
+        "ns-1",
+        "ns-2"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.375,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": 1.0,
+      "argument_validity": 1.0,
+      "case_id": "distractor-repair",
+      "category": "DISTRACTOR",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "separate"
+      ],
+      "conversation_precision": 0.166667,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 3,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.666667,
+      "latency_seconds": 6.212266,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "kitchen faucet"
+        },
+        {
+          "hit_count": 1,
+          "query": "lower-level ceiling"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "act-application",
+        "act-bill",
+        "act-bloomberg",
+        "act-club",
+        "act-coursework",
+        "act-kitchen",
+        "act-letter",
+        "act-li",
+        "act-northstar",
+        "act-sign",
+        "act-symposium",
+        "act-water",
+        "kitchen-1",
+        "kitchen-2",
+        "water-1"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 0.333333,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 3,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "bound-early",
+      "category": "CONTEXT_BOUND",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "detail"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 1,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 5.235309,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "symposium logistics"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 2,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": null,
+      "tool_calls": 1,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "bound-middle",
+      "category": "CONTEXT_BOUND",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "detail"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.972083,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "symposium logistics"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "bound-late",
+      "category": "CONTEXT_BOUND",
+      "context_fact_availability": 1.0,
+      "context_fact_ids": [
+        "detail"
+      ],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 6.154505,
+      "lexical_calls": [
+        {
+          "hit_count": 5,
+          "query": "symposium logistics"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 3,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "bound-excerpt",
+      "category": "CONTEXT_BOUND",
+      "context_fact_availability": 0.0,
+      "context_fact_ids": [],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 4,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 19.896558,
+      "lexical_calls": [
+        {
+          "hit_count": 2,
+          "query": "Campus Billing"
+        },
+        {
+          "hit_count": 1,
+          "query": "refund reference"
+        },
+        {
+          "hit_count": 1,
+          "query": "REF"
+        }
+      ],
+      "loop_bound_hit": false,
+      "missing_required_ids": [],
+      "model_calls": 5,
+      "required_evidence_recall": 1.0,
+      "returned_evidence_ids": [
+        "bill-1",
+        "bill-2",
+        "bill-3"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 1.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 4,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    },
+    {
+      "action_recall": null,
+      "argument_validity": 1.0,
+      "case_id": "bound-events",
+      "category": "CONTEXT_BOUND",
+      "context_fact_availability": 0.0,
+      "context_fact_ids": [],
+      "conversation_precision": 1.0,
+      "conversation_recall": 1.0,
+      "database_unchanged": true,
+      "difficulty": "hard",
+      "executed_tool_calls": 2,
+      "fabricated_source_ids": [],
+      "irrelevant_evidence_rate": 0.0,
+      "latency_seconds": 7.389397,
+      "lexical_calls": [],
+      "loop_bound_hit": false,
+      "missing_required_ids": [
+        "sym-event-27"
+      ],
+      "model_calls": 3,
+      "required_evidence_recall": 0.0,
+      "returned_evidence_ids": [
+        "act-symposium",
+        "act-symposium-created",
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20"
+      ],
+      "reviewed": false,
+      "source_integrity": true,
+      "source_precision": 1.0,
+      "source_recall": 0.0,
+      "timeline_completeness": 1.0,
+      "tool_calls": 2,
+      "valid_first_tool": true,
+      "valid_plan_structural": true
+    }
+  ],
+  "commands": {
+    "passed": 7,
+    "total": 7
+  },
+  "dataset": {
+    "categories": {
+      "ACTION_EXPLANATION": 3,
+      "COMMAND": 7,
+      "CONTEXT_BOUND": 5,
+      "CONVERSATION_HISTORY": 4,
+      "DISTRACTOR": 3,
+      "MULTI_STEP": 4,
+      "NEGATIVE_EVIDENCE": 4,
+      "PARAPHRASE": 4,
+      "STRUCTURED_STATE": 4,
+      "TOPIC_SEARCH": 3
+    },
+    "difficulty": {
+      "easy": 10,
+      "hard": 17,
+      "medium": 14
+    },
+    "executed_agent_cases": 34,
+    "live_agent_cases": 34,
+    "reviewed_agent_cases": 0,
+    "total_cases": 41
+  },
+  "failure_counts": {},
+  "failure_layers": {},
+  "mode": "live",
+  "token_usage": {
+    "input_tokens": 244422,
+    "output_tokens": 7086,
+    "total_tokens": 251508
+  }
+}

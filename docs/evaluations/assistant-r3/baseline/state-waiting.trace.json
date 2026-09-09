@@ -1,0 +1,606 @@
+{
+  "case_id": "state-waiting",
+  "database_unchanged": true,
+  "latency_seconds": 10.625804,
+  "model_calls": [
+    {
+      "latency_seconds": 4.352526,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 50,
+            "state": "waiting_for_other_party"
+          },
+          "id": "call_xHJULj6U4cmjyA1UOKtrXnNl",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 531,
+        "output_token_details": {
+          "reasoning": 30
+        },
+        "output_tokens": 67,
+        "total_tokens": 598
+      }
+    },
+    {
+      "latency_seconds": 3.781443,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+            "limit": 10
+          },
+          "id": "call_Iln9zoEuhnGpZJVApvi7g7kJ",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+            "limit": 10
+          },
+          "id": "call_1JcP6X3ICQl8Q1HrO4jLR7sK",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+            "limit": 10
+          },
+          "id": "call_IKaB9kv55kzwZddEJNImCW3u",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_xHJULj6U4cmjyA1UOKtrXnNl"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1460,
+          "cache_read": 0
+        },
+        "input_tokens": 1463,
+        "output_token_details": {
+          "reasoning": 16
+        },
+        "output_tokens": 159,
+        "total_tokens": 1622
+      }
+    },
+    {
+      "latency_seconds": 2.477716,
+      "text": [
+        {
+          "text": "You’re waiting on three things:\n\n- **Professor Li** to complete the project review — due **September 10**.\n- **Mara Kim** to confirm a time for the Bloomberg interview.\n- **Landlord Ortiz** to arrange the contractor assessment for the lower-level water intrusion.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_xHJULj6U4cmjyA1UOKtrXnNl",
+        "call_Iln9zoEuhnGpZJVApvi7g7kJ",
+        "call_1JcP6X3ICQl8Q1HrO4jLR7sK",
+        "call_IKaB9kv55kzwZddEJNImCW3u"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1994,
+          "cache_read": 1460
+        },
+        "input_tokens": 3457,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 62,
+        "total_tokens": 3519
+      }
+    }
+  ],
+  "query": "What am I waiting on?",
+  "response": {
+    "answer": "You’re waiting on three things:\n\n- **Professor Li** to complete the project review — due **September 10**.\n- **Mara Kim** to confirm a time for the Bloomberg interview.\n- **Landlord Ortiz** to arrange the contractor assessment for the lower-level water intrusion.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "model_turns": 3,
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "list_actions",
+        "get_conversation_timeline",
+        "get_conversation_timeline",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_2b9daf0063fa43a48687fe767f452567",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "direction": "inbound",
+        "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+        "label": "Research project form",
+        "sourceId": "li-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "direction": "outbound",
+        "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+        "label": "Re: Research project form",
+        "sourceId": "li-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_2b9daf0063fa43a48687fe767f452567",
+        "direction": "inbound",
+        "excerpt": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet.",
+        "label": "Property inspection",
+        "sourceId": "water-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_2b9daf0063fa43a48687fe767f452567",
+        "direction": "outbound",
+        "excerpt": "Please arrange the contractor assessment. I am available Wednesday morning.",
+        "label": "Re: Property inspection",
+        "sourceId": "water-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 50,
+        "state": "waiting_for_other_party"
+      },
+      "executed": true,
+      "id": "call_xHJULj6U4cmjyA1UOKtrXnNl",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+        "limit": 10
+      },
+      "executed": true,
+      "id": "call_Iln9zoEuhnGpZJVApvi7g7kJ",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+          "messages": [
+            {
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "direction": "inbound",
+              "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+              "message_id": "li-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                "source_id": "li-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.li@example.test",
+              "sender_name": "Professor Li",
+              "subject": "Research project form",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "direction": "outbound",
+              "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+              "message_id": "li-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+                "source_id": "li-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "professor.li@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Research project form",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_c387742eddad43e2bf77eb88c7a5cc3c",
+              "source_id": "li-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+        "limit": 10
+      },
+      "executed": true,
+      "id": "call_1JcP6X3ICQl8Q1HrO4jLR7sK",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+          "messages": [
+            {
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_200284c2d5b244d6bc097fb454c7725b",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+        "limit": 10
+      },
+      "executed": true,
+      "id": "call_IKaB9kv55kzwZddEJNImCW3u",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+          "messages": [
+            {
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "direction": "inbound",
+              "excerpt": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet.",
+              "message_id": "water-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                "source_id": "water-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "landlord.ortiz@example.test",
+              "sender_name": "Landlord Ortiz",
+              "subject": "Property inspection",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "direction": "outbound",
+              "excerpt": "Please arrange the contractor assessment. I am available Wednesday morning.",
+              "message_id": "water-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+                "source_id": "water-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "landlord.ortiz@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Property inspection",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "source_id": "water-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_2b9daf0063fa43a48687fe767f452567",
+              "source_id": "water-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}
