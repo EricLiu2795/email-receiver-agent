@@ -103,6 +103,32 @@ class GroundedAssistantTests(unittest.TestCase):
             self.assertIn("/search <query>", result["answer"])
             self.assertLess(len(result["answer"]), 200)
 
+    def test_grounding_contract_defines_timestamp_identity_and_absence_rules(self):
+        required_rules = (
+            "Every user-specific factual claim must be directly supported",
+            "updated_at is record update time",
+            "neither is automatically a completion, reply",
+            "Do not infer gender, identity, relationship, intent, or role",
+            "No matching evidence means only that no matching evidence was",
+            "State explicit Action states, deadlines, requests, and",
+        )
+        for rule in required_rules:
+            with self.subTest(rule=rule):
+                self.assertIn(rule, SYSTEM_INSTRUCTION)
+
+    def test_grounding_contract_allows_explicit_facts_without_vacuous_hedging(self):
+        def respond(turn, messages):
+            if turn == 1:
+                return tool_call("list_actions", {"state": "waiting_for_other_party"})
+            actions = json.loads(messages[-1].content)["result"]["actions"]
+            self.assertTrue(actions)
+            return AIMessage(content="Professor Li is waiting for review.")
+
+        service, _ = self.service(respond)
+        result = service.query("What am I waiting on?")
+        self.assertEqual(result["answer"], "Professor Li is waiting for review.")
+        self.assertTrue(result["provenance"])
+
     def test_natural_language_enters_graph_and_sources_reach_http(self):
         def respond(turn, messages):
             self.assertEqual(messages[0].type, "system")
