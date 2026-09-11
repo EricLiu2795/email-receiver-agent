@@ -1,0 +1,221 @@
+{
+  "case_id": "cmd-waiting",
+  "claim_contracts": {},
+  "database_unchanged": true,
+  "latency_seconds": 0.006136,
+  "model_calls": [],
+  "query": "/waiting",
+  "response": {
+    "answer": "Retrieved 3 Actions that are waiting for another party. Results are bounded.\n- Obtain Professor Li project review — due 2026-09-10\n- Schedule Bloomberg interview\n- Resolve lower-level water intrusion",
+    "error": null,
+    "matches": [
+      {
+        "createdAt": "2026-09-04T12:00:00Z",
+        "deadline": "2026-09-10",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+            "id": "li-1",
+            "party": "Professor Li",
+            "subject": "Research project form",
+            "timestamp": "2026-09-04T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+            "id": "li-2",
+            "party": "Evaluation User",
+            "subject": "Re: Research project form",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          }
+        ],
+        "goal": "Obtain Professor Li project review",
+        "id": "act-li",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-04T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "The project form was submitted; Professor Li owns the review.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          }
+        ],
+        "rationale": "Your necessary step is complete; progression depends on another party or external event.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "waiting_for_other_party",
+        "updatedAt": "2026-09-06T12:00:00Z",
+        "waitingSince": "2026-09-06T12:00:00Z"
+      },
+      {
+        "createdAt": "2026-09-04T12:00:00Z",
+        "deadline": null,
+        "dueAtPrecision": null,
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+            "id": "bb-1",
+            "party": "Mara Kim",
+            "subject": "Bloomberg next steps",
+            "timestamp": "2026-09-04T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+            "id": "bb-2",
+            "party": "Evaluation User",
+            "subject": "Re: Bloomberg next steps",
+            "timestamp": "2026-09-05T12:00:00+00:00"
+          }
+        ],
+        "goal": "Schedule Bloomberg interview",
+        "id": "act-bloomberg",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-04T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-05T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "Availability was sent; recruiter Mara Kim must confirm a slot.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          }
+        ],
+        "rationale": "Your necessary step is complete; progression depends on another party or external event.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "waiting_for_other_party",
+        "updatedAt": "2026-09-05T12:00:00Z",
+        "waitingSince": "2026-09-05T12:00:00Z"
+      },
+      {
+        "createdAt": "2026-09-04T12:00:00Z",
+        "deadline": null,
+        "dueAtPrecision": null,
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet.",
+            "id": "water-1",
+            "party": "Landlord Ortiz",
+            "subject": "Property inspection",
+            "timestamp": "2026-09-04T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "Please arrange the contractor assessment. I am available Wednesday morning.",
+            "id": "water-2",
+            "party": "Evaluation User",
+            "subject": "Re: Property inspection",
+            "timestamp": "2026-09-05T12:00:00+00:00"
+          }
+        ],
+        "goal": "Resolve lower-level water intrusion",
+        "id": "act-water",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-04T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "state_transitioned",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-05T12:00:00Z",
+            "origin": "system_or_migration",
+            "previousState": "needs_user_action",
+            "reason": "Landlord must schedule a contractor assessment; no repair completion is recorded.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "waiting_for_other_party"
+          }
+        ],
+        "rationale": "Your necessary step is complete; progression depends on another party or external event.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "waiting_for_other_party",
+        "updatedAt": "2026-09-05T12:00:00Z",
+        "waitingSince": "2026-09-05T12:00:00Z"
+      }
+    ],
+    "metadata": {
+      "action_ids": [
+        "act-li",
+        "act-bloomberg",
+        "act-water"
+      ],
+      "command": "/waiting",
+      "model_turns": 0
+    },
+    "mode": "command",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_c57de113203342ebbfd70c351cebfc55",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [],
+  "total_turns": 0
+}

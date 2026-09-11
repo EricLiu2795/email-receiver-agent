@@ -1,0 +1,282 @@
+{
+  "case_id": "cmd-today",
+  "claim_contracts": {},
+  "database_unchanged": true,
+  "latency_seconds": 0.009565,
+  "model_calls": [],
+  "query": "/today",
+  "response": {
+    "answer": "Retrieved 4 Actions that currently need your attention (all deadlines, including overdue). Results are bounded.\n- Pay invoice 884 — due 2026-09-07\n- Submit robotics club insurance certificate — due 2026-09-09\n- Upload algorithms problem set — due 2026-09-12\n- Send signed lease document",
+    "error": null,
+    "matches": [
+      {
+        "createdAt": "2026-09-06T12:00:00Z",
+        "deadline": "2026-09-07",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+            "id": "bill-1",
+            "party": "Campus Billing",
+            "subject": "Invoice 884",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+            "id": "bill-2",
+            "party": "Evaluation User",
+            "subject": "Re: Invoice 884",
+            "timestamp": "2026-09-07T12:00:00+00:00"
+          }
+        ],
+        "goal": "Pay invoice 884",
+        "id": "act-bill",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-07T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Billing and the user both explicitly confirm invoice 884 is unpaid.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          }
+        ],
+        "rationale": "A necessary next step is owned by you; the resolution condition is not yet met.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "needs_user_action",
+        "updatedAt": "2026-09-07T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-09-06T12:00:00Z",
+        "deadline": "2026-09-09",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Your room request needs an insurance certificate by September 9. Send the certificate to Campus Events.",
+            "id": "club-1",
+            "party": "Campus Events",
+            "subject": "Robotics club room booking",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I will get the insurance certificate from our club treasurer.",
+            "id": "club-2",
+            "party": "Evaluation User",
+            "subject": "Re: Robotics club room booking",
+            "timestamp": "2026-09-07T12:00:00+00:00"
+          }
+        ],
+        "goal": "Submit robotics club insurance certificate",
+        "id": "act-club",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-07T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "User must obtain and send the insurance certificate.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          }
+        ],
+        "rationale": "A necessary next step is owned by you; the resolution condition is not yet met.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "needs_user_action",
+        "updatedAt": "2026-09-07T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-09-05T12:00:00Z",
+        "deadline": "2026-09-12",
+        "dueAtPrecision": "date",
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "The algorithms problem set is due September 12. Please upload your solutions.",
+            "id": "cw-1",
+            "party": "Instructor Gomez",
+            "subject": "Algorithms problem set",
+            "timestamp": "2026-09-05T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "I will upload my solutions before the deadline.",
+            "id": "cw-2",
+            "party": "Evaluation User",
+            "subject": "Re: Algorithms problem set",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          }
+        ],
+        "goal": "Upload algorithms problem set",
+        "id": "act-coursework",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-05T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "The student acknowledged the assignment but has not submitted solutions in this record.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          }
+        ],
+        "rationale": "A necessary next step is owned by you; the resolution condition is not yet met.",
+        "recommendationReason": "Approaching deadline",
+        "recommended": true,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "needs_user_action",
+        "updatedAt": "2026-09-06T12:00:00Z",
+        "waitingSince": null
+      },
+      {
+        "createdAt": "2026-09-05T12:00:00Z",
+        "deadline": null,
+        "dueAtPrecision": null,
+        "evidence": [
+          {
+            "direction": "inbound",
+            "excerpt": "Please send the signed lease document when ready.",
+            "id": "sign-1",
+            "party": "Housing Office",
+            "subject": "Signed lease document",
+            "timestamp": "2026-09-05T12:00:00+00:00"
+          },
+          {
+            "direction": "outbound",
+            "excerpt": "Can you clarify paragraph 4 before I sign?",
+            "id": "sign-2",
+            "party": "Evaluation User",
+            "subject": "Re: Signed lease document",
+            "timestamp": "2026-09-06T12:00:00+00:00"
+          }
+        ],
+        "goal": "Send signed lease document",
+        "id": "act-sign",
+        "lifecycleHistory": [
+          {
+            "eventType": "created",
+            "evidenceCount": 1,
+            "occurredAt": "2026-09-05T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Request received.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          },
+          {
+            "eventType": "recommendation_recorded",
+            "evidenceCount": 2,
+            "occurredAt": "2026-09-06T12:00:00Z",
+            "origin": "system_or_migration",
+            "reason": "Only a clarification question is recorded; delivery of a signed lease is not established.",
+            "reasonCode": "synthetic_gold",
+            "resultingState": "needs_user_action"
+          }
+        ],
+        "rationale": "A necessary next step is owned by you; the resolution condition is not yet met.",
+        "recommendationReason": null,
+        "recommended": false,
+        "resolutionCondition": "The requested process is resolved.",
+        "status": "needs_user_action",
+        "updatedAt": "2026-09-06T12:00:00Z",
+        "waitingSince": null
+      }
+    ],
+    "metadata": {
+      "action_ids": [
+        "act-bill",
+        "act-club",
+        "act-coursework",
+        "act-sign"
+      ],
+      "command": "/today",
+      "model_turns": 0
+    },
+    "mode": "command",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-bill",
+        "conversationId": "conv_dfb88d4d01684179a58783a352e5ea77",
+        "direction": null,
+        "excerpt": "",
+        "label": "Pay invoice 884",
+        "sourceId": "act-bill",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-club",
+        "conversationId": "conv_991c4722639e4f289517c721c24294ef",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit robotics club insurance certificate",
+        "sourceId": "act-club",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-coursework",
+        "conversationId": "conv_ad98940594a94f47b620c169e32ebf86",
+        "direction": null,
+        "excerpt": "",
+        "label": "Upload algorithms problem set",
+        "sourceId": "act-coursework",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-sign",
+        "conversationId": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "direction": null,
+        "excerpt": "",
+        "label": "Send signed lease document",
+        "sourceId": "act-sign",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [],
+  "total_turns": 0
+}

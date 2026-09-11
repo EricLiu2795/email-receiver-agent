@@ -1,0 +1,614 @@
+{
+  "conversations": {
+    "application": "conv_2eaf6b99d3604bc0821217df76845400",
+    "basement": "conv_c57de113203342ebbfd70c351cebfc55",
+    "billing": "conv_dfb88d4d01684179a58783a352e5ea77",
+    "bloomberg": "conv_b315cec5f98d4026ba8025be27deca23",
+    "club": "conv_991c4722639e4f289517c721c24294ef",
+    "coursework": "conv_ad98940594a94f47b620c169e32ebf86",
+    "kitchen": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+    "lee": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+    "li": "conv_ec09fe282b124596965ced8b41e34529",
+    "noise": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+    "northstar": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+    "signature": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+    "symposium": "conv_13c3378a41304ff6886d3ae0122c0111"
+  },
+  "source_catalog": {
+    "act-application": {
+      "conversation": "application",
+      "source_type": "action",
+      "text": "Submit application documents completed 2026-09-08"
+    },
+    "act-application-changed": {
+      "conversation": "application",
+      "source_type": "action_event",
+      "text": "Admissions acknowledged the form and transcript; no additional documents are required."
+    },
+    "act-application-created": {
+      "conversation": "application",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-bill": {
+      "conversation": "billing",
+      "source_type": "action",
+      "text": "Pay invoice 884 needs_user_action 2026-09-07"
+    },
+    "act-bill-created": {
+      "conversation": "billing",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-bill-reason": {
+      "conversation": "billing",
+      "source_type": "action_event",
+      "text": "Billing and the user both explicitly confirm invoice 884 is unpaid."
+    },
+    "act-bloomberg": {
+      "conversation": "bloomberg",
+      "source_type": "action",
+      "text": "Schedule Bloomberg interview waiting_for_other_party None"
+    },
+    "act-bloomberg-changed": {
+      "conversation": "bloomberg",
+      "source_type": "action_event",
+      "text": "Availability was sent; recruiter Mara Kim must confirm a slot."
+    },
+    "act-bloomberg-created": {
+      "conversation": "bloomberg",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-club": {
+      "conversation": "club",
+      "source_type": "action",
+      "text": "Submit robotics club insurance certificate needs_user_action 2026-09-09"
+    },
+    "act-club-created": {
+      "conversation": "club",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-club-reason": {
+      "conversation": "club",
+      "source_type": "action_event",
+      "text": "User must obtain and send the insurance certificate."
+    },
+    "act-coursework": {
+      "conversation": "coursework",
+      "source_type": "action",
+      "text": "Upload algorithms problem set needs_user_action 2026-09-12"
+    },
+    "act-coursework-created": {
+      "conversation": "coursework",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-coursework-reason": {
+      "conversation": "coursework",
+      "source_type": "action_event",
+      "text": "The student acknowledged the assignment but has not submitted solutions in this record."
+    },
+    "act-kitchen": {
+      "conversation": "kitchen",
+      "source_type": "action",
+      "text": "Replace kitchen faucet completed None"
+    },
+    "act-kitchen-changed": {
+      "conversation": "kitchen",
+      "source_type": "action_event",
+      "text": "User confirmed the kitchen faucet works."
+    },
+    "act-kitchen-created": {
+      "conversation": "kitchen",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-letter": {
+      "conversation": "lee",
+      "source_type": "action",
+      "text": "Receive recommendation letter from Professor Lee completed None"
+    },
+    "act-letter-changed": {
+      "conversation": "lee",
+      "source_type": "action_event",
+      "text": "Professor Lee confirmed the recommendation letter was sent."
+    },
+    "act-letter-created": {
+      "conversation": "lee",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-li": {
+      "conversation": "li",
+      "source_type": "action",
+      "text": "Obtain Professor Li project review waiting_for_other_party 2026-09-10"
+    },
+    "act-li-changed": {
+      "conversation": "li",
+      "source_type": "action_event",
+      "text": "The project form was submitted; Professor Li owns the review."
+    },
+    "act-li-created": {
+      "conversation": "li",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-northstar": {
+      "conversation": "northstar",
+      "source_type": "action",
+      "text": "Schedule Northstar interview cancelled None"
+    },
+    "act-northstar-changed": {
+      "conversation": "northstar",
+      "source_type": "action_event",
+      "text": "User withdrew the Northstar application."
+    },
+    "act-northstar-created": {
+      "conversation": "northstar",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-sign": {
+      "conversation": "signature",
+      "source_type": "action",
+      "text": "Send signed lease document needs_user_action None"
+    },
+    "act-sign-created": {
+      "conversation": "signature",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-sign-reason": {
+      "conversation": "signature",
+      "source_type": "action_event",
+      "text": "Only a clarification question is recorded; delivery of a signed lease is not established."
+    },
+    "act-symposium": {
+      "conversation": "symposium",
+      "source_type": "action",
+      "text": "Finalize symposium venue completed None"
+    },
+    "act-symposium-changed": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "The symposium venue contract is approved."
+    },
+    "act-symposium-created": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "act-water": {
+      "conversation": "basement",
+      "source_type": "action",
+      "text": "Resolve lower-level water intrusion waiting_for_other_party None"
+    },
+    "act-water-changed": {
+      "conversation": "basement",
+      "source_type": "action_event",
+      "text": "Landlord must schedule a contractor assessment; no repair completion is recorded."
+    },
+    "act-water-created": {
+      "conversation": "basement",
+      "source_type": "action_event",
+      "text": "Request received."
+    },
+    "app-1": {
+      "conversation": "application",
+      "source_type": "email",
+      "text": "Submit the application form and transcript by September 8. 2026-09-03T12:00:00+00:00"
+    },
+    "app-2": {
+      "conversation": "application",
+      "source_type": "email",
+      "text": "I submitted the application form and transcript. 2026-09-05T12:00:00+00:00"
+    },
+    "app-3": {
+      "conversation": "application",
+      "source_type": "email",
+      "text": "Your application form and transcript have been received. No additional documents are required. 2026-09-06T12:00:00+00:00"
+    },
+    "bb-1": {
+      "conversation": "bloomberg",
+      "source_type": "email",
+      "text": "Please send several times that work for you next week for the Bloomberg interview. 2026-09-04T12:00:00+00:00"
+    },
+    "bb-2": {
+      "conversation": "bloomberg",
+      "source_type": "email",
+      "text": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot. 2026-09-05T12:00:00+00:00"
+    },
+    "bill-1": {
+      "conversation": "billing",
+      "source_type": "email",
+      "text": "Invoice 884 for $240 remains unpaid. Payment was due September 7. 2026-09-06T12:00:00+00:00"
+    },
+    "bill-2": {
+      "conversation": "billing",
+      "source_type": "email",
+      "text": "I have not paid invoice 884 yet. I plan to pay on Friday. 2026-09-07T12:00:00+00:00"
+    },
+    "bill-3": {
+      "conversation": "billing",
+      "source_type": "email",
+      "text": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Refund reference is ORCHID-82. 2026-09-07T12:00:00+00:00"
+    },
+    "club-1": {
+      "conversation": "club",
+      "source_type": "email",
+      "text": "Your room request needs an insurance certificate by September 9. Send the certificate to Campus Events. 2026-09-06T12:00:00+00:00"
+    },
+    "club-2": {
+      "conversation": "club",
+      "source_type": "email",
+      "text": "I will get the insurance certificate from our club treasurer. 2026-09-07T12:00:00+00:00"
+    },
+    "cw-1": {
+      "conversation": "coursework",
+      "source_type": "email",
+      "text": "The algorithms problem set is due September 12. Please upload your solutions. 2026-09-05T12:00:00+00:00"
+    },
+    "cw-2": {
+      "conversation": "coursework",
+      "source_type": "email",
+      "text": "I will upload my solutions before the deadline. 2026-09-06T12:00:00+00:00"
+    },
+    "kitchen-1": {
+      "conversation": "kitchen",
+      "source_type": "email",
+      "text": "The kitchen faucet has been replaced and tested. 2026-09-06T12:00:00+00:00"
+    },
+    "kitchen-2": {
+      "conversation": "kitchen",
+      "source_type": "email",
+      "text": "The kitchen faucet now works. Thank you. 2026-09-07T12:00:00+00:00"
+    },
+    "lee-1": {
+      "conversation": "lee",
+      "source_type": "email",
+      "text": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM. 2026-09-06T12:00:00+00:00"
+    },
+    "lee-2": {
+      "conversation": "lee",
+      "source_type": "email",
+      "text": "Thank you for sending the letter. 2026-09-07T12:00:00+00:00"
+    },
+    "li-1": {
+      "conversation": "li",
+      "source_type": "email",
+      "text": "Please submit the research project form by September 10. I will review it after submission. 2026-09-04T12:00:00+00:00"
+    },
+    "li-2": {
+      "conversation": "li",
+      "source_type": "email",
+      "text": "I submitted the project form today. Please let me know when your review is complete. 2026-09-06T12:00:00+00:00"
+    },
+    "noise-1": {
+      "conversation": "noise",
+      "source_type": "email",
+      "text": "The interview skills workshop and wet-weather picnic are optional. 2026-09-07T12:00:00+00:00"
+    },
+    "noise-2": {
+      "conversation": "noise",
+      "source_type": "email",
+      "text": "Please unsubscribe me from this digest. 2026-09-07T12:00:00+00:00"
+    },
+    "ns-1": {
+      "conversation": "northstar",
+      "source_type": "email",
+      "text": "Can you interview on Friday? 2026-09-03T12:00:00+00:00"
+    },
+    "ns-2": {
+      "conversation": "northstar",
+      "source_type": "email",
+      "text": "I am withdrawing my Northstar application. Please cancel the interview. 2026-09-06T12:00:00+00:00"
+    },
+    "sign-1": {
+      "conversation": "signature",
+      "source_type": "email",
+      "text": "Please send the signed lease document when ready. 2026-09-05T12:00:00+00:00"
+    },
+    "sign-2": {
+      "conversation": "signature",
+      "source_type": "email",
+      "text": "Can you clarify paragraph 4 before I sign? 2026-09-06T12:00:00+00:00"
+    },
+    "sym-00": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Initial logistics: use the EAST parking lot. 2026-08-09T12:00:00+00:00"
+    },
+    "sym-01": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 01. No decision in this message. 2026-08-10T12:00:00+00:00"
+    },
+    "sym-02": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 02. No decision in this message. 2026-08-11T12:00:00+00:00"
+    },
+    "sym-03": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 03. No decision in this message. 2026-08-12T12:00:00+00:00"
+    },
+    "sym-04": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 04. No decision in this message. 2026-08-13T12:00:00+00:00"
+    },
+    "sym-05": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 05. No decision in this message. 2026-08-14T12:00:00+00:00"
+    },
+    "sym-06": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 06. No decision in this message. 2026-08-15T12:00:00+00:00"
+    },
+    "sym-07": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 07. No decision in this message. 2026-08-16T12:00:00+00:00"
+    },
+    "sym-08": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 08. No decision in this message. 2026-08-17T12:00:00+00:00"
+    },
+    "sym-09": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 09. No decision in this message. 2026-08-18T12:00:00+00:00"
+    },
+    "sym-10": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 10. No decision in this message. 2026-08-19T12:00:00+00:00"
+    },
+    "sym-11": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 11. No decision in this message. 2026-08-20T12:00:00+00:00"
+    },
+    "sym-12": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 12. No decision in this message. 2026-08-21T12:00:00+00:00"
+    },
+    "sym-13": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 13. No decision in this message. 2026-08-22T12:00:00+00:00"
+    },
+    "sym-14": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Midpoint update: the equipment is stored in ROOM B. 2026-08-23T12:00:00+00:00"
+    },
+    "sym-15": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 15. No decision in this message. 2026-08-24T12:00:00+00:00"
+    },
+    "sym-16": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 16. No decision in this message. 2026-08-25T12:00:00+00:00"
+    },
+    "sym-17": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 17. No decision in this message. 2026-08-26T12:00:00+00:00"
+    },
+    "sym-18": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 18. No decision in this message. 2026-08-27T12:00:00+00:00"
+    },
+    "sym-19": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 19. No decision in this message. 2026-08-28T12:00:00+00:00"
+    },
+    "sym-20": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 20. No decision in this message. 2026-08-29T12:00:00+00:00"
+    },
+    "sym-21": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 21. No decision in this message. 2026-08-30T12:00:00+00:00"
+    },
+    "sym-22": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 22. No decision in this message. 2026-08-31T12:00:00+00:00"
+    },
+    "sym-23": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 23. No decision in this message. 2026-09-01T12:00:00+00:00"
+    },
+    "sym-24": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 24. No decision in this message. 2026-09-02T12:00:00+00:00"
+    },
+    "sym-25": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 25. No decision in this message. 2026-09-03T12:00:00+00:00"
+    },
+    "sym-26": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 26. No decision in this message. 2026-09-04T12:00:00+00:00"
+    },
+    "sym-27": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 27. No decision in this message. 2026-09-05T12:00:00+00:00"
+    },
+    "sym-28": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Symposium logistics progress update 28. No decision in this message. 2026-09-06T12:00:00+00:00"
+    },
+    "sym-29": {
+      "conversation": "symposium",
+      "source_type": "email",
+      "text": "Final update: the access code is VIOLET-73. The symposium venue contract is approved. 2026-09-07T12:00:00+00:00"
+    },
+    "sym-event-02": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 2."
+    },
+    "sym-event-03": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 3."
+    },
+    "sym-event-04": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 4."
+    },
+    "sym-event-05": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 5."
+    },
+    "sym-event-06": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 6."
+    },
+    "sym-event-07": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 7."
+    },
+    "sym-event-08": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 8."
+    },
+    "sym-event-09": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 9."
+    },
+    "sym-event-10": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 10."
+    },
+    "sym-event-11": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 11."
+    },
+    "sym-event-12": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 12."
+    },
+    "sym-event-13": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 13."
+    },
+    "sym-event-14": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 14."
+    },
+    "sym-event-15": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 15."
+    },
+    "sym-event-16": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 16."
+    },
+    "sym-event-17": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 17."
+    },
+    "sym-event-18": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 18."
+    },
+    "sym-event-19": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 19."
+    },
+    "sym-event-20": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 20."
+    },
+    "sym-event-21": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 21."
+    },
+    "sym-event-22": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 22."
+    },
+    "sym-event-23": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 23."
+    },
+    "sym-event-24": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 24."
+    },
+    "sym-event-25": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 25."
+    },
+    "sym-event-26": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 26."
+    },
+    "sym-event-27": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Venue moved because the electrical inspection failed."
+    },
+    "sym-event-28": {
+      "conversation": "symposium",
+      "source_type": "action_event",
+      "text": "Routine venue progress note 28."
+    },
+    "water-1": {
+      "conversation": "basement",
+      "source_type": "email",
+      "text": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet. 2026-09-04T12:00:00+00:00"
+    },
+    "water-2": {
+      "conversation": "basement",
+      "source_type": "email",
+      "text": "Please arrange the contractor assessment. I am available Wednesday morning. 2026-09-05T12:00:00+00:00"
+    }
+  }
+}

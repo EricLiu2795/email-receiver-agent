@@ -1,0 +1,46 @@
+{
+  "case_id": "cmd-search",
+  "claim_contracts": {},
+  "database_unchanged": true,
+  "latency_seconds": 0.00117,
+  "model_calls": [],
+  "query": "/search Bloomberg",
+  "response": {
+    "answer": "Found 2 matching communication records (up to 10).",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "action_ids": [],
+      "command": "/search",
+      "model_turns": 0
+    },
+    "mode": "command",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [],
+  "total_turns": 0
+}

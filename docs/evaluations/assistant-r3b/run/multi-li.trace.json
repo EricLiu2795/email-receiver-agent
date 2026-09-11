@@ -1,0 +1,805 @@
+{
+  "case_id": "multi-li",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "email:li-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "direction": "inbound",
+            "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+            "message_id": "li-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "professor.li@example.test",
+            "sender_name": "Professor Li",
+            "subject": "Research project form",
+            "timestamp": "2026-09-04T12:00:00Z"
+          },
+          "source_id": "li-1"
+        },
+        {
+          "evidence_id": "action:act-bill",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-bill",
+            "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": "2026-09-07",
+            "goal": "Pay invoice 884",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bill",
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "source_id": "act-bill",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "kind": "message",
+                "reference_id": "bill-1"
+              },
+              {
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "kind": "message",
+                "reference_id": "bill-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-bill"
+        },
+        {
+          "evidence_id": "action:act-club",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-club",
+            "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": "2026-09-09",
+            "goal": "Submit robotics club insurance certificate",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-club",
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "source_id": "act-club",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "kind": "message",
+                "reference_id": "club-1"
+              },
+              {
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "kind": "message",
+                "reference_id": "club-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-club"
+        },
+        {
+          "evidence_id": "action:act-coursework",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-coursework",
+            "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+            "created_at": "2026-09-05T12:00:00Z",
+            "due_at": "2026-09-12",
+            "goal": "Upload algorithms problem set",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-coursework",
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "source_id": "act-coursework",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "kind": "message",
+                "reference_id": "cw-1"
+              },
+              {
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "kind": "message",
+                "reference_id": "cw-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-coursework"
+        },
+        {
+          "evidence_id": "action:act-sign",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-sign",
+            "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+            "created_at": "2026-09-05T12:00:00Z",
+            "due_at": null,
+            "goal": "Send signed lease document",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-sign",
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "act-sign",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "kind": "message",
+                "reference_id": "sign-1"
+              },
+              {
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "kind": "message",
+                "reference_id": "sign-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-sign"
+        },
+        {
+          "evidence_id": "email:li-2",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "direction": "outbound",
+            "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+            "message_id": "li-2",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            "recipients": [
+              "professor.li@example.test"
+            ],
+            "sender_email": "user@example.test",
+            "sender_name": "Evaluation User",
+            "subject": "Re: Research project form",
+            "timestamp": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "li-2"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "What does Professor Li need from me now, and when was the form due?"
+    },
+    "proposed": {
+      "answer_text": "You submitted the research project form on September 6. Professor Li now needs to review it, so there is no further action for you in the provided thread. The form was due September 10, 2026.",
+      "claims": [
+        {
+          "evidence_ids": [
+            "email:li-2"
+          ],
+          "text": "You told Professor Li that you submitted the research project form on September 6, 2026."
+        },
+        {
+          "evidence_ids": [
+            "email:li-1",
+            "email:li-2"
+          ],
+          "text": "Professor Li said they would review the form after submission, so the next step is currently with Professor Li rather than you."
+        },
+        {
+          "evidence_ids": [
+            "email:li-1"
+          ],
+          "text": "The form was due September 10, 2026."
+        }
+      ],
+      "uncertainty": "The available history is bounded, so a later request from Professor Li may not be included."
+    },
+    "validation": {
+      "answer": "You told Professor Li that you submitted the research project form on September 6, 2026.\n\nProfessor Li said they would review the form after submission, so the next step is currently with Professor Li rather than you.\n\nThe form was due September 10, 2026.\n\nThe retrieved evidence does not establish every requested detail.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:li-2"
+            ],
+            "text": "You told Professor Li that you submitted the research project form on September 6, 2026."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:li-1",
+              "email:li-2"
+            ],
+            "text": "Professor Li said they would review the form after submission, so the next step is currently with Professor Li rather than you."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:li-1"
+            ],
+            "text": "The form was due September 10, 2026."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 8.56585,
+  "model_calls": [
+    {
+      "latency_seconds": 2.231813,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Professor Li"
+          },
+          "id": "call_MDfNkC4Ux9cjuQ8JHcEJ37Zk",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 10,
+            "state": "needs_user_action"
+          },
+          "id": "call_9t2fKvAATlCShXFRxchGodKS",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 541,
+        "output_token_details": {
+          "reasoning": 10
+        },
+        "output_tokens": 82,
+        "total_tokens": 623
+      }
+    },
+    {
+      "latency_seconds": 1.390643,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "limit": 20
+          },
+          "id": "call_1Lo7Biw1hmjPPpuJ37RbaaJ9",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_MDfNkC4Ux9cjuQ8JHcEJ37Zk",
+        "call_9t2fKvAATlCShXFRxchGodKS"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 2082,
+          "cache_read": 0
+        },
+        "input_tokens": 2085,
+        "output_token_details": {
+          "reasoning": 8
+        },
+        "output_tokens": 51,
+        "total_tokens": 2136
+      }
+    },
+    {
+      "latency_seconds": 1.869867,
+      "text": [
+        {
+          "text": "Professor Li doesn’t appear to need anything from you now—you reported submitting the research project form on September 6 and are waiting for their review.\n\nThe form was due September 10, 2026.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_MDfNkC4Ux9cjuQ8JHcEJ37Zk",
+        "call_9t2fKvAATlCShXFRxchGodKS",
+        "call_1Lo7Biw1hmjPPpuJ37RbaaJ9"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 640,
+          "cache_read": 2082
+        },
+        "input_tokens": 2725,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 45,
+        "total_tokens": 2770
+      }
+    },
+    {
+      "latency_seconds": 3.057957,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "You submitted the research project form on September 6. Professor Li now needs to review it, so there is no further action for you in the provided thread. The form was due September 10, 2026.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "email:li-2"
+            ],
+            "text": "You told Professor Li that you submitted the research project form on September 6, 2026."
+          },
+          {
+            "evidence_ids": [
+              "email:li-1",
+              "email:li-2"
+            ],
+            "text": "Professor Li said they would review the form after submission, so the next step is currently with Professor Li rather than you."
+          },
+          {
+            "evidence_ids": [
+              "email:li-1"
+            ],
+            "text": "The form was due September 10, 2026."
+          }
+        ],
+        "uncertainty": "The available history is bounded, so a later request from Professor Li may not be included."
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1947,
+          "cache_read": 0
+        },
+        "input_tokens": 1950,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 185,
+        "total_tokens": 2135
+      }
+    }
+  ],
+  "query": "What does Professor Li need from me now, and when was the form due?",
+  "response": {
+    "answer": "You told Professor Li that you submitted the research project form on September 6, 2026.\n\nProfessor Li said they would review the form after submission, so the next step is currently with Professor Li rather than you.\n\nThe form was due September 10, 2026.\n\nThe retrieved evidence does not establish every requested detail.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 3,
+      "model_turns": 4,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "list_actions",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": "inbound",
+        "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+        "label": "Research project form",
+        "sourceId": "li-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bill",
+        "conversationId": "conv_dfb88d4d01684179a58783a352e5ea77",
+        "direction": null,
+        "excerpt": "",
+        "label": "Pay invoice 884",
+        "sourceId": "act-bill",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-club",
+        "conversationId": "conv_991c4722639e4f289517c721c24294ef",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit robotics club insurance certificate",
+        "sourceId": "act-club",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-coursework",
+        "conversationId": "conv_ad98940594a94f47b620c169e32ebf86",
+        "direction": null,
+        "excerpt": "",
+        "label": "Upload algorithms problem set",
+        "sourceId": "act-coursework",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-sign",
+        "conversationId": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "direction": null,
+        "excerpt": "",
+        "label": "Send signed lease document",
+        "sourceId": "act-sign",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": "outbound",
+        "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+        "label": "Re: Research project form",
+        "sourceId": "li-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Professor Li"
+      },
+      "executed": true,
+      "id": "call_MDfNkC4Ux9cjuQ8JHcEJ37Zk",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "direction": "inbound",
+              "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "li-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "li-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.li@example.test",
+              "sender_name": "Professor Li",
+              "subject": "Research project form",
+              "timestamp": "2026-09-04T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            }
+          ],
+          "query": "Professor Li"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 10,
+        "state": "needs_user_action"
+      },
+      "executed": true,
+      "id": "call_9t2fKvAATlCShXFRxchGodKS",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-bill",
+              "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-07",
+              "goal": "Pay invoice 884",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bill",
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "source_id": "act-bill",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "kind": "message",
+                  "reference_id": "bill-1"
+                },
+                {
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "kind": "message",
+                  "reference_id": "bill-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-club",
+              "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-09",
+              "goal": "Submit robotics club insurance certificate",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-club",
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "source_id": "act-club",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "kind": "message",
+                  "reference_id": "club-1"
+                },
+                {
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "kind": "message",
+                  "reference_id": "club-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-coursework",
+              "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": "2026-09-12",
+              "goal": "Upload algorithms problem set",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-coursework",
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "source_id": "act-coursework",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "kind": "message",
+                  "reference_id": "cw-1"
+                },
+                {
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "kind": "message",
+                  "reference_id": "cw-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-sign",
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": null,
+              "goal": "Send signed lease document",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-sign",
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "source_id": "act-sign",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "kind": "message",
+                  "reference_id": "sign-1"
+                },
+                {
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "kind": "message",
+                  "reference_id": "sign-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_1Lo7Biw1hmjPPpuJ37RbaaJ9",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+          "messages": [
+            {
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "direction": "inbound",
+              "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+              "message_id": "li-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "li-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.li@example.test",
+              "sender_name": "Professor Li",
+              "subject": "Research project form",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "direction": "outbound",
+              "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+              "message_id": "li-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "li-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "professor.li@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Research project form",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 4
+}

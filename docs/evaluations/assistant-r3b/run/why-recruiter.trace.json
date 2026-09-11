@@ -1,0 +1,866 @@
+{
+  "case_id": "why-recruiter",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "action:act-li",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-li",
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": "2026-09-10",
+            "goal": "Obtain Professor Li project review",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-li",
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "act-li",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "kind": "message",
+                "reference_id": "li-1"
+              },
+              {
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "kind": "message",
+                "reference_id": "li-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-li"
+        },
+        {
+          "evidence_id": "action:act-bloomberg",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-bloomberg",
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Schedule Bloomberg interview",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bloomberg",
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "act-bloomberg",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-1"
+              },
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-bloomberg"
+        },
+        {
+          "evidence_id": "action:act-water",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-water",
+            "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Resolve lower-level water intrusion",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-water",
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "source_id": "act-water",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "kind": "message",
+                "reference_id": "water-1"
+              },
+              {
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "kind": "message",
+                "reference_id": "water-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-water"
+        },
+        {
+          "evidence_id": "action_event:act-bloomberg-created",
+          "evidence_type": "action_event",
+          "record": {
+            "action_id": "act-bloomberg",
+            "actor": "system_or_migration",
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "event_id": "act-bloomberg-created",
+            "event_type": "created",
+            "previous_state": null,
+            "provenance": {
+              "action_event_id": "act-bloomberg-created",
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "act-bloomberg-created",
+              "source_type": "action_event",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            "reason": "Request received.",
+            "reason_code": "synthetic_gold",
+            "resulting_state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-1"
+              }
+            ],
+            "timestamp": "2026-09-04T12:00:00Z"
+          },
+          "source_id": "act-bloomberg-created"
+        },
+        {
+          "evidence_id": "action_event:act-bloomberg-changed",
+          "evidence_type": "action_event",
+          "record": {
+            "action_id": "act-bloomberg",
+            "actor": "system_or_migration",
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "event_id": "act-bloomberg-changed",
+            "event_type": "state_transitioned",
+            "previous_state": "needs_user_action",
+            "provenance": {
+              "action_event_id": "act-bloomberg-changed",
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "act-bloomberg-changed",
+              "source_type": "action_event",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            "reason": "Availability was sent; recruiter Mara Kim must confirm a slot.",
+            "reason_code": "synthetic_gold",
+            "resulting_state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-1"
+              },
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-2"
+              }
+            ],
+            "timestamp": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-bloomberg-changed"
+        },
+        {
+          "evidence_id": "email:bb-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "direction": "inbound",
+            "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+            "message_id": "bb-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "mara.kim@example.test",
+            "sender_name": "Mara Kim",
+            "subject": "Bloomberg next steps",
+            "timestamp": "2026-09-04T12:00:00Z"
+          },
+          "source_id": "bb-1"
+        },
+        {
+          "evidence_id": "email:bb-2",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "direction": "outbound",
+            "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+            "message_id": "bb-2",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            "recipients": [
+              "mara.kim@example.test"
+            ],
+            "sender_email": "user@example.test",
+            "sender_name": "Evaluation User",
+            "subject": "Re: Bloomberg next steps",
+            "timestamp": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "bb-2"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "Why am I waiting on the Bloomberg recruiter?"
+    },
+    "proposed": {
+      "answer_text": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot. The interview-scheduling action is now marked as waiting for the other party, with no deadline recorded.",
+      "claims": [
+        {
+          "evidence_ids": [
+            "email:bb-2",
+            "action_event:act-bloomberg-changed"
+          ],
+          "text": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot."
+        },
+        {
+          "evidence_ids": [
+            "action:act-bloomberg"
+          ],
+          "text": "The interview-scheduling action is now marked as waiting for the other party, with no deadline recorded."
+        }
+      ],
+      "uncertainty": null
+    },
+    "validation": {
+      "answer": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot.\n\nThe interview-scheduling action is now marked as waiting for the other party, with no deadline recorded.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:bb-2",
+              "action_event:act-bloomberg-changed"
+            ],
+            "text": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-bloomberg"
+            ],
+            "text": "The interview-scheduling action is now marked as waiting for the other party, with no deadline recorded."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 9.278729,
+  "model_calls": [
+    {
+      "latency_seconds": 2.040177,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 20,
+            "state": "waiting_for_other_party"
+          },
+          "id": "call_zlNTRBqCkQ36erg5OLwCyjuQ",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 534,
+        "output_token_details": {
+          "reasoning": 16
+        },
+        "output_tokens": 53,
+        "total_tokens": 587
+      }
+    },
+    {
+      "latency_seconds": 2.34161,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "action_id": "act-bloomberg"
+          },
+          "id": "call_JS8fefjaSIETtdMLruTEPok9",
+          "name": "get_action_history",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "limit": 20
+          },
+          "id": "call_D8KDngw6Q07DbdHdxP6QQbHG",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_zlNTRBqCkQ36erg5OLwCyjuQ"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1413,
+          "cache_read": 0
+        },
+        "input_tokens": 1416,
+        "output_token_details": {
+          "reasoning": 10
+        },
+        "output_tokens": 90,
+        "total_tokens": 1506
+      }
+    },
+    {
+      "latency_seconds": 2.332577,
+      "text": [
+        {
+          "text": "You’re waiting for Bloomberg recruiter Mara Kim to confirm an interview slot. She requested your availability on Sept. 4; you replied Sept. 5 offering Tuesday at 10 AM or Thursday at 2 PM. The action then moved to “waiting for other party.” No deadline is recorded.\n\nSources: Bloomberg email thread (bb-1, bb-2) and action history (act-bloomberg).",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_zlNTRBqCkQ36erg5OLwCyjuQ",
+        "call_JS8fefjaSIETtdMLruTEPok9",
+        "call_D8KDngw6Q07DbdHdxP6QQbHG"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1735,
+          "cache_read": 1413
+        },
+        "input_tokens": 3151,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 86,
+        "total_tokens": 3237
+      }
+    },
+    {
+      "latency_seconds": 2.54623,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot. The interview-scheduling action is now marked as waiting for the other party, with no deadline recorded.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "email:bb-2",
+              "action_event:act-bloomberg-changed"
+            ],
+            "text": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot."
+          },
+          {
+            "evidence_ids": [
+              "action:act-bloomberg"
+            ],
+            "text": "The interview-scheduling action is now marked as waiting for the other party, with no deadline recorded."
+          }
+        ],
+        "uncertainty": null
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 2172,
+          "cache_read": 0
+        },
+        "input_tokens": 2175,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 166,
+        "total_tokens": 2341
+      }
+    }
+  ],
+  "query": "Why am I waiting on the Bloomberg recruiter?",
+  "response": {
+    "answer": "You’re waiting because you already sent Bloomberg recruiter Mara Kim your availability—Tuesday at 10 AM or Thursday at 2 PM—and asked them to confirm a slot.\n\nThe interview-scheduling action is now marked as waiting for the other party, with no deadline recorded.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 2,
+      "model_turns": 4,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "list_actions",
+        "get_action_history",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_c57de113203342ebbfd70c351cebfc55",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": "act-bloomberg-created",
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": null,
+        "excerpt": "Request received.",
+        "label": "created",
+        "sourceId": "act-bloomberg-created",
+        "sourceType": "action_event",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": "act-bloomberg-changed",
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": null,
+        "excerpt": "Availability was sent; recruiter Mara Kim must confirm a slot.",
+        "label": "state_transitioned",
+        "sourceId": "act-bloomberg-changed",
+        "sourceType": "action_event",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 20,
+        "state": "waiting_for_other_party"
+      },
+      "executed": true,
+      "id": "call_zlNTRBqCkQ36erg5OLwCyjuQ",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "action_id": "act-bloomberg"
+      },
+      "executed": true,
+      "id": "call_JS8fefjaSIETtdMLruTEPok9",
+      "name": "get_action_history",
+      "result": {
+        "ok": true,
+        "operation": "get_action_history",
+        "result": {
+          "action": {
+            "action_id": "act-bloomberg",
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Schedule Bloomberg interview",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bloomberg",
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "act-bloomberg",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-1"
+              },
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "events": [
+            {
+              "action_id": "act-bloomberg",
+              "actor": "system_or_migration",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "event_id": "act-bloomberg-created",
+              "event_type": "created",
+              "previous_state": null,
+              "provenance": {
+                "action_event_id": "act-bloomberg-created",
+                "action_id": "act-bloomberg",
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "act-bloomberg-created",
+                "source_type": "action_event",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "reason": "Request received.",
+              "reason_code": "synthetic_gold",
+              "resulting_state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                }
+              ],
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "actor": "system_or_migration",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "event_id": "act-bloomberg-changed",
+              "event_type": "state_transitioned",
+              "previous_state": "needs_user_action",
+              "provenance": {
+                "action_event_id": "act-bloomberg-changed",
+                "action_id": "act-bloomberg",
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "act-bloomberg-changed",
+                "source_type": "action_event",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "reason": "Availability was sent; recruiter Mara Kim must confirm a slot.",
+              "reason_code": "synthetic_gold",
+              "resulting_state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "history_may_be_incomplete": false,
+          "provenance": [
+            {
+              "action_event_id": "act-bloomberg-created",
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "act-bloomberg-created",
+              "source_type": "action_event",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": "act-bloomberg-changed",
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "act-bloomberg-changed",
+              "source_type": "action_event",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_D8KDngw6Q07DbdHdxP6QQbHG",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+          "messages": [
+            {
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 4
+}

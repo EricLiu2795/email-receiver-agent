@@ -1,0 +1,1806 @@
+{
+  "case_id": "para-availability",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "email:ns-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+            "direction": "inbound",
+            "excerpt": "Can you interview on Friday?",
+            "message_id": "ns-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "mara.chen@example.test",
+            "sender_name": "Mara Chen",
+            "subject": "Northstar interview",
+            "timestamp": "2026-09-03T12:00:00Z"
+          },
+          "source_id": "ns-1"
+        },
+        {
+          "evidence_id": "email:bb-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "direction": "inbound",
+            "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+            "message_id": "bb-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "mara.kim@example.test",
+            "sender_name": "Mara Kim",
+            "subject": "Bloomberg next steps",
+            "timestamp": "2026-09-04T12:00:00Z"
+          },
+          "source_id": "bb-1"
+        },
+        {
+          "evidence_id": "email:ns-2",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+            "direction": "outbound",
+            "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+            "message_id": "ns-2",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            "recipients": [
+              "mara.chen@example.test"
+            ],
+            "sender_email": "user@example.test",
+            "sender_name": "Evaluation User",
+            "subject": "Re: Northstar interview",
+            "timestamp": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "ns-2"
+        },
+        {
+          "evidence_id": "email:noise-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+            "direction": "inbound",
+            "excerpt": "The interview skills workshop and wet-weather picnic are optional.",
+            "matched_fields": [
+              "body"
+            ],
+            "message_id": "noise-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+              "source_id": "noise-1",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "campus.news@example.test",
+            "sender_name": "Campus News",
+            "subject": "Weekly digest",
+            "timestamp": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "noise-1"
+        },
+        {
+          "evidence_id": "action:act-bill",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-bill",
+            "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": "2026-09-07",
+            "goal": "Pay invoice 884",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bill",
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "source_id": "act-bill",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "kind": "message",
+                "reference_id": "bill-1"
+              },
+              {
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "kind": "message",
+                "reference_id": "bill-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-bill"
+        },
+        {
+          "evidence_id": "action:act-application",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-application",
+            "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+            "created_at": "2026-09-03T12:00:00Z",
+            "due_at": "2026-09-08",
+            "goal": "Submit application documents",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-application",
+                "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                "source_id": "act-application",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                "kind": "message",
+                "reference_id": "app-2"
+              },
+              {
+                "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                "kind": "message",
+                "reference_id": "app-3"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-application"
+        },
+        {
+          "evidence_id": "action:act-club",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-club",
+            "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": "2026-09-09",
+            "goal": "Submit robotics club insurance certificate",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-club",
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "source_id": "act-club",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "kind": "message",
+                "reference_id": "club-1"
+              },
+              {
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "kind": "message",
+                "reference_id": "club-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-club"
+        },
+        {
+          "evidence_id": "action:act-li",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-li",
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": "2026-09-10",
+            "goal": "Obtain Professor Li project review",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-li",
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "act-li",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "kind": "message",
+                "reference_id": "li-1"
+              },
+              {
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "kind": "message",
+                "reference_id": "li-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-li"
+        },
+        {
+          "evidence_id": "action:act-coursework",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-coursework",
+            "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+            "created_at": "2026-09-05T12:00:00Z",
+            "due_at": "2026-09-12",
+            "goal": "Upload algorithms problem set",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-coursework",
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "source_id": "act-coursework",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "kind": "message",
+                "reference_id": "cw-1"
+              },
+              {
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "kind": "message",
+                "reference_id": "cw-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-coursework"
+        },
+        {
+          "evidence_id": "action:act-symposium",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-symposium",
+            "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+            "created_at": "2026-08-09T12:00:00Z",
+            "due_at": null,
+            "goal": "Finalize symposium venue",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-symposium",
+                "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                "source_id": "act-symposium",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                "kind": "message",
+                "reference_id": "sym-29"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-symposium"
+        },
+        {
+          "evidence_id": "action:act-northstar",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-northstar",
+            "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+            "created_at": "2026-09-03T12:00:00Z",
+            "due_at": null,
+            "goal": "Schedule Northstar interview",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-northstar",
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "source_id": "act-northstar",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "cancelled",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "kind": "message",
+                "reference_id": "ns-1"
+              },
+              {
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "kind": "message",
+                "reference_id": "ns-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-northstar"
+        },
+        {
+          "evidence_id": "action:act-bloomberg",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-bloomberg",
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Schedule Bloomberg interview",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bloomberg",
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "act-bloomberg",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-1"
+              },
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-bloomberg"
+        },
+        {
+          "evidence_id": "action:act-water",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-water",
+            "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Resolve lower-level water intrusion",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-water",
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "source_id": "act-water",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "kind": "message",
+                "reference_id": "water-1"
+              },
+              {
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "kind": "message",
+                "reference_id": "water-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-water"
+        },
+        {
+          "evidence_id": "action:act-sign",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-sign",
+            "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+            "created_at": "2026-09-05T12:00:00Z",
+            "due_at": null,
+            "goal": "Send signed lease document",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-sign",
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "act-sign",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "kind": "message",
+                "reference_id": "sign-1"
+              },
+              {
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "kind": "message",
+                "reference_id": "sign-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-sign"
+        },
+        {
+          "evidence_id": "action:act-kitchen",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-kitchen",
+            "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": null,
+            "goal": "Replace kitchen faucet",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-kitchen",
+                "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                "source_id": "act-kitchen",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                "kind": "message",
+                "reference_id": "kitchen-1"
+              },
+              {
+                "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                "kind": "message",
+                "reference_id": "kitchen-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-kitchen"
+        },
+        {
+          "evidence_id": "action:act-letter",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-letter",
+            "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": null,
+            "goal": "Receive recommendation letter from Professor Lee",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-letter",
+                "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                "source_id": "act-letter",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                "kind": "message",
+                "reference_id": "lee-1"
+              },
+              {
+                "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                "kind": "message",
+                "reference_id": "lee-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-letter"
+        },
+        {
+          "evidence_id": "email:bb-2",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "direction": "outbound",
+            "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+            "message_id": "bb-2",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            "recipients": [
+              "mara.kim@example.test"
+            ],
+            "sender_email": "user@example.test",
+            "sender_name": "Evaluation User",
+            "subject": "Re: Bloomberg next steps",
+            "timestamp": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "bb-2"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "Did I send my interview availability?"
+    },
+    "proposed": {
+      "answer_text": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot. For Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability.",
+      "claims": [
+        {
+          "evidence_ids": [
+            "email:bb-2"
+          ],
+          "text": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot."
+        },
+        {
+          "evidence_ids": [
+            "email:ns-2"
+          ],
+          "text": "For Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability."
+        }
+      ],
+      "uncertainty": null
+    },
+    "validation": {
+      "answer": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot.\n\nFor Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:bb-2"
+            ],
+            "text": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:ns-2"
+            ],
+            "text": "For Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 13.793692,
+  "model_calls": [
+    {
+      "latency_seconds": 3.774203,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "interview availability"
+          },
+          "id": "call_WZTtHw6gPfYG5rNj2j3oIul7",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 532,
+        "output_token_details": {
+          "reasoning": 14
+        },
+        "output_tokens": 41,
+        "total_tokens": 573
+      }
+    },
+    {
+      "latency_seconds": 2.72994,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "availability"
+          },
+          "id": "call_gWh6Ue3QpqA6CPNWR3XKct29",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "limit": 10,
+            "query": "interview"
+          },
+          "id": "call_BeJHlojOxenNOwBxh8oDLG6L",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 20,
+            "state": null
+          },
+          "id": "call_cVAo3vTi32LZFfhYRJuVbDJq",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_WZTtHw6gPfYG5rNj2j3oIul7"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 619,
+        "output_token_details": {
+          "reasoning": 23
+        },
+        "output_tokens": 112,
+        "total_tokens": 731
+      }
+    },
+    {
+      "latency_seconds": 2.394319,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "limit": 20
+          },
+          "id": "call_wpAM8epWQeGSkGoJfcxmlBNS",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        },
+        {
+          "args": {
+            "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+            "limit": 20
+          },
+          "id": "call_6glJfbU3cHuDC5lAEaxeUHBK",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_WZTtHw6gPfYG5rNj2j3oIul7",
+        "call_gWh6Ue3QpqA6CPNWR3XKct29",
+        "call_BeJHlojOxenNOwBxh8oDLG6L",
+        "call_cVAo3vTi32LZFfhYRJuVbDJq"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 5246,
+          "cache_read": 0
+        },
+        "input_tokens": 5249,
+        "output_token_details": {
+          "reasoning": 18
+        },
+        "output_tokens": 122,
+        "total_tokens": 5371
+      }
+    },
+    {
+      "latency_seconds": 2.209366,
+      "text": [
+        {
+          "text": "Yes—for the Bloomberg interview, you emailed Mara Kim on September 5 with availability: Tuesday at 10 AM or Thursday at 2 PM. The action is now waiting for their confirmation.\n\nFor Northstar, you withdrew and requested cancellation rather than sending availability.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_WZTtHw6gPfYG5rNj2j3oIul7",
+        "call_gWh6Ue3QpqA6CPNWR3XKct29",
+        "call_BeJHlojOxenNOwBxh8oDLG6L",
+        "call_cVAo3vTi32LZFfhYRJuVbDJq",
+        "call_wpAM8epWQeGSkGoJfcxmlBNS",
+        "call_6glJfbU3cHuDC5lAEaxeUHBK"
+      ],
+      "turn": 4,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1345,
+          "cache_read": 5246
+        },
+        "input_tokens": 6594,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 56,
+        "total_tokens": 6650
+      }
+    },
+    {
+      "latency_seconds": 2.665102,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot. For Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "email:bb-2"
+            ],
+            "text": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot."
+          },
+          {
+            "evidence_ids": [
+              "email:ns-2"
+            ],
+            "text": "For Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability."
+          }
+        ],
+        "uncertainty": null
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 4618,
+          "cache_read": 0
+        },
+        "input_tokens": 4621,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 147,
+        "total_tokens": 4768
+      }
+    }
+  ],
+  "query": "Did I send my interview availability?",
+  "response": {
+    "answer": "Yes—you sent Bloomberg interview availability, offering Tuesday at 10 AM or Thursday at 2 PM and asking Mara Kim to confirm a slot.\n\nFor Northstar, you withdrew your application and asked Mara Chen to cancel the interview rather than sending availability.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 2,
+      "model_turns": 5,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "search_evidence",
+        "search_evidence",
+        "list_actions",
+        "get_conversation_timeline",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+        "direction": "inbound",
+        "excerpt": "Can you interview on Friday?",
+        "label": "Northstar interview",
+        "sourceId": "ns-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-03T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": "inbound",
+        "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+        "label": "Bloomberg next steps",
+        "sourceId": "bb-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+        "direction": "outbound",
+        "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+        "label": "Re: Northstar interview",
+        "sourceId": "ns-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+        "direction": "inbound",
+        "excerpt": "The interview skills workshop and wet-weather picnic are optional.",
+        "label": "Weekly digest",
+        "sourceId": "noise-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bill",
+        "conversationId": "conv_dfb88d4d01684179a58783a352e5ea77",
+        "direction": null,
+        "excerpt": "",
+        "label": "Pay invoice 884",
+        "sourceId": "act-bill",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-application",
+        "conversationId": "conv_2eaf6b99d3604bc0821217df76845400",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit application documents",
+        "sourceId": "act-application",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-club",
+        "conversationId": "conv_991c4722639e4f289517c721c24294ef",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit robotics club insurance certificate",
+        "sourceId": "act-club",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-coursework",
+        "conversationId": "conv_ad98940594a94f47b620c169e32ebf86",
+        "direction": null,
+        "excerpt": "",
+        "label": "Upload algorithms problem set",
+        "sourceId": "act-coursework",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-symposium",
+        "conversationId": "conv_13c3378a41304ff6886d3ae0122c0111",
+        "direction": null,
+        "excerpt": "",
+        "label": "Finalize symposium venue",
+        "sourceId": "act-symposium",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-northstar",
+        "conversationId": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Northstar interview",
+        "sourceId": "act-northstar",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_c57de113203342ebbfd70c351cebfc55",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-sign",
+        "conversationId": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "direction": null,
+        "excerpt": "",
+        "label": "Send signed lease document",
+        "sourceId": "act-sign",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-kitchen",
+        "conversationId": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+        "direction": null,
+        "excerpt": "",
+        "label": "Replace kitchen faucet",
+        "sourceId": "act-kitchen",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-letter",
+        "conversationId": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+        "direction": null,
+        "excerpt": "",
+        "label": "Receive recommendation letter from Professor Lee",
+        "sourceId": "act-letter",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": "outbound",
+        "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "label": "Re: Bloomberg next steps",
+        "sourceId": "bb-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "interview availability"
+      },
+      "executed": true,
+      "id": "call_WZTtHw6gPfYG5rNj2j3oIul7",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "interview availability"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "availability"
+      },
+      "executed": true,
+      "id": "call_gWh6Ue3QpqA6CPNWR3XKct29",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [],
+          "provenance": [],
+          "query": "availability"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "limit": 10,
+        "query": "interview"
+      },
+      "executed": true,
+      "id": "call_BeJHlojOxenNOwBxh8oDLG6L",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "direction": "outbound",
+              "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "ns-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "source_id": "ns-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "mara.chen@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Northstar interview",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+              "direction": "inbound",
+              "excerpt": "The interview skills workshop and wet-weather picnic are optional.",
+              "matched_fields": [
+                "body"
+              ],
+              "message_id": "noise-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+                "source_id": "noise-1",
+                "source_type": "email",
+                "timestamp": "2026-09-07T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "campus.news@example.test",
+              "sender_name": "Campus News",
+              "subject": "Weekly digest",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_716a9ed9c92f4463b1bf0d61a3542007",
+              "source_id": "noise-1",
+              "source_type": "email",
+              "timestamp": "2026-09-07T12:00:00Z"
+            }
+          ],
+          "query": "interview"
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 20,
+        "state": null
+      },
+      "executed": true,
+      "id": "call_cVAo3vTi32LZFfhYRJuVbDJq",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-bill",
+              "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-07",
+              "goal": "Pay invoice 884",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bill",
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "source_id": "act-bill",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "kind": "message",
+                  "reference_id": "bill-1"
+                },
+                {
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "kind": "message",
+                  "reference_id": "bill-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-application",
+              "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+              "created_at": "2026-09-03T12:00:00Z",
+              "due_at": "2026-09-08",
+              "goal": "Submit application documents",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-application",
+                  "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                  "source_id": "act-application",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                  "kind": "message",
+                  "reference_id": "app-2"
+                },
+                {
+                  "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                  "kind": "message",
+                  "reference_id": "app-3"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-club",
+              "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-09",
+              "goal": "Submit robotics club insurance certificate",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-club",
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "source_id": "act-club",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "kind": "message",
+                  "reference_id": "club-1"
+                },
+                {
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "kind": "message",
+                  "reference_id": "club-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-coursework",
+              "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": "2026-09-12",
+              "goal": "Upload algorithms problem set",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-coursework",
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "source_id": "act-coursework",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "kind": "message",
+                  "reference_id": "cw-1"
+                },
+                {
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "kind": "message",
+                  "reference_id": "cw-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-symposium",
+              "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+              "created_at": "2026-08-09T12:00:00Z",
+              "due_at": null,
+              "goal": "Finalize symposium venue",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-symposium",
+                  "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                  "source_id": "act-symposium",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                  "kind": "message",
+                  "reference_id": "sym-29"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-northstar",
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "created_at": "2026-09-03T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Northstar interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-northstar",
+                  "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                  "source_id": "act-northstar",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "cancelled",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                  "kind": "message",
+                  "reference_id": "ns-1"
+                },
+                {
+                  "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                  "kind": "message",
+                  "reference_id": "ns-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-sign",
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": null,
+              "goal": "Send signed lease document",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-sign",
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "source_id": "act-sign",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "kind": "message",
+                  "reference_id": "sign-1"
+                },
+                {
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "kind": "message",
+                  "reference_id": "sign-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-kitchen",
+              "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": null,
+              "goal": "Replace kitchen faucet",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-kitchen",
+                  "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                  "source_id": "act-kitchen",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                  "kind": "message",
+                  "reference_id": "kitchen-1"
+                },
+                {
+                  "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                  "kind": "message",
+                  "reference_id": "kitchen-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-letter",
+              "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": null,
+              "goal": "Receive recommendation letter from Professor Lee",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-letter",
+                  "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                  "source_id": "act-letter",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                  "kind": "message",
+                  "reference_id": "lee-1"
+                },
+                {
+                  "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                  "kind": "message",
+                  "reference_id": "lee-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_wpAM8epWQeGSkGoJfcxmlBNS",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+          "messages": [
+            {
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "direction": "inbound",
+              "excerpt": "Please send several times that work for you next week for the Bloomberg interview.",
+              "message_id": "bb-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "bb-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.kim@example.test",
+              "sender_name": "Mara Kim",
+              "subject": "Bloomberg next steps",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "direction": "outbound",
+              "excerpt": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+              "message_id": "bb-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "bb-2",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "mara.kim@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Bloomberg next steps",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "source_id": "bb-2",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_6glJfbU3cHuDC5lAEaxeUHBK",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+          "messages": [
+            {
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "direction": "inbound",
+              "excerpt": "Can you interview on Friday?",
+              "message_id": "ns-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "source_id": "ns-1",
+                "source_type": "email",
+                "timestamp": "2026-09-03T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "mara.chen@example.test",
+              "sender_name": "Mara Chen",
+              "subject": "Northstar interview",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "direction": "outbound",
+              "excerpt": "I am withdrawing my Northstar application. Please cancel the interview.",
+              "message_id": "ns-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+                "source_id": "ns-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "mara.chen@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Northstar interview",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "source_id": "ns-1",
+              "source_type": "email",
+              "timestamp": "2026-09-03T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_0c6d1bc627bc4c2c9f8439bc877be842",
+              "source_id": "ns-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 3,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 5
+}

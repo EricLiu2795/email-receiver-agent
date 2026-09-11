@@ -1,0 +1,401 @@
+{
+  "case_id": "history-li",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "email:li-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "direction": "inbound",
+            "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+            "message_id": "li-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "professor.li@example.test",
+            "sender_name": "Professor Li",
+            "subject": "Research project form",
+            "timestamp": "2026-09-04T12:00:00Z"
+          },
+          "source_id": "li-1"
+        },
+        {
+          "evidence_id": "email:li-2",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "direction": "outbound",
+            "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+            "message_id": "li-2",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            "recipients": [
+              "professor.li@example.test"
+            ],
+            "sender_email": "user@example.test",
+            "sender_name": "Evaluation User",
+            "subject": "Re: Research project form",
+            "timestamp": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "li-2"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "Did I already reply to Professor Li?"
+    },
+    "proposed": {
+      "answer_text": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete.",
+      "claims": [
+        {
+          "evidence_ids": [
+            "email:li-2"
+          ],
+          "text": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete."
+        }
+      ],
+      "uncertainty": null
+    },
+    "validation": {
+      "answer": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:li-2"
+            ],
+            "text": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 8.701929,
+  "model_calls": [
+    {
+      "latency_seconds": 1.910789,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 5,
+            "query": "Professor Li"
+          },
+          "id": "call_CwkTf6BExZxCNjWJaZX9lUDC",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 533,
+        "output_token_details": {
+          "reasoning": 13
+        },
+        "output_tokens": 39,
+        "total_tokens": 572
+      }
+    },
+    {
+      "latency_seconds": 1.558567,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "limit": 20
+          },
+          "id": "call_DhcUEZ5v0kn7lGuEZduv2Om6",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_CwkTf6BExZxCNjWJaZX9lUDC"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 881,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 41,
+        "total_tokens": 922
+      }
+    },
+    {
+      "latency_seconds": 1.951707,
+      "text": [
+        {
+          "text": "Yes. You replied to Professor Li on September 6, saying you had submitted the project form and asking to be notified when the review was complete.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_CwkTf6BExZxCNjWJaZX9lUDC",
+        "call_DhcUEZ5v0kn7lGuEZduv2Om6"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1508,
+          "cache_read": 0
+        },
+        "input_tokens": 1511,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 34,
+        "total_tokens": 1545
+      }
+    },
+    {
+      "latency_seconds": 3.265934,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "email:li-2"
+            ],
+            "text": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete."
+          }
+        ],
+        "uncertainty": null
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 871,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 100,
+        "total_tokens": 971
+      }
+    }
+  ],
+  "query": "Did I already reply to Professor Li?",
+  "response": {
+    "answer": "Yes—you replied to Professor Li in the “Research project form” conversation, saying you had submitted the form and asking to be notified when the review was complete.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 1,
+      "model_turns": 4,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": "inbound",
+        "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+        "label": "Research project form",
+        "sourceId": "li-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-04T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": "outbound",
+        "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+        "label": "Re: Research project form",
+        "sourceId": "li-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 5,
+        "query": "Professor Li"
+      },
+      "executed": true,
+      "id": "call_CwkTf6BExZxCNjWJaZX9lUDC",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "direction": "inbound",
+              "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+              "matched_fields": [
+                "sender"
+              ],
+              "message_id": "li-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "li-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.li@example.test",
+              "sender_name": "Professor Li",
+              "subject": "Research project form",
+              "timestamp": "2026-09-04T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            }
+          ],
+          "query": "Professor Li"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_DhcUEZ5v0kn7lGuEZduv2Om6",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+          "messages": [
+            {
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "direction": "inbound",
+              "excerpt": "Please submit the research project form by September 10. I will review it after submission.",
+              "message_id": "li-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "li-1",
+                "source_type": "email",
+                "timestamp": "2026-09-04T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "professor.li@example.test",
+              "sender_name": "Professor Li",
+              "subject": "Research project form",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "direction": "outbound",
+              "excerpt": "I submitted the project form today. Please let me know when your review is complete.",
+              "message_id": "li-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "li-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "professor.li@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Research project form",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-1",
+              "source_type": "email",
+              "timestamp": "2026-09-04T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "source_id": "li-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 4
+}

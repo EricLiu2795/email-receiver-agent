@@ -1,0 +1,556 @@
+{
+  "case_id": "state-completed",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "action:act-application",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-application",
+            "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+            "created_at": "2026-09-03T12:00:00Z",
+            "due_at": "2026-09-08",
+            "goal": "Submit application documents",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-application",
+                "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                "source_id": "act-application",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                "kind": "message",
+                "reference_id": "app-2"
+              },
+              {
+                "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                "kind": "message",
+                "reference_id": "app-3"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-application"
+        },
+        {
+          "evidence_id": "action:act-symposium",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-symposium",
+            "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+            "created_at": "2026-08-09T12:00:00Z",
+            "due_at": null,
+            "goal": "Finalize symposium venue",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-symposium",
+                "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                "source_id": "act-symposium",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                "kind": "message",
+                "reference_id": "sym-29"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-symposium"
+        },
+        {
+          "evidence_id": "action:act-kitchen",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-kitchen",
+            "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": null,
+            "goal": "Replace kitchen faucet",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-kitchen",
+                "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                "source_id": "act-kitchen",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                "kind": "message",
+                "reference_id": "kitchen-1"
+              },
+              {
+                "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                "kind": "message",
+                "reference_id": "kitchen-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-kitchen"
+        },
+        {
+          "evidence_id": "action:act-letter",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-letter",
+            "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": null,
+            "goal": "Receive recommendation letter from Professor Lee",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-letter",
+                "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                "source_id": "act-letter",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "completed",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                "kind": "message",
+                "reference_id": "lee-1"
+              },
+              {
+                "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                "kind": "message",
+                "reference_id": "lee-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-letter"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "Which Actions are completed?"
+    },
+    "proposed": {
+      "answer_text": "The completed Actions are:\n- Submit application documents\n- Finalize symposium venue\n- Replace kitchen faucet\n- Receive recommendation letter from Professor Lee",
+      "claims": [
+        {
+          "evidence_ids": [
+            "action:act-application"
+          ],
+          "text": "Submit application documents is completed."
+        },
+        {
+          "evidence_ids": [
+            "action:act-symposium"
+          ],
+          "text": "Finalize symposium venue is completed."
+        },
+        {
+          "evidence_ids": [
+            "action:act-kitchen"
+          ],
+          "text": "Replace kitchen faucet is completed."
+        },
+        {
+          "evidence_ids": [
+            "action:act-letter"
+          ],
+          "text": "Receive recommendation letter from Professor Lee is completed."
+        }
+      ],
+      "uncertainty": null
+    },
+    "validation": {
+      "answer": "Submit application documents is completed.\n\nFinalize symposium venue is completed.\n\nReplace kitchen faucet is completed.\n\nReceive recommendation letter from Professor Lee is completed.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-application"
+            ],
+            "text": "Submit application documents is completed."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-symposium"
+            ],
+            "text": "Finalize symposium venue is completed."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-kitchen"
+            ],
+            "text": "Replace kitchen faucet is completed."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-letter"
+            ],
+            "text": "Receive recommendation letter from Professor Lee is completed."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 7.266682,
+  "model_calls": [
+    {
+      "latency_seconds": 2.102485,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 50,
+            "state": "completed"
+          },
+          "id": "call_oFxO2wBh3JL2rt5Gj1mvqJSe",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 530,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 32,
+        "total_tokens": 562
+      }
+    },
+    {
+      "latency_seconds": 2.1525,
+      "text": [
+        {
+          "text": "Completed Actions:\n\n- Submit application documents — completed Sept 6, 2026\n- Finalize symposium venue — completed Sept 7, 2026\n- Replace kitchen faucet — completed Sept 7, 2026\n- Receive recommendation letter from Professor Lee — completed Sept 7, 2026",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_oFxO2wBh3JL2rt5Gj1mvqJSe"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1680,
+          "cache_read": 0
+        },
+        "input_tokens": 1683,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 66,
+        "total_tokens": 1749
+      }
+    },
+    {
+      "latency_seconds": 2.999597,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "The completed Actions are:\n- Submit application documents\n- Finalize symposium venue\n- Replace kitchen faucet\n- Receive recommendation letter from Professor Lee",
+        "claims": [
+          {
+            "evidence_ids": [
+              "action:act-application"
+            ],
+            "text": "Submit application documents is completed."
+          },
+          {
+            "evidence_ids": [
+              "action:act-symposium"
+            ],
+            "text": "Finalize symposium venue is completed."
+          },
+          {
+            "evidence_ids": [
+              "action:act-kitchen"
+            ],
+            "text": "Replace kitchen faucet is completed."
+          },
+          {
+            "evidence_ids": [
+              "action:act-letter"
+            ],
+            "text": "Receive recommendation letter from Professor Lee is completed."
+          }
+        ],
+        "uncertainty": null
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1537,
+          "cache_read": 0
+        },
+        "input_tokens": 1540,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 132,
+        "total_tokens": 1672
+      }
+    }
+  ],
+  "query": "Which Actions are completed?",
+  "response": {
+    "answer": "Submit application documents is completed.\n\nFinalize symposium venue is completed.\n\nReplace kitchen faucet is completed.\n\nReceive recommendation letter from Professor Lee is completed.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 4,
+      "model_turns": 3,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "list_actions"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-application",
+        "conversationId": "conv_2eaf6b99d3604bc0821217df76845400",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit application documents",
+        "sourceId": "act-application",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-symposium",
+        "conversationId": "conv_13c3378a41304ff6886d3ae0122c0111",
+        "direction": null,
+        "excerpt": "",
+        "label": "Finalize symposium venue",
+        "sourceId": "act-symposium",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-kitchen",
+        "conversationId": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+        "direction": null,
+        "excerpt": "",
+        "label": "Replace kitchen faucet",
+        "sourceId": "act-kitchen",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-letter",
+        "conversationId": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+        "direction": null,
+        "excerpt": "",
+        "label": "Receive recommendation letter from Professor Lee",
+        "sourceId": "act-letter",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 50,
+        "state": "completed"
+      },
+      "executed": true,
+      "id": "call_oFxO2wBh3JL2rt5Gj1mvqJSe",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-application",
+              "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+              "created_at": "2026-09-03T12:00:00Z",
+              "due_at": "2026-09-08",
+              "goal": "Submit application documents",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-application",
+                  "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                  "source_id": "act-application",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                  "kind": "message",
+                  "reference_id": "app-2"
+                },
+                {
+                  "conversation_id": "conv_2eaf6b99d3604bc0821217df76845400",
+                  "kind": "message",
+                  "reference_id": "app-3"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-symposium",
+              "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+              "created_at": "2026-08-09T12:00:00Z",
+              "due_at": null,
+              "goal": "Finalize symposium venue",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-symposium",
+                  "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                  "source_id": "act-symposium",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_13c3378a41304ff6886d3ae0122c0111",
+                  "kind": "message",
+                  "reference_id": "sym-29"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-kitchen",
+              "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": null,
+              "goal": "Replace kitchen faucet",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-kitchen",
+                  "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                  "source_id": "act-kitchen",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                  "kind": "message",
+                  "reference_id": "kitchen-1"
+                },
+                {
+                  "conversation_id": "conv_56a11ba8c36743a3b7cf278caa6d3fea",
+                  "kind": "message",
+                  "reference_id": "kitchen-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-letter",
+              "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": null,
+              "goal": "Receive recommendation letter from Professor Lee",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-letter",
+                  "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                  "source_id": "act-letter",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "completed",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                  "kind": "message",
+                  "reference_id": "lee-1"
+                },
+                {
+                  "conversation_id": "conv_a704ad5083de4c10a9f42e0d6a3e1b14",
+                  "kind": "message",
+                  "reference_id": "lee-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

@@ -1,0 +1,566 @@
+{
+  "case_id": "state-needs",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "action:act-bill",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-bill",
+            "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": "2026-09-07",
+            "goal": "Pay invoice 884",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bill",
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "source_id": "act-bill",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "kind": "message",
+                "reference_id": "bill-1"
+              },
+              {
+                "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                "kind": "message",
+                "reference_id": "bill-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-bill"
+        },
+        {
+          "evidence_id": "action:act-club",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-club",
+            "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+            "created_at": "2026-09-06T12:00:00Z",
+            "due_at": "2026-09-09",
+            "goal": "Submit robotics club insurance certificate",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-club",
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "source_id": "act-club",
+                "source_type": "action",
+                "timestamp": "2026-09-07T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "kind": "message",
+                "reference_id": "club-1"
+              },
+              {
+                "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                "kind": "message",
+                "reference_id": "club-2"
+              }
+            ],
+            "updated_at": "2026-09-07T12:00:00Z"
+          },
+          "source_id": "act-club"
+        },
+        {
+          "evidence_id": "action:act-coursework",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-coursework",
+            "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+            "created_at": "2026-09-05T12:00:00Z",
+            "due_at": "2026-09-12",
+            "goal": "Upload algorithms problem set",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-coursework",
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "source_id": "act-coursework",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "kind": "message",
+                "reference_id": "cw-1"
+              },
+              {
+                "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                "kind": "message",
+                "reference_id": "cw-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-coursework"
+        },
+        {
+          "evidence_id": "action:act-sign",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-sign",
+            "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+            "created_at": "2026-09-05T12:00:00Z",
+            "due_at": null,
+            "goal": "Send signed lease document",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-sign",
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "act-sign",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "needs_user_action",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "kind": "message",
+                "reference_id": "sign-1"
+              },
+              {
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "kind": "message",
+                "reference_id": "sign-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-sign"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "What still needs me?"
+    },
+    "proposed": {
+      "answer_text": "You have four items needing action: pay invoice 884 (overdue since September 7), submit the robotics club insurance certificate by September 9, upload the algorithms problem set by September 12, and send the signed lease document (no deadline listed).",
+      "claims": [
+        {
+          "evidence_ids": [
+            "action:act-bill"
+          ],
+          "text": "Overdue: Pay invoice 884; it was due September 7, 2026 and still needs your action."
+        },
+        {
+          "evidence_ids": [
+            "action:act-club"
+          ],
+          "text": "Due September 9, 2026: Submit the robotics club insurance certificate; it still needs your action."
+        },
+        {
+          "evidence_ids": [
+            "action:act-coursework"
+          ],
+          "text": "Due September 12, 2026: Upload the algorithms problem set; it still needs your action."
+        },
+        {
+          "evidence_ids": [
+            "action:act-sign"
+          ],
+          "text": "No deadline listed: Send the signed lease document; it still needs your action."
+        }
+      ],
+      "uncertainty": "The available search and histories are bounded, so there may be other items not included here."
+    },
+    "validation": {
+      "answer": "Overdue: Pay invoice 884; it was due September 7, 2026 and still needs your action.\n\nDue September 9, 2026: Submit the robotics club insurance certificate; it still needs your action.\n\nDue September 12, 2026: Upload the algorithms problem set; it still needs your action.\n\nNo deadline listed: Send the signed lease document; it still needs your action.\n\nThe retrieved evidence does not establish every requested detail.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-bill"
+            ],
+            "text": "Overdue: Pay invoice 884; it was due September 7, 2026 and still needs your action."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-club"
+            ],
+            "text": "Due September 9, 2026: Submit the robotics club insurance certificate; it still needs your action."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-coursework"
+            ],
+            "text": "Due September 12, 2026: Upload the algorithms problem set; it still needs your action."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-sign"
+            ],
+            "text": "No deadline listed: Send the signed lease document; it still needs your action."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 8.999986,
+  "model_calls": [
+    {
+      "latency_seconds": 2.060819,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 50,
+            "state": "needs_user_action"
+          },
+          "id": "call_251rIpeOuR330lkqBGt2xAXV",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 530,
+        "output_token_details": {
+          "reasoning": 16
+        },
+        "output_tokens": 52,
+        "total_tokens": 582
+      }
+    },
+    {
+      "latency_seconds": 2.241511,
+      "text": [
+        {
+          "text": "You have 4 actions needing you:\n\n- **Overdue (Sep 7):** Pay invoice 884\n- **Due Sep 9:** Submit robotics club insurance certificate\n- **Due Sep 12:** Upload algorithms problem set\n- **No due date:** Send signed lease document\n\nSource: current durable Action states as of Sep 8, 2026.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_251rIpeOuR330lkqBGt2xAXV"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1734,
+          "cache_read": 0
+        },
+        "input_tokens": 1737,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 79,
+        "total_tokens": 1816
+      }
+    },
+    {
+      "latency_seconds": 4.683828,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "You have four items needing action: pay invoice 884 (overdue since September 7), submit the robotics club insurance certificate by September 9, upload the algorithms problem set by September 12, and send the signed lease document (no deadline listed).",
+        "claims": [
+          {
+            "evidence_ids": [
+              "action:act-bill"
+            ],
+            "text": "Overdue: Pay invoice 884; it was due September 7, 2026 and still needs your action."
+          },
+          {
+            "evidence_ids": [
+              "action:act-club"
+            ],
+            "text": "Due September 9, 2026: Submit the robotics club insurance certificate; it still needs your action."
+          },
+          {
+            "evidence_ids": [
+              "action:act-coursework"
+            ],
+            "text": "Due September 12, 2026: Upload the algorithms problem set; it still needs your action."
+          },
+          {
+            "evidence_ids": [
+              "action:act-sign"
+            ],
+            "text": "No deadline listed: Send the signed lease document; it still needs your action."
+          }
+        ],
+        "uncertainty": "The available search and histories are bounded, so there may be other items not included here."
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1561,
+          "cache_read": 0
+        },
+        "input_tokens": 1564,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 226,
+        "total_tokens": 1790
+      }
+    }
+  ],
+  "query": "What still needs me?",
+  "response": {
+    "answer": "Overdue: Pay invoice 884; it was due September 7, 2026 and still needs your action.\n\nDue September 9, 2026: Submit the robotics club insurance certificate; it still needs your action.\n\nDue September 12, 2026: Upload the algorithms problem set; it still needs your action.\n\nNo deadline listed: Send the signed lease document; it still needs your action.\n\nThe retrieved evidence does not establish every requested detail.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 4,
+      "model_turns": 3,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "list_actions"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-bill",
+        "conversationId": "conv_dfb88d4d01684179a58783a352e5ea77",
+        "direction": null,
+        "excerpt": "",
+        "label": "Pay invoice 884",
+        "sourceId": "act-bill",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-club",
+        "conversationId": "conv_991c4722639e4f289517c721c24294ef",
+        "direction": null,
+        "excerpt": "",
+        "label": "Submit robotics club insurance certificate",
+        "sourceId": "act-club",
+        "sourceType": "action",
+        "timestamp": "2026-09-07T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-coursework",
+        "conversationId": "conv_ad98940594a94f47b620c169e32ebf86",
+        "direction": null,
+        "excerpt": "",
+        "label": "Upload algorithms problem set",
+        "sourceId": "act-coursework",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-sign",
+        "conversationId": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "direction": null,
+        "excerpt": "",
+        "label": "Send signed lease document",
+        "sourceId": "act-sign",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 50,
+        "state": "needs_user_action"
+      },
+      "executed": true,
+      "id": "call_251rIpeOuR330lkqBGt2xAXV",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-bill",
+              "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-07",
+              "goal": "Pay invoice 884",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bill",
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "source_id": "act-bill",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "kind": "message",
+                  "reference_id": "bill-1"
+                },
+                {
+                  "conversation_id": "conv_dfb88d4d01684179a58783a352e5ea77",
+                  "kind": "message",
+                  "reference_id": "bill-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-club",
+              "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+              "created_at": "2026-09-06T12:00:00Z",
+              "due_at": "2026-09-09",
+              "goal": "Submit robotics club insurance certificate",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-club",
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "source_id": "act-club",
+                  "source_type": "action",
+                  "timestamp": "2026-09-07T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "kind": "message",
+                  "reference_id": "club-1"
+                },
+                {
+                  "conversation_id": "conv_991c4722639e4f289517c721c24294ef",
+                  "kind": "message",
+                  "reference_id": "club-2"
+                }
+              ],
+              "updated_at": "2026-09-07T12:00:00Z"
+            },
+            {
+              "action_id": "act-coursework",
+              "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": "2026-09-12",
+              "goal": "Upload algorithms problem set",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-coursework",
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "source_id": "act-coursework",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "kind": "message",
+                  "reference_id": "cw-1"
+                },
+                {
+                  "conversation_id": "conv_ad98940594a94f47b620c169e32ebf86",
+                  "kind": "message",
+                  "reference_id": "cw-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-sign",
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "created_at": "2026-09-05T12:00:00Z",
+              "due_at": null,
+              "goal": "Send signed lease document",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-sign",
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "source_id": "act-sign",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "needs_user_action",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "kind": "message",
+                  "reference_id": "sign-1"
+                },
+                {
+                  "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                  "kind": "message",
+                  "reference_id": "sign-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

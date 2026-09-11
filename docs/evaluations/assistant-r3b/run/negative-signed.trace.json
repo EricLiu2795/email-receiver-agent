@@ -1,0 +1,459 @@
+{
+  "case_id": "negative-signed",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "email:sign-1",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+            "direction": "inbound",
+            "excerpt": "Please send the signed lease document when ready.",
+            "message_id": "sign-1",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "source_id": "sign-1",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            "recipients": [
+              "user@example.test"
+            ],
+            "sender_email": "housing.office@example.test",
+            "sender_name": "Housing Office",
+            "subject": "Signed lease document",
+            "timestamp": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "sign-1"
+        },
+        {
+          "evidence_id": "email:sign-2",
+          "evidence_type": "email",
+          "record": {
+            "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+            "direction": "outbound",
+            "excerpt": "Can you clarify paragraph 4 before I sign?",
+            "message_id": "sign-2",
+            "provenance": {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "source_id": "sign-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            },
+            "recipients": [
+              "housing.office@example.test"
+            ],
+            "sender_email": "user@example.test",
+            "sender_name": "Evaluation User",
+            "subject": "Re: Signed lease document",
+            "timestamp": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "sign-2"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "Did I ever send the signed lease document?"
+    },
+    "proposed": {
+      "answer_text": "I can’t confirm that you sent the signed lease. The available thread shows that you asked the Housing Office to clarify paragraph 4 before you signed, but it does not include a later message with the signed document.",
+      "claims": [
+        {
+          "evidence_ids": [
+            "email:sign-2"
+          ],
+          "text": "The available records show that you replied to the Housing Office asking for clarification on paragraph 4 before signing."
+        },
+        {
+          "evidence_ids": [
+            "email:sign-1",
+            "email:sign-2"
+          ],
+          "text": "The available records do not include an outbound message sending the signed lease document, so I cannot confirm that you sent it."
+        }
+      ],
+      "uncertainty": "The search and message history are bounded, so the absence of a later outbound email does not prove that the document was never sent elsewhere or outside the available records."
+    },
+    "validation": {
+      "answer": "The available records show that you replied to the Housing Office asking for clarification on paragraph 4 before signing.\n\nThe available records do not include an outbound message sending the signed lease document, so I cannot confirm that you sent it.\n\nThe retrieved evidence does not establish every requested detail.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:sign-2"
+            ],
+            "text": "The available records show that you replied to the Housing Office asking for clarification on paragraph 4 before signing."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "email:sign-1",
+              "email:sign-2"
+            ],
+            "text": "The available records do not include an outbound message sending the signed lease document, so I cannot confirm that you sent it."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 8.743523,
+  "model_calls": [
+    {
+      "latency_seconds": 1.676635,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "limit": 10,
+            "query": "signed lease"
+          },
+          "id": "call_XhEikRDT1Gsm3D3mHAMBwfVh",
+          "name": "search_evidence",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 534,
+        "output_token_details": {
+          "reasoning": 14
+        },
+        "output_tokens": 40,
+        "total_tokens": 574
+      }
+    },
+    {
+      "latency_seconds": 1.966193,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+            "limit": 20
+          },
+          "id": "call_fsH3OtSq59htG4QOjciY4PRR",
+          "name": "get_conversation_timeline",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [
+        "call_XhEikRDT1Gsm3D3mHAMBwfVh"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1178,
+          "cache_read": 0
+        },
+        "input_tokens": 1181,
+        "output_token_details": {
+          "reasoning": 7
+        },
+        "output_tokens": 58,
+        "total_tokens": 1239
+      }
+    },
+    {
+      "latency_seconds": 1.897672,
+      "text": [
+        {
+          "text": "I found no evidence that you sent the signed lease. The only outbound email, on September 6, asked the Housing Office to clarify paragraph 4 before you signed.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_XhEikRDT1Gsm3D3mHAMBwfVh",
+        "call_fsH3OtSq59htG4QOjciY4PRR"
+      ],
+      "turn": 3,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 685,
+          "cache_read": 1178
+        },
+        "input_tokens": 1866,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 38,
+        "total_tokens": 1904
+      }
+    },
+    {
+      "latency_seconds": 3.188517,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "I can’t confirm that you sent the signed lease. The available thread shows that you asked the Housing Office to clarify paragraph 4 before you signed, but it does not include a later message with the signed document.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "email:sign-2"
+            ],
+            "text": "The available records show that you replied to the Housing Office asking for clarification on paragraph 4 before signing."
+          },
+          {
+            "evidence_ids": [
+              "email:sign-1",
+              "email:sign-2"
+            ],
+            "text": "The available records do not include an outbound message sending the signed lease document, so I cannot confirm that you sent it."
+          }
+        ],
+        "uncertainty": "The search and message history are bounded, so the absence of a later outbound email does not prove that the document was never sent elsewhere or outside the available records."
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 887,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 174,
+        "total_tokens": 1061
+      }
+    }
+  ],
+  "query": "Did I ever send the signed lease document?",
+  "response": {
+    "answer": "The available records show that you replied to the Housing Office asking for clarification on paragraph 4 before signing.\n\nThe available records do not include an outbound message sending the signed lease document, so I cannot confirm that you sent it.\n\nThe retrieved evidence does not establish every requested detail.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 2,
+      "model_turns": 4,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "search_evidence",
+        "get_conversation_timeline"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "direction": "inbound",
+        "excerpt": "Please send the signed lease document when ready.",
+        "label": "Signed lease document",
+        "sourceId": "sign-1",
+        "sourceType": "email",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": null,
+        "conversationId": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "direction": "outbound",
+        "excerpt": "Can you clarify paragraph 4 before I sign?",
+        "label": "Re: Signed lease document",
+        "sourceId": "sign-2",
+        "sourceType": "email",
+        "timestamp": "2026-09-06T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "limit": 10,
+        "query": "signed lease"
+      },
+      "executed": true,
+      "id": "call_XhEikRDT1Gsm3D3mHAMBwfVh",
+      "name": "search_evidence",
+      "result": {
+        "ok": true,
+        "operation": "search_evidence",
+        "result": {
+          "hits": [
+            {
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "direction": "inbound",
+              "excerpt": "Please send the signed lease document when ready.",
+              "matched_fields": [
+                "subject",
+                "body"
+              ],
+              "message_id": "sign-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "sign-1",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "housing.office@example.test",
+              "sender_name": "Housing Office",
+              "subject": "Signed lease document",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "direction": "outbound",
+              "excerpt": "Can you clarify paragraph 4 before I sign?",
+              "matched_fields": [
+                "subject"
+              ],
+              "message_id": "sign-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "sign-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "housing.office@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Signed lease document",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "source_id": "sign-1",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "source_id": "sign-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "query": "signed lease"
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    },
+    {
+      "args": {
+        "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+        "limit": 20
+      },
+      "executed": true,
+      "id": "call_fsH3OtSq59htG4QOjciY4PRR",
+      "name": "get_conversation_timeline",
+      "result": {
+        "ok": true,
+        "operation": "get_conversation_timeline",
+        "result": {
+          "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+          "messages": [
+            {
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "direction": "inbound",
+              "excerpt": "Please send the signed lease document when ready.",
+              "message_id": "sign-1",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "sign-1",
+                "source_type": "email",
+                "timestamp": "2026-09-05T12:00:00Z"
+              },
+              "recipients": [
+                "user@example.test"
+              ],
+              "sender_email": "housing.office@example.test",
+              "sender_name": "Housing Office",
+              "subject": "Signed lease document",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            {
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "direction": "outbound",
+              "excerpt": "Can you clarify paragraph 4 before I sign?",
+              "message_id": "sign-2",
+              "provenance": {
+                "action_event_id": null,
+                "action_id": null,
+                "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+                "source_id": "sign-2",
+                "source_type": "email",
+                "timestamp": "2026-09-06T12:00:00Z"
+              },
+              "recipients": [
+                "housing.office@example.test"
+              ],
+              "sender_email": "user@example.test",
+              "sender_name": "Evaluation User",
+              "subject": "Re: Signed lease document",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "provenance": [
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "source_id": "sign-1",
+              "source_type": "email",
+              "timestamp": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_event_id": null,
+              "action_id": null,
+              "conversation_id": "conv_5d1f3fe1f1184c14ba1de8c630c7e760",
+              "source_id": "sign-2",
+              "source_type": "email",
+              "timestamp": "2026-09-06T12:00:00Z"
+            }
+          ],
+          "timeline_may_be_incomplete": false
+        }
+      },
+      "schema_valid": true,
+      "turn": 2,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 4
+}

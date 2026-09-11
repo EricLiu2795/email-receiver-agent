@@ -1,0 +1,464 @@
+{
+  "case_id": "state-waiting",
+  "claim_contracts": {
+    "packet": {
+      "current_utc_date": "2026-09-08",
+      "evidence": [
+        {
+          "evidence_id": "action:act-li",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-li",
+            "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": "2026-09-10",
+            "goal": "Obtain Professor Li project review",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-li",
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "source_id": "act-li",
+                "source_type": "action",
+                "timestamp": "2026-09-06T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "kind": "message",
+                "reference_id": "li-1"
+              },
+              {
+                "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                "kind": "message",
+                "reference_id": "li-2"
+              }
+            ],
+            "updated_at": "2026-09-06T12:00:00Z"
+          },
+          "source_id": "act-li"
+        },
+        {
+          "evidence_id": "action:act-bloomberg",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-bloomberg",
+            "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Schedule Bloomberg interview",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-bloomberg",
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "source_id": "act-bloomberg",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-1"
+              },
+              {
+                "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                "kind": "message",
+                "reference_id": "bb-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-bloomberg"
+        },
+        {
+          "evidence_id": "action:act-water",
+          "evidence_type": "action",
+          "record": {
+            "action_id": "act-water",
+            "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+            "created_at": "2026-09-04T12:00:00Z",
+            "due_at": null,
+            "goal": "Resolve lower-level water intrusion",
+            "provenance": [
+              {
+                "action_event_id": null,
+                "action_id": "act-water",
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "source_id": "act-water",
+                "source_type": "action",
+                "timestamp": "2026-09-05T12:00:00Z"
+              }
+            ],
+            "resolution_description": "The requested process is resolved.",
+            "state": "waiting_for_other_party",
+            "supporting_evidence": [
+              {
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "kind": "message",
+                "reference_id": "water-1"
+              },
+              {
+                "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                "kind": "message",
+                "reference_id": "water-2"
+              }
+            ],
+            "updated_at": "2026-09-05T12:00:00Z"
+          },
+          "source_id": "act-water"
+        }
+      ],
+      "limitations": [
+        "Search and histories are bounded; absence is not proof of nonexistence."
+      ],
+      "retrieval_complete": true,
+      "user_question": "What am I waiting on?"
+    },
+    "proposed": {
+      "answer_text": "You’re waiting on:\n- Professor Li’s project review, due September 10, 2026.\n- The other party to schedule the Bloomberg interview.\n- The other party regarding resolution of the lower-level water intrusion.",
+      "claims": [
+        {
+          "evidence_ids": [
+            "action:act-li"
+          ],
+          "text": "You’re waiting on Professor Li’s project review; the action is due September 10, 2026."
+        },
+        {
+          "evidence_ids": [
+            "action:act-bloomberg"
+          ],
+          "text": "You’re waiting on the other party to schedule the Bloomberg interview."
+        },
+        {
+          "evidence_ids": [
+            "action:act-water"
+          ],
+          "text": "You’re waiting on the other party regarding resolution of the lower-level water intrusion."
+        }
+      ],
+      "uncertainty": "These are the waiting items found in the available bounded records; the source history may not be exhaustive."
+    },
+    "validation": {
+      "answer": "You’re waiting on Professor Li’s project review; the action is due September 10, 2026.\n\nYou’re waiting on the other party to schedule the Bloomberg interview.\n\nYou’re waiting on the other party regarding resolution of the lower-level water intrusion.\n\nThe retrieved evidence does not establish every requested detail.",
+      "decisions": [
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-li"
+            ],
+            "text": "You’re waiting on Professor Li’s project review; the action is due September 10, 2026."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-bloomberg"
+            ],
+            "text": "You’re waiting on the other party to schedule the Bloomberg interview."
+          },
+          "reasons": []
+        },
+        {
+          "accepted": true,
+          "claim": {
+            "evidence_ids": [
+              "action:act-water"
+            ],
+            "text": "You’re waiting on the other party regarding resolution of the lower-level water intrusion."
+          },
+          "reasons": []
+        }
+      ]
+    }
+  },
+  "database_unchanged": true,
+  "latency_seconds": 10.863557,
+  "model_calls": [
+    {
+      "latency_seconds": 4.177836,
+      "text": [],
+      "tool_calls": [
+        {
+          "args": {
+            "due_after": null,
+            "due_before": null,
+            "limit": 20,
+            "state": "waiting_for_other_party"
+          },
+          "id": "call_M3LGC4SZIclKWZAxbbtLTuFV",
+          "name": "list_actions",
+          "schema_valid": true,
+          "type": "tool_call"
+        }
+      ],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 0,
+          "cache_read": 0
+        },
+        "input_tokens": 531,
+        "output_token_details": {
+          "reasoning": 13
+        },
+        "output_tokens": 50,
+        "total_tokens": 581
+      }
+    },
+    {
+      "latency_seconds": 3.739193,
+      "text": [
+        {
+          "text": "You’re waiting on three things:\n\n- **Professor Li’s project review** — due **September 10**.\n- **Bloomberg interview scheduling** — no due date set.\n- **Resolution of the lower-level water intrusion** — no due date set.\n\nSources: Actions `act-li`, `act-bloomberg`, and `act-water`.",
+          "type": "text"
+        }
+      ],
+      "tool_calls": [],
+      "tool_results_seen": [
+        "call_M3LGC4SZIclKWZAxbbtLTuFV"
+      ],
+      "turn": 2,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1407,
+          "cache_read": 0
+        },
+        "input_tokens": 1410,
+        "output_token_details": {
+          "reasoning": 26
+        },
+        "output_tokens": 102,
+        "total_tokens": 1512
+      }
+    },
+    {
+      "latency_seconds": 2.928965,
+      "stage": "reporter",
+      "text": {
+        "answer_text": "You’re waiting on:\n- Professor Li’s project review, due September 10, 2026.\n- The other party to schedule the Bloomberg interview.\n- The other party regarding resolution of the lower-level water intrusion.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "action:act-li"
+            ],
+            "text": "You’re waiting on Professor Li’s project review; the action is due September 10, 2026."
+          },
+          {
+            "evidence_ids": [
+              "action:act-bloomberg"
+            ],
+            "text": "You’re waiting on the other party to schedule the Bloomberg interview."
+          },
+          {
+            "evidence_ids": [
+              "action:act-water"
+            ],
+            "text": "You’re waiting on the other party regarding resolution of the lower-level water intrusion."
+          }
+        ],
+        "uncertainty": "These are the waiting items found in the available bounded records; the source history may not be exhaustive."
+      },
+      "tool_calls": [],
+      "tool_results_seen": [],
+      "turn": 1,
+      "usage": {
+        "input_token_details": {
+          "cache_creation": 1250,
+          "cache_read": 0
+        },
+        "input_tokens": 1253,
+        "output_token_details": {
+          "reasoning": 0
+        },
+        "output_tokens": 178,
+        "total_tokens": 1431
+      }
+    }
+  ],
+  "query": "What am I waiting on?",
+  "response": {
+    "answer": "You’re waiting on Professor Li’s project review; the action is due September 10, 2026.\n\nYou’re waiting on the other party to schedule the Bloomberg interview.\n\nYou’re waiting on the other party regarding resolution of the lower-level water intrusion.\n\nThe retrieved evidence does not establish every requested detail.",
+    "error": null,
+    "matches": [],
+    "metadata": {
+      "accepted_claims": 3,
+      "model_turns": 3,
+      "rejected_claims": 0,
+      "runtime": "claim-validation",
+      "sources_are_retrieved_context": true,
+      "tools_called": [
+        "list_actions"
+      ]
+    },
+    "mode": "agent",
+    "provenance": [
+      {
+        "actionEventId": null,
+        "actionId": "act-li",
+        "conversationId": "conv_ec09fe282b124596965ced8b41e34529",
+        "direction": null,
+        "excerpt": "",
+        "label": "Obtain Professor Li project review",
+        "sourceId": "act-li",
+        "sourceType": "action",
+        "timestamp": "2026-09-06T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-bloomberg",
+        "conversationId": "conv_b315cec5f98d4026ba8025be27deca23",
+        "direction": null,
+        "excerpt": "",
+        "label": "Schedule Bloomberg interview",
+        "sourceId": "act-bloomberg",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      },
+      {
+        "actionEventId": null,
+        "actionId": "act-water",
+        "conversationId": "conv_c57de113203342ebbfd70c351cebfc55",
+        "direction": null,
+        "excerpt": "",
+        "label": "Resolve lower-level water intrusion",
+        "sourceId": "act-water",
+        "sourceType": "action",
+        "timestamp": "2026-09-05T12:00:00Z"
+      }
+    ]
+  },
+  "retries": 0,
+  "tool_calls": [
+    {
+      "args": {
+        "due_after": null,
+        "due_before": null,
+        "limit": 20,
+        "state": "waiting_for_other_party"
+      },
+      "executed": true,
+      "id": "call_M3LGC4SZIclKWZAxbbtLTuFV",
+      "name": "list_actions",
+      "result": {
+        "ok": true,
+        "operation": "list_actions",
+        "result": {
+          "actions": [
+            {
+              "action_id": "act-li",
+              "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": "2026-09-10",
+              "goal": "Obtain Professor Li project review",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-li",
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "source_id": "act-li",
+                  "source_type": "action",
+                  "timestamp": "2026-09-06T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "kind": "message",
+                  "reference_id": "li-1"
+                },
+                {
+                  "conversation_id": "conv_ec09fe282b124596965ced8b41e34529",
+                  "kind": "message",
+                  "reference_id": "li-2"
+                }
+              ],
+              "updated_at": "2026-09-06T12:00:00Z"
+            },
+            {
+              "action_id": "act-bloomberg",
+              "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Schedule Bloomberg interview",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-bloomberg",
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "source_id": "act-bloomberg",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-1"
+                },
+                {
+                  "conversation_id": "conv_b315cec5f98d4026ba8025be27deca23",
+                  "kind": "message",
+                  "reference_id": "bb-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            },
+            {
+              "action_id": "act-water",
+              "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+              "created_at": "2026-09-04T12:00:00Z",
+              "due_at": null,
+              "goal": "Resolve lower-level water intrusion",
+              "provenance": [
+                {
+                  "action_event_id": null,
+                  "action_id": "act-water",
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "source_id": "act-water",
+                  "source_type": "action",
+                  "timestamp": "2026-09-05T12:00:00Z"
+                }
+              ],
+              "resolution_description": "The requested process is resolved.",
+              "state": "waiting_for_other_party",
+              "supporting_evidence": [
+                {
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "kind": "message",
+                  "reference_id": "water-1"
+                },
+                {
+                  "conversation_id": "conv_c57de113203342ebbfd70c351cebfc55",
+                  "kind": "message",
+                  "reference_id": "water-2"
+                }
+              ],
+              "updated_at": "2026-09-05T12:00:00Z"
+            }
+          ]
+        }
+      },
+      "schema_valid": true,
+      "turn": 1,
+      "type": "tool_call"
+    }
+  ],
+  "total_turns": 3
+}

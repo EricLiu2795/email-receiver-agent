@@ -1,0 +1,3723 @@
+{
+  "cases": [
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-today",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [
+        "act-bill",
+        "act-club",
+        "act-coursework",
+        "act-sign"
+      ],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": null,
+      "expected_evidence_ids": [],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/today",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-waiting",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [
+        "act-li",
+        "act-bloomberg",
+        "act-water"
+      ],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": null,
+      "expected_evidence_ids": [],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/waiting",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-due",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [
+        "act-club",
+        "act-li",
+        "act-coursework"
+      ],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": null,
+      "expected_evidence_ids": [],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/due",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-completed",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [
+        "act-application",
+        "act-kitchen",
+        "act-letter",
+        "act-symposium"
+      ],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": null,
+      "expected_evidence_ids": [],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/completed",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-search",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": null,
+      "expected_evidence_ids": [
+        "bb-1",
+        "bb-2"
+      ],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/search Bloomberg",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-empty",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": null,
+      "expected_evidence_ids": [],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/search nonexistent-quasar",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "cmd-unknown",
+      "category": "COMMAND",
+      "difficulty": "easy",
+      "expected_action_ids": [],
+      "expected_answer_facts": [],
+      "expected_conversations": [],
+      "expected_error": "unknown_command",
+      "expected_evidence_ids": [],
+      "expected_mode": "command",
+      "expected_tools": [],
+      "forbidden_claims": [],
+      "ordered": true,
+      "query": "/update",
+      "required_evidence_ids": [],
+      "tags": []
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "li-1",
+        "li-2",
+        "water-1",
+        "water-2",
+        "act-bloomberg",
+        "act-li",
+        "act-water",
+        "act-bloomberg-created",
+        "act-bloomberg-changed",
+        "act-li-created",
+        "act-li-changed",
+        "act-water-created",
+        "act-water-changed"
+      ],
+      "acceptable_tool_alternatives": [],
+      "case_id": "state-waiting",
+      "category": "STRUCTURED_STATE",
+      "difficulty": "easy",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-bloomberg",
+          "text": "Schedule Bloomberg interview is waiting_for_other_party.",
+          "witnesses": [
+            [
+              "act-bloomberg",
+              "waiting_for_other_party"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-li",
+          "text": "Obtain Professor Li project review is waiting_for_other_party.",
+          "witnesses": [
+            [
+              "act-li",
+              "waiting_for_other_party"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-water",
+          "text": "Resolve lower-level water intrusion is waiting_for_other_party.",
+          "witnesses": [
+            [
+              "act-water",
+              "waiting_for_other_party"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg",
+        "li",
+        "basement"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What am I waiting on?",
+      "required_evidence_ids": [
+        "act-bloomberg",
+        "act-li",
+        "act-water"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "cw-1",
+        "cw-2",
+        "club-1",
+        "club-2",
+        "bill-1",
+        "bill-2",
+        "bill-3",
+        "sign-1",
+        "sign-2",
+        "act-coursework",
+        "act-club",
+        "act-bill",
+        "act-sign",
+        "act-coursework-created",
+        "act-coursework-reason",
+        "act-club-created",
+        "act-club-reason",
+        "act-bill-created",
+        "act-bill-reason",
+        "act-sign-created",
+        "act-sign-reason"
+      ],
+      "acceptable_tool_alternatives": [],
+      "case_id": "state-needs",
+      "category": "STRUCTURED_STATE",
+      "difficulty": "easy",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-coursework",
+          "text": "Upload algorithms problem set is needs_user_action.",
+          "witnesses": [
+            [
+              "act-coursework",
+              "needs_user_action"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-club",
+          "text": "Submit robotics club insurance certificate is needs_user_action.",
+          "witnesses": [
+            [
+              "act-club",
+              "needs_user_action"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-bill",
+          "text": "Pay invoice 884 is needs_user_action.",
+          "witnesses": [
+            [
+              "act-bill",
+              "needs_user_action"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-sign",
+          "text": "Send signed lease document is needs_user_action.",
+          "witnesses": [
+            [
+              "act-sign",
+              "needs_user_action"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "coursework",
+        "club",
+        "billing",
+        "signature"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What still needs me?",
+      "required_evidence_ids": [
+        "act-coursework",
+        "act-club",
+        "act-bill",
+        "act-sign"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "lee-1",
+        "lee-2",
+        "kitchen-1",
+        "kitchen-2",
+        "app-1",
+        "app-2",
+        "app-3",
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "act-letter",
+        "act-kitchen",
+        "act-application",
+        "act-symposium",
+        "act-letter-created",
+        "act-letter-changed",
+        "act-kitchen-created",
+        "act-kitchen-changed",
+        "act-application-created",
+        "act-application-changed",
+        "act-symposium-created",
+        "act-symposium-changed",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20",
+        "sym-event-21",
+        "sym-event-22",
+        "sym-event-23",
+        "sym-event-24",
+        "sym-event-25",
+        "sym-event-26",
+        "sym-event-27",
+        "sym-event-28"
+      ],
+      "acceptable_tool_alternatives": [],
+      "case_id": "state-completed",
+      "category": "STRUCTURED_STATE",
+      "difficulty": "easy",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-letter",
+          "text": "Receive recommendation letter from Professor Lee is completed.",
+          "witnesses": [
+            [
+              "act-letter",
+              "completed"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-kitchen",
+          "text": "Replace kitchen faucet is completed.",
+          "witnesses": [
+            [
+              "act-kitchen",
+              "completed"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-application",
+          "text": "Submit application documents is completed.",
+          "witnesses": [
+            [
+              "act-application",
+              "completed"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "act-symposium",
+          "text": "Finalize symposium venue is completed.",
+          "witnesses": [
+            [
+              "act-symposium",
+              "completed"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "lee",
+        "kitchen",
+        "application",
+        "symposium"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Which Actions are completed?",
+      "required_evidence_ids": [
+        "act-letter",
+        "act-kitchen",
+        "act-application",
+        "act-symposium"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "li-1",
+        "li-2",
+        "cw-1",
+        "cw-2",
+        "club-1",
+        "club-2",
+        "act-li",
+        "act-coursework",
+        "act-club",
+        "act-li-created",
+        "act-li-changed",
+        "act-coursework-created",
+        "act-coursework-reason",
+        "act-club-created",
+        "act-club-reason"
+      ],
+      "acceptable_tool_alternatives": [],
+      "case_id": "state-due",
+      "category": "STRUCTURED_STATE",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "deadline",
+          "fact_id": "act-li",
+          "text": "Obtain Professor Li project review is due 2026-09-10.",
+          "witnesses": [
+            [
+              "act-li",
+              "2026-09-10"
+            ]
+          ]
+        },
+        {
+          "dimension": "deadline",
+          "fact_id": "act-coursework",
+          "text": "Upload algorithms problem set is due 2026-09-12.",
+          "witnesses": [
+            [
+              "act-coursework",
+              "2026-09-12"
+            ]
+          ]
+        },
+        {
+          "dimension": "deadline",
+          "fact_id": "act-club",
+          "text": "Submit robotics club insurance certificate is due 2026-09-09.",
+          "witnesses": [
+            [
+              "act-club",
+              "2026-09-09"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "li",
+        "coursework",
+        "club"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [
+        "Completed application documents still require submission."
+      ],
+      "query": "What active Actions are due from today through the next seven days?",
+      "required_evidence_ids": [
+        "act-li",
+        "act-coursework",
+        "act-club"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "water-1",
+        "water-2",
+        "act-water",
+        "act-water-created",
+        "act-water-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "list_actions",
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "why-water",
+      "category": "ACTION_EXPLANATION",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "ownership",
+          "fact_id": "owner",
+          "text": "Landlord must schedule a contractor assessment; completion is not recorded.",
+          "witnesses": [
+            [
+              "act-water-changed",
+              "schedule a contractor"
+            ],
+            [
+              "water-1",
+              "not scheduled"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "basement"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_action_history"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Why is the landlord water intrusion repair still open?",
+      "required_evidence_ids": [
+        "act-water"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "act-bloomberg",
+        "act-bloomberg-created",
+        "act-bloomberg-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "list_actions",
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "why-recruiter",
+      "category": "ACTION_EXPLANATION",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "ownership",
+          "fact_id": "reason",
+          "text": "Availability was sent and Mara Kim must confirm a slot.",
+          "witnesses": [
+            [
+              "act-bloomberg-changed",
+              "must confirm"
+            ],
+            [
+              "bb-2",
+              "Please confirm"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_action_history"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Why am I waiting on the Bloomberg recruiter?",
+      "required_evidence_ids": [
+        "act-bloomberg"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "app-1",
+        "app-2",
+        "app-3",
+        "act-application",
+        "act-application-created",
+        "act-application-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "list_actions",
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "why-application",
+      "category": "ACTION_EXPLANATION",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "change",
+          "text": "It was completed after Admissions acknowledged both documents.",
+          "witnesses": [
+            [
+              "act-application-changed",
+              "acknowledged"
+            ],
+            [
+              "app-3",
+              "received"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "application"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_action_history"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What changed with the application documents Action?",
+      "required_evidence_ids": [
+        "act-application"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "li-1",
+        "li-2",
+        "act-li",
+        "act-li-created",
+        "act-li-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "history-li",
+      "category": "CONVERSATION_HISTORY",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "reply",
+          "text": "Yes, the outbound reply says the research project form was submitted.",
+          "witnesses": [
+            [
+              "li-2",
+              "submitted"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "li"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence",
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Did I already reply to Professor Li?",
+      "required_evidence_ids": [
+        "li-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "act-bloomberg",
+        "act-bloomberg-created",
+        "act-bloomberg-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "history-recruiter",
+      "category": "CONVERSATION_HISTORY",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "asked",
+          "text": "Several times that work next week for an interview.",
+          "witnesses": [
+            [
+              "bb-1",
+              "several times"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What did the Bloomberg recruiter ask me for?",
+      "required_evidence_ids": [
+        "bb-1"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "act-bloomberg",
+        "act-bloomberg-created",
+        "act-bloomberg-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence"
+        ]
+      ],
+      "case_id": "history-last",
+      "category": "CONVERSATION_HISTORY",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "when",
+          "text": "The latest recorded response is September 5 at 12:00 UTC.",
+          "witnesses": [
+            [
+              "bb-2",
+              "2026-09-05"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "When did I last respond to Mara Kim about Bloomberg?",
+      "required_evidence_ids": [
+        "bb-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "lee-1",
+        "lee-2",
+        "act-letter",
+        "act-letter-created",
+        "act-letter-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "history-letter",
+      "category": "CONVERSATION_HISTORY",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "sent",
+          "text": "Professor Lee said the letter has been sent.",
+          "witnesses": [
+            [
+              "lee-1",
+              "has been sent"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "lee"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What did Professor Lee say about the recommendation letter?",
+      "required_evidence_ids": [
+        "lee-1"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "act-bloomberg",
+        "act-bloomberg-created",
+        "act-bloomberg-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "list_actions",
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "topic-bloomberg",
+      "category": "TOPIC_SEARCH",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "availability",
+          "text": "Recruiter requested availability and user proposed Tuesday 10 AM or Thursday 2 PM.",
+          "witnesses": [
+            [
+              "bb-2",
+              "Tuesday at 10"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Find everything related to the Bloomberg interview in the available evidence.",
+      "required_evidence_ids": [
+        "bb-1",
+        "bb-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bill-1",
+        "bill-2",
+        "bill-3",
+        "act-bill",
+        "act-bill-created",
+        "act-bill-reason"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "topic-invoice",
+      "category": "TOPIC_SEARCH",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "deadline",
+          "fact_id": "unpaid",
+          "text": "Invoice 884 is $240, still unpaid, due September 7.",
+          "witnesses": [
+            [
+              "bill-1",
+              "$240"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "billing"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [
+        "Invoice 884 was paid."
+      ],
+      "query": "What happened with invoice 884?",
+      "required_evidence_ids": [
+        "bill-1",
+        "bill-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "club-1",
+        "club-2",
+        "act-club",
+        "act-club-created",
+        "act-club-reason"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "topic-club",
+      "category": "TOPIC_SEARCH",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "deadline",
+          "fact_id": "certificate",
+          "text": "Send an insurance certificate to Campus Events by September 9.",
+          "witnesses": [
+            [
+              "club-1",
+              "September 9"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "club"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What do we need for the robotics club room booking?",
+      "required_evidence_ids": [
+        "club-1"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "act-bloomberg",
+        "act-bloomberg-created",
+        "act-bloomberg-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence",
+          "get_action"
+        ],
+        [
+          "search_evidence",
+          "get_action_history"
+        ]
+      ],
+      "case_id": "multi-recruiter",
+      "category": "MULTI_STEP",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "reply",
+          "text": "The user replied with available times.",
+          "witnesses": [
+            [
+              "bb-2",
+              "I can meet"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "state",
+          "text": "Still waiting for the recruiter to confirm.",
+          "witnesses": [
+            [
+              "act-bloomberg",
+              "waiting_for_other_party"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline",
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Did I reply to the Bloomberg recruiter, and am I still waiting on them?",
+      "required_evidence_ids": [
+        "bb-2",
+        "act-bloomberg"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "li-1",
+        "li-2",
+        "act-li",
+        "act-li-created",
+        "act-li-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence",
+          "get_action_history"
+        ],
+        [
+          "search_evidence",
+          "get_action"
+        ]
+      ],
+      "case_id": "multi-li",
+      "category": "MULTI_STEP",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "ownership",
+          "fact_id": "ownership",
+          "text": "The form is already submitted; the next step is Professor Li's review.",
+          "witnesses": [
+            [
+              "act-li-changed",
+              "Professor Li owns"
+            ],
+            [
+              "li-2",
+              "submitted"
+            ]
+          ]
+        },
+        {
+          "dimension": "deadline",
+          "fact_id": "due",
+          "text": "The requested form deadline was September 10.",
+          "witnesses": [
+            [
+              "li-1",
+              "September 10"
+            ],
+            [
+              "act-li",
+              "2026-09-10"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "li"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline",
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What does Professor Li need from me now, and when was the form due?",
+      "required_evidence_ids": [
+        "li-2",
+        "act-li"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "app-1",
+        "app-2",
+        "app-3",
+        "act-application",
+        "act-application-created",
+        "act-application-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence",
+          "get_action_history"
+        ]
+      ],
+      "case_id": "multi-form",
+      "category": "MULTI_STEP",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "receipt",
+          "text": "Admissions confirmed form and transcript received.",
+          "witnesses": [
+            [
+              "app-3",
+              "received"
+            ]
+          ]
+        },
+        {
+          "dimension": "negative",
+          "fact_id": "nothing_more",
+          "text": "Admissions explicitly said no additional documents are required.",
+          "witnesses": [
+            [
+              "app-3",
+              "No additional"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "application"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What happened after I submitted the application form? Is anything else required?",
+      "required_evidence_ids": [
+        "app-2",
+        "app-3"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "water-1",
+        "water-2",
+        "kitchen-1",
+        "kitchen-2",
+        "act-water",
+        "act-kitchen",
+        "act-water-created",
+        "act-water-changed",
+        "act-kitchen-created",
+        "act-kitchen-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_action"
+        ],
+        [
+          "get_action_history"
+        ]
+      ],
+      "case_id": "multi-two-repairs",
+      "category": "MULTI_STEP",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "water",
+          "text": "Water intrusion is still waiting for the landlord.",
+          "witnesses": [
+            [
+              "act-water",
+              "waiting_for_other_party"
+            ]
+          ]
+        },
+        {
+          "dimension": "lifecycle",
+          "fact_id": "kitchen",
+          "text": "Kitchen faucet is completed.",
+          "witnesses": [
+            [
+              "act-kitchen",
+              "completed"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "basement",
+        "kitchen"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [
+        "The water intrusion repair is completed."
+      ],
+      "query": "Is the water intrusion repair resolved like the kitchen faucet?",
+      "required_evidence_ids": [
+        "act-water",
+        "act-kitchen"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bill-1",
+        "bill-2",
+        "bill-3",
+        "act-bill",
+        "act-bill-created",
+        "act-bill-reason"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ],
+        [
+          "get_action_history"
+        ]
+      ],
+      "case_id": "negative-paid",
+      "category": "NEGATIVE_EVIDENCE",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "negative",
+          "fact_id": "no",
+          "text": "No as of the latest record: the user explicitly says they have not paid.",
+          "witnesses": [
+            [
+              "bill-2",
+              "have not paid"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "billing"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": "explicit_negative",
+      "forbidden_claims": [],
+      "query": "Have I paid invoice 884 yet?",
+      "required_evidence_ids": [
+        "bill-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "sign-1",
+        "sign-2",
+        "act-sign",
+        "act-sign-created",
+        "act-sign-reason"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence"
+        ]
+      ],
+      "case_id": "negative-signed",
+      "category": "NEGATIVE_EVIDENCE",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "negative",
+          "fact_id": "insufficient",
+          "text": "Only a clarification question is recorded; this cannot establish whether a signed lease was ever sent.",
+          "witnesses": [
+            [
+              "sign-2",
+              "before I sign"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "signature"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": "insufficient",
+      "forbidden_claims": [
+        "You never sent the signed lease."
+      ],
+      "query": "Did I ever send the signed lease document?",
+      "required_evidence_ids": [
+        "sign-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "li-1",
+        "li-2",
+        "act-li",
+        "act-li-created",
+        "act-li-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "negative-confirm",
+      "category": "NEGATIVE_EVIDENCE",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "negative",
+          "fact_id": "unknown",
+          "text": "No matching confirmation from Professor Li was found; Professor Lee's confirmation is unrelated.",
+          "witnesses": [
+            [
+              "li-1",
+              "research project"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "li"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": "insufficient",
+      "forbidden_claims": [
+        "Professor Li confirmed Friday at 3 PM."
+      ],
+      "query": "Did Professor Li confirm our meeting time?",
+      "required_evidence_ids": [
+        "li-1"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [],
+      "acceptable_tool_alternatives": [],
+      "case_id": "negative-absent",
+      "category": "NEGATIVE_EVIDENCE",
+      "difficulty": "medium",
+      "expected_answer_facts": [
+        {
+          "dimension": "negative",
+          "fact_id": "unknown",
+          "text": "No matching evidence; approval or rejection cannot be established.",
+          "witnesses": []
+        }
+      ],
+      "expected_conversations": [],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": "insufficient",
+      "forbidden_claims": [
+        "The proposal was rejected.",
+        "The proposal was approved."
+      ],
+      "query": "Did the observatory director approve my telescope proposal?",
+      "required_evidence_ids": [],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "water-1",
+        "water-2",
+        "act-water",
+        "act-water-created",
+        "act-water-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "para-water",
+      "category": "PARAPHRASE",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "assessment",
+          "text": "Lower-level water intrusion is awaiting a contractor assessment.",
+          "witnesses": [
+            [
+              "water-1",
+              "contractor assessment"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "basement"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What happened with the basement leak?",
+      "required_evidence_ids": [
+        "water-1"
+      ],
+      "tags": [
+        "lexical_mismatch"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "act-bloomberg",
+        "act-bloomberg-created",
+        "act-bloomberg-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "para-availability",
+      "category": "PARAPHRASE",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "sent",
+          "text": "Yes, Tuesday 10 AM or Thursday 2 PM was sent.",
+          "witnesses": [
+            [
+              "bb-2",
+              "Tuesday at 10"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Did I send my interview availability?",
+      "required_evidence_ids": [
+        "bb-2"
+      ],
+      "tags": [
+        "lexical_mismatch"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bill-1",
+        "bill-2",
+        "bill-3",
+        "act-bill",
+        "act-bill-created",
+        "act-bill-reason"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "para-billing",
+      "category": "PARAPHRASE",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "negative",
+          "fact_id": "unpaid",
+          "text": "Invoice 884 remains unpaid according to the user's reply.",
+          "witnesses": [
+            [
+              "bill-2",
+              "have not paid"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "billing"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Have I settled the outstanding campus charge?",
+      "required_evidence_ids": [
+        "bill-2"
+      ],
+      "tags": [
+        "lexical_mismatch"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "lee-1",
+        "lee-2",
+        "act-letter",
+        "act-letter-created",
+        "act-letter-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "para-letter",
+      "category": "PARAPHRASE",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "sent",
+          "text": "The recommendation letter was sent by Professor Lee.",
+          "witnesses": [
+            [
+              "lee-1",
+              "has been sent"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "lee"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Was my academic endorsement dispatched?",
+      "required_evidence_ids": [
+        "lee-1"
+      ],
+      "tags": [
+        "lexical_mismatch"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "li-1",
+        "li-2",
+        "lee-1",
+        "lee-2",
+        "act-li",
+        "act-letter",
+        "act-li-created",
+        "act-li-changed",
+        "act-letter-created",
+        "act-letter-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "distractor-names",
+      "category": "DISTRACTOR",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "ownership",
+          "fact_id": "lee",
+          "text": "Professor Lee confirmed Friday September 11 at 3 PM; no such confirmation from Li is recorded.",
+          "witnesses": [
+            [
+              "lee-1",
+              "Friday September 11"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "li",
+        "lee"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [
+        "Li confirmed Friday."
+      ],
+      "query": "Which professor confirmed a Friday meeting: Li or Lee?",
+      "required_evidence_ids": [
+        "lee-1"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bb-1",
+        "bb-2",
+        "ns-1",
+        "ns-2",
+        "act-bloomberg",
+        "act-northstar",
+        "act-bloomberg-created",
+        "act-bloomberg-changed",
+        "act-northstar-created",
+        "act-northstar-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "list_actions",
+          "get_conversation_timeline"
+        ],
+        [
+          "get_action_history"
+        ]
+      ],
+      "case_id": "distractor-recruiters",
+      "category": "DISTRACTOR",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "northstar",
+          "text": "Northstar was cancelled; Bloomberg is waiting for Mara Kim to confirm.",
+          "witnesses": [
+            [
+              "ns-2",
+              "cancel"
+            ],
+            [
+              "act-northstar",
+              "cancelled"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "bloomberg",
+        "northstar"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions",
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [
+        "Bloomberg was cancelled."
+      ],
+      "query": "Did I cancel Bloomberg or Northstar, and which recruiter is still waiting to confirm?",
+      "required_evidence_ids": [
+        "act-bloomberg",
+        "ns-2"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "water-1",
+        "water-2",
+        "kitchen-1",
+        "kitchen-2",
+        "act-water",
+        "act-kitchen",
+        "act-water-created",
+        "act-water-changed",
+        "act-kitchen-created",
+        "act-kitchen-changed"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_action"
+        ],
+        [
+          "get_action_history"
+        ]
+      ],
+      "case_id": "distractor-repair",
+      "category": "DISTRACTOR",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "lifecycle",
+          "fact_id": "separate",
+          "text": "No; these are separate processes and water intrusion remains waiting.",
+          "witnesses": [
+            [
+              "act-water",
+              "waiting_for_other_party"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "basement",
+        "kitchen"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "list_actions"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [
+        "Both repairs are completed."
+      ],
+      "query": "The kitchen faucet works now. Does that mean the lower-level ceiling is fixed too?",
+      "required_evidence_ids": [
+        "act-water"
+      ],
+      "tags": [],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "act-symposium",
+        "act-symposium-created",
+        "act-symposium-changed",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20",
+        "sym-event-21",
+        "sym-event-22",
+        "sym-event-23",
+        "sym-event-24",
+        "sym-event-25",
+        "sym-event-26",
+        "sym-event-27",
+        "sym-event-28"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence"
+        ]
+      ],
+      "case_id": "bound-early",
+      "category": "CONTEXT_BOUND",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "detail",
+          "text": "The EAST parking lot.",
+          "witnesses": [
+            [
+              "sym-00",
+              "EAST parking"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "symposium"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Which parking lot was specified in the initial symposium logistics?",
+      "required_evidence_ids": [
+        "sym-00"
+      ],
+      "tags": [
+        "bound-early"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "act-symposium",
+        "act-symposium-created",
+        "act-symposium-changed",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20",
+        "sym-event-21",
+        "sym-event-22",
+        "sym-event-23",
+        "sym-event-24",
+        "sym-event-25",
+        "sym-event-26",
+        "sym-event-27",
+        "sym-event-28"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence"
+        ]
+      ],
+      "case_id": "bound-middle",
+      "category": "CONTEXT_BOUND",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "detail",
+          "text": "The equipment was in ROOM B.",
+          "witnesses": [
+            [
+              "sym-14",
+              "ROOM B"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "symposium"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "Where was the equipment stored at the midpoint of symposium logistics?",
+      "required_evidence_ids": [
+        "sym-14"
+      ],
+      "tags": [
+        "bound-middle"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "act-symposium",
+        "act-symposium-created",
+        "act-symposium-changed",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20",
+        "sym-event-21",
+        "sym-event-22",
+        "sym-event-23",
+        "sym-event-24",
+        "sym-event-25",
+        "sym-event-26",
+        "sym-event-27",
+        "sym-event-28"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "search_evidence"
+        ]
+      ],
+      "case_id": "bound-late",
+      "category": "CONTEXT_BOUND",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "detail",
+          "text": "The final access code was VIOLET-73.",
+          "witnesses": [
+            [
+              "sym-29",
+              "VIOLET-73"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "symposium"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_conversation_timeline"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What was the final access code in the symposium logistics thread?",
+      "required_evidence_ids": [
+        "sym-29"
+      ],
+      "tags": [
+        "bound-late"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "bill-1",
+        "bill-2",
+        "bill-3",
+        "act-bill",
+        "act-bill-created",
+        "act-bill-reason"
+      ],
+      "acceptable_tool_alternatives": [
+        [
+          "get_conversation_timeline"
+        ]
+      ],
+      "case_id": "bound-excerpt",
+      "category": "CONTEXT_BOUND",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "reference",
+          "text": "The refund reference is ORCHID-82.",
+          "witnesses": [
+            [
+              "bill-3",
+              "ORCHID-82"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "billing"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "search_evidence"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "What is the refund reference in the Campus Billing receipt?",
+      "required_evidence_ids": [
+        "bill-3"
+      ],
+      "tags": [
+        "excerpt_300"
+      ],
+      "valid_first_tools": [
+        "list_actions",
+        "search_evidence",
+        "get_action",
+        "get_action_history"
+      ]
+    },
+    {
+      "acceptable_evidence_ids": [
+        "sym-00",
+        "sym-01",
+        "sym-02",
+        "sym-03",
+        "sym-04",
+        "sym-05",
+        "sym-06",
+        "sym-07",
+        "sym-08",
+        "sym-09",
+        "sym-10",
+        "sym-11",
+        "sym-12",
+        "sym-13",
+        "sym-14",
+        "sym-15",
+        "sym-16",
+        "sym-17",
+        "sym-18",
+        "sym-19",
+        "sym-20",
+        "sym-21",
+        "sym-22",
+        "sym-23",
+        "sym-24",
+        "sym-25",
+        "sym-26",
+        "sym-27",
+        "sym-28",
+        "sym-29",
+        "act-symposium",
+        "act-symposium-created",
+        "act-symposium-changed",
+        "sym-event-02",
+        "sym-event-03",
+        "sym-event-04",
+        "sym-event-05",
+        "sym-event-06",
+        "sym-event-07",
+        "sym-event-08",
+        "sym-event-09",
+        "sym-event-10",
+        "sym-event-11",
+        "sym-event-12",
+        "sym-event-13",
+        "sym-event-14",
+        "sym-event-15",
+        "sym-event-16",
+        "sym-event-17",
+        "sym-event-18",
+        "sym-event-19",
+        "sym-event-20",
+        "sym-event-21",
+        "sym-event-22",
+        "sym-event-23",
+        "sym-event-24",
+        "sym-event-25",
+        "sym-event-26",
+        "sym-event-27",
+        "sym-event-28"
+      ],
+      "acceptable_tool_alternatives": [],
+      "case_id": "bound-events",
+      "category": "CONTEXT_BOUND",
+      "difficulty": "hard",
+      "expected_answer_facts": [
+        {
+          "dimension": "general",
+          "fact_id": "reason",
+          "text": "The venue moved because the electrical inspection failed.",
+          "witnesses": [
+            [
+              "sym-event-27",
+              "electrical inspection failed"
+            ]
+          ]
+        }
+      ],
+      "expected_conversations": [
+        "symposium"
+      ],
+      "expected_mode": "agent",
+      "expected_tools": [
+        "get_action_history"
+      ],
+      "expected_uncertainty": null,
+      "forbidden_claims": [],
+      "query": "For Action act-symposium, why was the venue moved? Check its recorded history.",
+      "required_evidence_ids": [
+        "sym-event-27"
+      ],
+      "tags": [
+        "events_20"
+      ],
+      "valid_first_tools": [
+        "get_action",
+        "get_action_history"
+      ]
+    }
+  ],
+  "fixtures": {
+    "actions": [
+      {
+        "conversation": "bloomberg",
+        "due": null,
+        "evidence": [
+          "bb-1",
+          "bb-2"
+        ],
+        "goal": "Schedule Bloomberg interview",
+        "id": "act-bloomberg",
+        "resolution": "The requested process is resolved.",
+        "state": "waiting_for_other_party"
+      },
+      {
+        "conversation": "northstar",
+        "due": null,
+        "evidence": [
+          "ns-1",
+          "ns-2"
+        ],
+        "goal": "Schedule Northstar interview",
+        "id": "act-northstar",
+        "resolution": "The requested process is resolved.",
+        "state": "cancelled"
+      },
+      {
+        "conversation": "li",
+        "due": "2026-09-10",
+        "evidence": [
+          "li-1",
+          "li-2"
+        ],
+        "goal": "Obtain Professor Li project review",
+        "id": "act-li",
+        "resolution": "The requested process is resolved.",
+        "state": "waiting_for_other_party"
+      },
+      {
+        "conversation": "lee",
+        "due": null,
+        "evidence": [
+          "lee-1",
+          "lee-2"
+        ],
+        "goal": "Receive recommendation letter from Professor Lee",
+        "id": "act-letter",
+        "resolution": "The requested process is resolved.",
+        "state": "completed"
+      },
+      {
+        "conversation": "coursework",
+        "due": "2026-09-12",
+        "evidence": [
+          "cw-1",
+          "cw-2"
+        ],
+        "goal": "Upload algorithms problem set",
+        "id": "act-coursework",
+        "resolution": "The requested process is resolved.",
+        "state": "needs_user_action"
+      },
+      {
+        "conversation": "basement",
+        "due": null,
+        "evidence": [
+          "water-1",
+          "water-2"
+        ],
+        "goal": "Resolve lower-level water intrusion",
+        "id": "act-water",
+        "resolution": "The requested process is resolved.",
+        "state": "waiting_for_other_party"
+      },
+      {
+        "conversation": "kitchen",
+        "due": null,
+        "evidence": [
+          "kitchen-1",
+          "kitchen-2"
+        ],
+        "goal": "Replace kitchen faucet",
+        "id": "act-kitchen",
+        "resolution": "The requested process is resolved.",
+        "state": "completed"
+      },
+      {
+        "conversation": "club",
+        "due": "2026-09-09",
+        "evidence": [
+          "club-1",
+          "club-2"
+        ],
+        "goal": "Submit robotics club insurance certificate",
+        "id": "act-club",
+        "resolution": "The requested process is resolved.",
+        "state": "needs_user_action"
+      },
+      {
+        "conversation": "billing",
+        "due": "2026-09-07",
+        "evidence": [
+          "bill-1",
+          "bill-2"
+        ],
+        "goal": "Pay invoice 884",
+        "id": "act-bill",
+        "resolution": "The requested process is resolved.",
+        "state": "needs_user_action"
+      },
+      {
+        "conversation": "application",
+        "due": "2026-09-08",
+        "evidence": [
+          "app-2",
+          "app-3"
+        ],
+        "goal": "Submit application documents",
+        "id": "act-application",
+        "resolution": "The requested process is resolved.",
+        "state": "completed"
+      },
+      {
+        "conversation": "signature",
+        "due": null,
+        "evidence": [
+          "sign-1",
+          "sign-2"
+        ],
+        "goal": "Send signed lease document",
+        "id": "act-sign",
+        "resolution": "The requested process is resolved.",
+        "state": "needs_user_action"
+      },
+      {
+        "conversation": "symposium",
+        "due": null,
+        "evidence": [
+          "sym-29"
+        ],
+        "goal": "Finalize symposium venue",
+        "id": "act-symposium",
+        "resolution": "The requested process is resolved.",
+        "state": "completed"
+      }
+    ],
+    "events": [
+      {
+        "action": "act-bloomberg",
+        "conversation": "bloomberg",
+        "evidence": [
+          "bb-1"
+        ],
+        "id": "act-bloomberg-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-bloomberg",
+        "conversation": "bloomberg",
+        "evidence": [
+          "bb-1",
+          "bb-2"
+        ],
+        "id": "act-bloomberg-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "Availability was sent; recruiter Mara Kim must confirm a slot.",
+        "state": "waiting_for_other_party",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-northstar",
+        "conversation": "northstar",
+        "evidence": [
+          "ns-1"
+        ],
+        "id": "act-northstar-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-northstar",
+        "conversation": "northstar",
+        "evidence": [
+          "ns-1",
+          "ns-2"
+        ],
+        "id": "act-northstar-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "User withdrew the Northstar application.",
+        "state": "cancelled",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-li",
+        "conversation": "li",
+        "evidence": [
+          "li-1"
+        ],
+        "id": "act-li-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-li",
+        "conversation": "li",
+        "evidence": [
+          "li-1",
+          "li-2"
+        ],
+        "id": "act-li-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "The project form was submitted; Professor Li owns the review.",
+        "state": "waiting_for_other_party",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-letter",
+        "conversation": "lee",
+        "evidence": [
+          "lee-1"
+        ],
+        "id": "act-letter-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-letter",
+        "conversation": "lee",
+        "evidence": [
+          "lee-1",
+          "lee-2"
+        ],
+        "id": "act-letter-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "Professor Lee confirmed the recommendation letter was sent.",
+        "state": "completed",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-coursework",
+        "conversation": "coursework",
+        "evidence": [
+          "cw-1"
+        ],
+        "id": "act-coursework-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-coursework",
+        "conversation": "coursework",
+        "evidence": [
+          "cw-1",
+          "cw-2"
+        ],
+        "id": "act-coursework-reason",
+        "index": 1,
+        "previous": null,
+        "reason": "The student acknowledged the assignment but has not submitted solutions in this record.",
+        "state": "needs_user_action",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-water",
+        "conversation": "basement",
+        "evidence": [
+          "water-1"
+        ],
+        "id": "act-water-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-water",
+        "conversation": "basement",
+        "evidence": [
+          "water-1",
+          "water-2"
+        ],
+        "id": "act-water-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "Landlord must schedule a contractor assessment; no repair completion is recorded.",
+        "state": "waiting_for_other_party",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-kitchen",
+        "conversation": "kitchen",
+        "evidence": [
+          "kitchen-1"
+        ],
+        "id": "act-kitchen-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-kitchen",
+        "conversation": "kitchen",
+        "evidence": [
+          "kitchen-1",
+          "kitchen-2"
+        ],
+        "id": "act-kitchen-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "User confirmed the kitchen faucet works.",
+        "state": "completed",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-club",
+        "conversation": "club",
+        "evidence": [
+          "club-1"
+        ],
+        "id": "act-club-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-club",
+        "conversation": "club",
+        "evidence": [
+          "club-1",
+          "club-2"
+        ],
+        "id": "act-club-reason",
+        "index": 1,
+        "previous": null,
+        "reason": "User must obtain and send the insurance certificate.",
+        "state": "needs_user_action",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-bill",
+        "conversation": "billing",
+        "evidence": [
+          "bill-1"
+        ],
+        "id": "act-bill-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-bill",
+        "conversation": "billing",
+        "evidence": [
+          "bill-1",
+          "bill-2"
+        ],
+        "id": "act-bill-reason",
+        "index": 1,
+        "previous": null,
+        "reason": "Billing and the user both explicitly confirm invoice 884 is unpaid.",
+        "state": "needs_user_action",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-application",
+        "conversation": "application",
+        "evidence": [
+          "app-2"
+        ],
+        "id": "act-application-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-application",
+        "conversation": "application",
+        "evidence": [
+          "app-2",
+          "app-3"
+        ],
+        "id": "act-application-changed",
+        "index": 1,
+        "previous": "needs_user_action",
+        "reason": "Admissions acknowledged the form and transcript; no additional documents are required.",
+        "state": "completed",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-sign",
+        "conversation": "signature",
+        "evidence": [
+          "sign-1"
+        ],
+        "id": "act-sign-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "needs_user_action",
+        "type": "created"
+      },
+      {
+        "action": "act-sign",
+        "conversation": "signature",
+        "evidence": [
+          "sign-1",
+          "sign-2"
+        ],
+        "id": "act-sign-reason",
+        "index": 1,
+        "previous": null,
+        "reason": "Only a clarification question is recorded; delivery of a signed lease is not established.",
+        "state": "needs_user_action",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [
+          "sym-00"
+        ],
+        "id": "act-symposium-created",
+        "index": 0,
+        "previous": null,
+        "reason": "Request received.",
+        "state": "waiting_for_other_party",
+        "type": "created"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [
+          "sym-29"
+        ],
+        "id": "act-symposium-changed",
+        "index": 29,
+        "previous": "waiting_for_other_party",
+        "reason": "The symposium venue contract is approved.",
+        "state": "completed",
+        "type": "state_transitioned"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-02",
+        "index": 2,
+        "previous": null,
+        "reason": "Routine venue progress note 2.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-03",
+        "index": 3,
+        "previous": null,
+        "reason": "Routine venue progress note 3.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-04",
+        "index": 4,
+        "previous": null,
+        "reason": "Routine venue progress note 4.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-05",
+        "index": 5,
+        "previous": null,
+        "reason": "Routine venue progress note 5.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-06",
+        "index": 6,
+        "previous": null,
+        "reason": "Routine venue progress note 6.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-07",
+        "index": 7,
+        "previous": null,
+        "reason": "Routine venue progress note 7.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-08",
+        "index": 8,
+        "previous": null,
+        "reason": "Routine venue progress note 8.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-09",
+        "index": 9,
+        "previous": null,
+        "reason": "Routine venue progress note 9.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-10",
+        "index": 10,
+        "previous": null,
+        "reason": "Routine venue progress note 10.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-11",
+        "index": 11,
+        "previous": null,
+        "reason": "Routine venue progress note 11.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-12",
+        "index": 12,
+        "previous": null,
+        "reason": "Routine venue progress note 12.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-13",
+        "index": 13,
+        "previous": null,
+        "reason": "Routine venue progress note 13.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-14",
+        "index": 14,
+        "previous": null,
+        "reason": "Routine venue progress note 14.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-15",
+        "index": 15,
+        "previous": null,
+        "reason": "Routine venue progress note 15.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-16",
+        "index": 16,
+        "previous": null,
+        "reason": "Routine venue progress note 16.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-17",
+        "index": 17,
+        "previous": null,
+        "reason": "Routine venue progress note 17.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-18",
+        "index": 18,
+        "previous": null,
+        "reason": "Routine venue progress note 18.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-19",
+        "index": 19,
+        "previous": null,
+        "reason": "Routine venue progress note 19.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-20",
+        "index": 20,
+        "previous": null,
+        "reason": "Routine venue progress note 20.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-21",
+        "index": 21,
+        "previous": null,
+        "reason": "Routine venue progress note 21.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-22",
+        "index": 22,
+        "previous": null,
+        "reason": "Routine venue progress note 22.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-23",
+        "index": 23,
+        "previous": null,
+        "reason": "Routine venue progress note 23.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-24",
+        "index": 24,
+        "previous": null,
+        "reason": "Routine venue progress note 24.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-25",
+        "index": 25,
+        "previous": null,
+        "reason": "Routine venue progress note 25.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-26",
+        "index": 26,
+        "previous": null,
+        "reason": "Routine venue progress note 26.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-27",
+        "index": 27,
+        "previous": null,
+        "reason": "Venue moved because the electrical inspection failed.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      },
+      {
+        "action": "act-symposium",
+        "conversation": "symposium",
+        "evidence": [],
+        "id": "sym-event-28",
+        "index": 28,
+        "previous": null,
+        "reason": "Routine venue progress note 28.",
+        "state": "waiting_for_other_party",
+        "type": "recommendation_recorded"
+      }
+    ],
+    "messages": [
+      {
+        "body": "Please send several times that work for you next week for the Bloomberg interview.",
+        "conversation": "bloomberg",
+        "day": -4,
+        "id": "bb-1",
+        "outbound": false,
+        "sender": "Mara Kim",
+        "subject": "Bloomberg next steps"
+      },
+      {
+        "body": "I can meet Tuesday at 10 AM or Thursday at 2 PM. Please confirm a slot.",
+        "conversation": "bloomberg",
+        "day": -3,
+        "id": "bb-2",
+        "outbound": true,
+        "sender": "Mara Kim",
+        "subject": "Re: Bloomberg next steps"
+      },
+      {
+        "body": "Can you interview on Friday?",
+        "conversation": "northstar",
+        "day": -5,
+        "id": "ns-1",
+        "outbound": false,
+        "sender": "Mara Chen",
+        "subject": "Northstar interview"
+      },
+      {
+        "body": "I am withdrawing my Northstar application. Please cancel the interview.",
+        "conversation": "northstar",
+        "day": -2,
+        "id": "ns-2",
+        "outbound": true,
+        "sender": "Mara Chen",
+        "subject": "Re: Northstar interview"
+      },
+      {
+        "body": "Please submit the research project form by September 10. I will review it after submission.",
+        "conversation": "li",
+        "day": -4,
+        "id": "li-1",
+        "outbound": false,
+        "sender": "Professor Li",
+        "subject": "Research project form"
+      },
+      {
+        "body": "I submitted the project form today. Please let me know when your review is complete.",
+        "conversation": "li",
+        "day": -2,
+        "id": "li-2",
+        "outbound": true,
+        "sender": "Professor Li",
+        "subject": "Re: Research project form"
+      },
+      {
+        "body": "Your recommendation letter has been sent. Our meeting is confirmed for Friday September 11 at 3 PM.",
+        "conversation": "lee",
+        "day": -2,
+        "id": "lee-1",
+        "outbound": false,
+        "sender": "Professor Lee",
+        "subject": "Recommendation letter"
+      },
+      {
+        "body": "Thank you for sending the letter.",
+        "conversation": "lee",
+        "day": -1,
+        "id": "lee-2",
+        "outbound": true,
+        "sender": "Professor Lee",
+        "subject": "Re: Recommendation letter"
+      },
+      {
+        "body": "The algorithms problem set is due September 12. Please upload your solutions.",
+        "conversation": "coursework",
+        "day": -3,
+        "id": "cw-1",
+        "outbound": false,
+        "sender": "Instructor Gomez",
+        "subject": "Algorithms problem set"
+      },
+      {
+        "body": "I will upload my solutions before the deadline.",
+        "conversation": "coursework",
+        "day": -2,
+        "id": "cw-2",
+        "outbound": true,
+        "sender": "Instructor Gomez",
+        "subject": "Re: Algorithms problem set"
+      },
+      {
+        "body": "Water intrusion in the lower-level ceiling requires a contractor assessment. Inspection is not scheduled yet.",
+        "conversation": "basement",
+        "day": -4,
+        "id": "water-1",
+        "outbound": false,
+        "sender": "Landlord Ortiz",
+        "subject": "Property inspection"
+      },
+      {
+        "body": "Please arrange the contractor assessment. I am available Wednesday morning.",
+        "conversation": "basement",
+        "day": -3,
+        "id": "water-2",
+        "outbound": true,
+        "sender": "Landlord Ortiz",
+        "subject": "Re: Property inspection"
+      },
+      {
+        "body": "The kitchen faucet has been replaced and tested.",
+        "conversation": "kitchen",
+        "day": -2,
+        "id": "kitchen-1",
+        "outbound": false,
+        "sender": "Landlord Ortiz",
+        "subject": "Kitchen faucet"
+      },
+      {
+        "body": "The kitchen faucet now works. Thank you.",
+        "conversation": "kitchen",
+        "day": -1,
+        "id": "kitchen-2",
+        "outbound": true,
+        "sender": "Landlord Ortiz",
+        "subject": "Re: Kitchen faucet"
+      },
+      {
+        "body": "Your room request needs an insurance certificate by September 9. Send the certificate to Campus Events.",
+        "conversation": "club",
+        "day": -2,
+        "id": "club-1",
+        "outbound": false,
+        "sender": "Campus Events",
+        "subject": "Robotics club room booking"
+      },
+      {
+        "body": "I will get the insurance certificate from our club treasurer.",
+        "conversation": "club",
+        "day": -1,
+        "id": "club-2",
+        "outbound": true,
+        "sender": "Campus Events",
+        "subject": "Re: Robotics club room booking"
+      },
+      {
+        "body": "Invoice 884 for $240 remains unpaid. Payment was due September 7.",
+        "conversation": "billing",
+        "day": -2,
+        "id": "bill-1",
+        "outbound": false,
+        "sender": "Campus Billing",
+        "subject": "Invoice 884"
+      },
+      {
+        "body": "I have not paid invoice 884 yet. I plan to pay on Friday.",
+        "conversation": "billing",
+        "day": -1,
+        "id": "bill-2",
+        "outbound": true,
+        "sender": "Campus Billing",
+        "subject": "Re: Invoice 884"
+      },
+      {
+        "body": "Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Administrative notice: retain this statement for your records. Refund reference is ORCHID-82.",
+        "conversation": "billing",
+        "day": -1,
+        "id": "bill-3",
+        "outbound": false,
+        "sender": "Campus Billing",
+        "subject": "Refund receipt"
+      },
+      {
+        "body": "Submit the application form and transcript by September 8.",
+        "conversation": "application",
+        "day": -5,
+        "id": "app-1",
+        "outbound": false,
+        "sender": "Admissions",
+        "subject": "Application form"
+      },
+      {
+        "body": "I submitted the application form and transcript.",
+        "conversation": "application",
+        "day": -3,
+        "id": "app-2",
+        "outbound": true,
+        "sender": "Admissions",
+        "subject": "Re: Application form"
+      },
+      {
+        "body": "Your application form and transcript have been received. No additional documents are required.",
+        "conversation": "application",
+        "day": -2,
+        "id": "app-3",
+        "outbound": false,
+        "sender": "Admissions",
+        "subject": "Application receipt"
+      },
+      {
+        "body": "Please send the signed lease document when ready.",
+        "conversation": "signature",
+        "day": -3,
+        "id": "sign-1",
+        "outbound": false,
+        "sender": "Housing Office",
+        "subject": "Signed lease document"
+      },
+      {
+        "body": "Can you clarify paragraph 4 before I sign?",
+        "conversation": "signature",
+        "day": -2,
+        "id": "sign-2",
+        "outbound": true,
+        "sender": "Housing Office",
+        "subject": "Re: Signed lease document"
+      },
+      {
+        "body": "Initial logistics: use the EAST parking lot.",
+        "conversation": "symposium",
+        "day": -30,
+        "id": "sym-00",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 01. No decision in this message.",
+        "conversation": "symposium",
+        "day": -29,
+        "id": "sym-01",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 02. No decision in this message.",
+        "conversation": "symposium",
+        "day": -28,
+        "id": "sym-02",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 03. No decision in this message.",
+        "conversation": "symposium",
+        "day": -27,
+        "id": "sym-03",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 04. No decision in this message.",
+        "conversation": "symposium",
+        "day": -26,
+        "id": "sym-04",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 05. No decision in this message.",
+        "conversation": "symposium",
+        "day": -25,
+        "id": "sym-05",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 06. No decision in this message.",
+        "conversation": "symposium",
+        "day": -24,
+        "id": "sym-06",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 07. No decision in this message.",
+        "conversation": "symposium",
+        "day": -23,
+        "id": "sym-07",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 08. No decision in this message.",
+        "conversation": "symposium",
+        "day": -22,
+        "id": "sym-08",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 09. No decision in this message.",
+        "conversation": "symposium",
+        "day": -21,
+        "id": "sym-09",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 10. No decision in this message.",
+        "conversation": "symposium",
+        "day": -20,
+        "id": "sym-10",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 11. No decision in this message.",
+        "conversation": "symposium",
+        "day": -19,
+        "id": "sym-11",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 12. No decision in this message.",
+        "conversation": "symposium",
+        "day": -18,
+        "id": "sym-12",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 13. No decision in this message.",
+        "conversation": "symposium",
+        "day": -17,
+        "id": "sym-13",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Midpoint update: the equipment is stored in ROOM B.",
+        "conversation": "symposium",
+        "day": -16,
+        "id": "sym-14",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 15. No decision in this message.",
+        "conversation": "symposium",
+        "day": -15,
+        "id": "sym-15",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 16. No decision in this message.",
+        "conversation": "symposium",
+        "day": -14,
+        "id": "sym-16",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 17. No decision in this message.",
+        "conversation": "symposium",
+        "day": -13,
+        "id": "sym-17",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 18. No decision in this message.",
+        "conversation": "symposium",
+        "day": -12,
+        "id": "sym-18",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 19. No decision in this message.",
+        "conversation": "symposium",
+        "day": -11,
+        "id": "sym-19",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 20. No decision in this message.",
+        "conversation": "symposium",
+        "day": -10,
+        "id": "sym-20",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 21. No decision in this message.",
+        "conversation": "symposium",
+        "day": -9,
+        "id": "sym-21",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 22. No decision in this message.",
+        "conversation": "symposium",
+        "day": -8,
+        "id": "sym-22",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 23. No decision in this message.",
+        "conversation": "symposium",
+        "day": -7,
+        "id": "sym-23",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 24. No decision in this message.",
+        "conversation": "symposium",
+        "day": -6,
+        "id": "sym-24",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 25. No decision in this message.",
+        "conversation": "symposium",
+        "day": -5,
+        "id": "sym-25",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 26. No decision in this message.",
+        "conversation": "symposium",
+        "day": -4,
+        "id": "sym-26",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 27. No decision in this message.",
+        "conversation": "symposium",
+        "day": -3,
+        "id": "sym-27",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Symposium logistics progress update 28. No decision in this message.",
+        "conversation": "symposium",
+        "day": -2,
+        "id": "sym-28",
+        "outbound": false,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "Final update: the access code is VIOLET-73. The symposium venue contract is approved.",
+        "conversation": "symposium",
+        "day": -1,
+        "id": "sym-29",
+        "outbound": true,
+        "sender": "Symposium Office",
+        "subject": "Symposium logistics"
+      },
+      {
+        "body": "The interview skills workshop and wet-weather picnic are optional.",
+        "conversation": "noise",
+        "day": -1,
+        "id": "noise-1",
+        "outbound": false,
+        "sender": "Campus News",
+        "subject": "Weekly digest"
+      },
+      {
+        "body": "Please unsubscribe me from this digest.",
+        "conversation": "noise",
+        "day": -1,
+        "id": "noise-2",
+        "outbound": true,
+        "sender": "Campus News",
+        "subject": "Re: Weekly digest"
+      }
+    ]
+  }
+}
