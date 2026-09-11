@@ -52,6 +52,13 @@ class OfflineModel:
     def invoke(self, messages):
         return AIMessage(content="No facts are asserted by the offline smoke model.")
 
+    def with_structured_output(self, schema, **kwargs):
+        class OfflineReporter:
+            def invoke(self, messages):
+                return {"parsed": schema(claims=[], answer_text="", uncertainty="Offline smoke only."),
+                        "raw": AIMessage(content="Offline structured reporter."), "parsing_error": None}
+        return OfflineReporter()
+
 
 class ObservedModel:
     """Delegating observation seam: unchanged prompts, settings, calls and results."""
@@ -103,15 +110,54 @@ class ObservedModel:
             record["latency_seconds"] = round(perf_counter() - started, 6)
 
 
-def run_case(path, case, model_factory):
+class ObservedReporter:
+    """Observe the extra structured call without tools or provider internals."""
+
+    def __init__(self, delegate):
+        self.delegate = delegate
+        self.calls = []
+
+    def with_structured_output(self, schema, **kwargs):
+        self.bound = self.delegate.with_structured_output(schema, **kwargs)
+        return self
+
+    def invoke(self, messages):
+        record = {"turn": 1, "stage": "reporter", "tool_calls": [], "tool_results_seen": []}
+        self.calls.append(record)
+        started = perf_counter()
+        try:
+            result = self.bound.invoke(messages)
+            raw = result.get("raw")
+            record["usage"] = getattr(raw, "usage_metadata", None)
+            record["text"] = result["parsed"].model_dump(mode="json") if result.get("parsed") is not None else None
+            if result.get("parsing_error"):
+                record["error"] = {"type": "structured_output_parse_error"}
+            return result
+        except Exception as exc:
+            record["error"] = {"type": type(exc).__name__, "status": getattr(exc, "status_code", None)}
+            raise
+        finally:
+            record["latency_seconds"] = round(perf_counter() - started, 6)
+
+
+def run_case(path, case, model_factory, *, runtime="baseline"):
     observed = None
+    reporter = None
+    contracts = {}
 
     def factory():
         nonlocal observed
         observed = ObservedModel(model_factory())
         return observed
 
-    app = PersonalActionApiApp(path, assistant_model_factory=factory)
+    def reporter_factory():
+        nonlocal reporter
+        reporter = ObservedReporter(model_factory())
+        return reporter
+
+    app = PersonalActionApiApp(path, assistant_model_factory=factory, assistant_runtime=runtime,
+                               assistant_reporter_factory=reporter_factory,
+                               assistant_observer=lambda name, value: contracts.__setitem__(name, value))
     app._assistant.clock = lambda: NOW  # Existing injection seam; deterministic date only.
     before = snapshot(path)
     started = perf_counter()
@@ -126,9 +172,13 @@ def run_case(path, case, model_factory):
             returned = results.get(call["id"])
             tools.append({**call, "turn": turn["turn"], "executed": returned is not None,
                           "result": returned["result"] if returned else None})
-    return {"case_id": case["case_id"], "query": case["query"], "response": response,
+    calls = calls + ([] if reporter is None else reporter.calls)
+    trace = {"case_id": case["case_id"], "query": case["query"], "response": response,
             "model_calls": calls, "tool_calls": tools, "latency_seconds": latency,
             "total_turns": len(calls), "retries": 0, "database_unchanged": before == after}
+    if runtime != "baseline":
+        trace["claim_contracts"] = contracts
+    return trace
 
 
 def lexical_probes(path):
@@ -149,6 +199,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--runtime", choices=("baseline", "claim-validation"), default="baseline")
     parser.add_argument("--case-ids", nargs="+", help="Explicit subset, recorded in manifest; default all cases.")
     args = parser.parse_args(argv)
     fixture, all_cases = validate_dataset()
@@ -177,6 +228,10 @@ def main(argv=None):
                 "category_counts": dict(Counter(c["category"] for c in cases)),
                 "runtime_hashes": {name: hashlib.sha256((Path(__file__).resolve().parents[2] / name).read_bytes()).hexdigest()
                                    for name in ("assistant/service.py", "assistant/retrieval.py", "assistant/langgraph_tools.py", "assistant/langgraph_runtime.py")}}
+    manifest["assistant_runtime"] = args.runtime
+    if args.runtime == "claim-validation":
+        for name in ("assistant/claim_contract.py", "assistant/claim_runtime.py", "assistant/claim_service.py"):
+            manifest["runtime_hashes"][name] = hashlib.sha256((Path(__file__).resolve().parents[2] / name).read_bytes()).hexdigest()
     write_json(args.output / "manifest.json", manifest)
     write_json(args.output / "dataset.json", {"fixtures": fixture, "cases": all_cases})
     completed = []
@@ -186,7 +241,7 @@ def main(argv=None):
         write_json(args.output / "catalog.json", catalog)
         write_json(args.output / "lexical_probes.json", lexical_probes(db))
         for case in cases:
-            trace = run_case(db, case, factory)
+            trace = run_case(db, case, factory, runtime=args.runtime)
             write_json(args.output / (case["case_id"] + ".trace.json"), trace)
             completed.append(case["case_id"])
             print(json.dumps({"case_id": case["case_id"], "model_calls": trace["total_turns"],

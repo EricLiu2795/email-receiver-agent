@@ -53,11 +53,20 @@ EXCERPT_CHARS = 300
 class PersonalActionApiApp:
     """Testable API application: reads via repository, mutations via the service."""
 
-    def __init__(self, db_path: str | Path, *, assistant_model_factory=create_assistant_model):
+    def __init__(self, db_path: str | Path, *, assistant_model_factory=create_assistant_model,
+                 assistant_runtime="baseline", assistant_reporter_factory=None, assistant_observer=None):
         self.db_path = Path(db_path)
         self._service = PersonalActionService(self.db_path)
         self._retrieval = AssistantRetrievalService(self.db_path)
-        self._assistant = AssistantService(self._retrieval, model_factory=assistant_model_factory)
+        if assistant_runtime == "claim-validation":
+            from assistant.claim_service import ClaimValidatedAssistantService
+            self._assistant = ClaimValidatedAssistantService(
+                self._retrieval, model_factory=assistant_model_factory,
+                reporter_factory=assistant_reporter_factory, observer=assistant_observer)
+        elif assistant_runtime == "baseline":
+            self._assistant = AssistantService(self._retrieval, model_factory=assistant_model_factory)
+        else:
+            raise ValueError("Unknown Assistant runtime.")
         self._mapper = ActionViewMapper(self._message_meta)
 
     # -- evidence enrichment (backend-internal; never exposes a raw full body) --
@@ -404,8 +413,9 @@ def main(argv=None) -> int:
     parser.add_argument("--db", default=str(DEFAULT_DB_PATH))
     parser.add_argument("--host", default=DEFAULT_HOST)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument("--assistant-runtime", choices=("baseline", "claim-validation"), default="baseline")
     args = parser.parse_args(argv)
-    app = PersonalActionApiApp(args.db)
+    app = PersonalActionApiApp(args.db, assistant_runtime=args.assistant_runtime)
     server = make_server(app, args.host, args.port)
     print(f"Personal Action API serving on http://{args.host}:{args.port} (db={args.db})")
     try:
